@@ -1,0 +1,459 @@
+/* =========================
+   Brand Wave Section
+   ========================= */
+
+:root{
+  --text-color:#111;
+  --page-bg:#fff;
+
+  --gold-1:#d4af37;
+  --gold-2:#f6e27a;
+
+  --fade-color: var(--page-bg);
+}
+
+.dark,
+[data-theme="dark"]{
+  --text-color:#fff;
+  --page-bg:#0b0c10;
+
+  --fade-color:#0b0c10;
+}
+
+.brand-wave-section{
+  position:relative;
+  width:100%;
+  overflow:hidden;
+  padding:90px 0 60px;
+  background:transparent;
+}
+
+/* =========================
+   Header
+   ========================= */
+
+.brand-header{
+  display:flex;
+  justify-content:center;
+  margin-bottom:50px;
+  text-align:center;
+}
+
+.brand-title{
+  font-size:34px;
+  font-weight:800;
+  letter-spacing:-1px;
+
+  color:var(--text-color);
+
+  position:relative;
+  cursor:pointer;
+
+  transition:
+    color .3s ease,
+    filter .3s ease;
+}
+
+/* gold divider */
+
+.brand-title::after{
+  content:"";
+
+  display:block;
+
+  width:92px;
+  height:3px;
+
+  margin:12px auto 0;
+
+  border-radius:999px;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--gold-1),
+      var(--gold-2),
+      var(--gold-1)
+    );
+
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease;
+}
+
+.brand-title:hover{
+  color:var(--gold-2);
+}
+
+.brand-title:hover::after{
+  transform:scaleX(1.2);
+
+  box-shadow:
+    0 0 14px rgba(246,226,122,.7);
+}
+
+/* =========================
+   Slider (now holds TWO rows)
+   ========================= */
+
+.brand-slider{
+  width:100%;
+  position:relative;
+
+  display:flex;
+  flex-direction:column;
+  gap:36px;
+
+  /* اجبار به LTR برای کل این بخش، صرف‌نظر از زبان صفحه،
+     تا از باگ مرورگرها در overflow+flex+transform زیر rtl جلوگیری بشه */
+  direction: ltr;
+}
+
+/* fade edges - now spans the whole slider (both rows) */
+
+.brand-slider::before,
+.brand-slider::after{
+  content:"";
+
+  position:absolute;
+  top:0;
+
+  width:140px;
+  height:100%;
+
+  z-index:5;
+
+  pointer-events:none;
+}
+
+.brand-slider::before{
+  left:0;
+
+  background:
+    linear-gradient(
+      to right,
+      var(--fade-color),
+      transparent
+    );
+}
+
+.brand-slider::after{
+  right:0;
+
+  background:
+    linear-gradient(
+      to left,
+      var(--fade-color),
+      transparent
+    );
+}
+
+/* each row clips its own track */
+
+.brand-row{
+  width:100%;
+  overflow:hidden;
+  direction: ltr;
+}
+
+/* =========================
+   Track
+   ========================= */
+
+.brand-track{
+  display:flex;
+  align-items:center;
+
+  width:max-content;
+
+  gap:48px;
+
+  will-change:transform;
+
+  direction: ltr;
+
+  animation:
+    brandLoop var(--brand-duration, 140s) linear infinite;
+}
+
+/* row 2 plays the same keyframes backwards -> opposite visual direction */
+.brand-track--row2{
+  animation-direction: reverse;
+}
+
+.brand-row:hover .brand-track{
+  animation-play-state:paused;
+}
+
+@keyframes brandLoop{
+
+  from{
+    transform:translateX(0);
+  }
+
+  to{
+    transform:translateX(-50%);
+  }
+
+}
+
+/* =========================
+   Item
+   ========================= */
+
+.brand-item{
+  flex-shrink:0;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+
+  gap:16px;
+
+  text-decoration:none;
+
+  position:relative;
+
+  transition:
+    transform .45s ease,
+    filter .45s ease;
+}
+
+/* glow */
+
+.brand-item::before{
+  content:"";
+
+  position:absolute;
+
+  width:120px;
+  height:120px;
+
+  border-radius:50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(120,180,255,.22),
+      transparent 70%
+    );
+
+  opacity:0;
+
+  transition:.5s ease;
+
+  z-index:-1;
+}
+
+.brand-item:hover::before{
+  opacity:1;
+  transform:scale(1.2);
+}
+
+/* hover */
+
+.brand-item:hover{
+  transform:
+    translateY(-10px)
+    scale(1.1);
+
+  filter:brightness(1.15);
+}
+
+/* =========================
+   Icon Wrap
+   ========================= */
+
+.brand-icon-wrap{
+  width:88px;
+  height:88px;
+
+  border-radius:24px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  background:
+    rgba(255,255,255,0.06);
+
+  backdrop-filter:blur(14px);
+
+  border:
+    1px solid rgba(255,255,255,0.10);
+
+  box-shadow:
+    0 10px 28px rgba(0,0,0,.10);
+
+  transition:.45s ease;
+}
+
+.dark .brand-icon-wrap,
+[data-theme="dark"] .brand-icon-wrap{
+  background:
+    rgba(255,255,255,0.05);
+
+  border:
+    1px solid rgba(255,255,255,0.12);
+}
+
+/* =========================
+   ICONS BIGGER + CLEAR
+   ========================= */
+
+/* if using react-icons */
+
+.brand-icon{
+  width:44px;
+  height:44px;
+
+  color:white;
+
+  transition:.45s ease;
+}
+
+/* if using img */
+
+.brand-logo{
+  width:44px;
+  height:44px;
+
+  object-fit:contain;
+
+  transition:.45s ease;
+}
+
+/* hover glow */
+
+.brand-item:hover .brand-icon-wrap{
+  border-color:
+    color-mix(
+      in srgb,
+      var(--brand-color, #7ab8ff) 60%,
+      transparent
+    );
+
+  box-shadow:
+    0 14px 44px rgba(0,0,0,.18),
+    0 0 24px
+    color-mix(
+      in srgb,
+      var(--brand-color, #7ab8ff) 60%,
+      transparent
+    );
+}
+
+.brand-item:hover .brand-icon,
+.brand-item:hover .brand-logo{
+  transform:scale(1.15);
+
+  filter:
+    drop-shadow(
+      0 0 12px
+      color-mix(
+        in srgb,
+        var(--brand-color, #7ab8ff) 80%,
+        transparent
+      )
+    )
+    drop-shadow(
+      0 0 28px
+      color-mix(
+        in srgb,
+        var(--brand-color, #7ab8ff) 45%,
+        transparent
+      )
+    );
+}
+
+/* =========================
+   Name
+   ========================= */
+
+.brand-name{
+  font-size:15px;
+  font-weight:700;
+
+  white-space:nowrap;
+
+  color:var(--text-color);
+
+  opacity:.95;
+}
+
+/* =========================
+   Wave
+   ========================= */
+
+.brand-wave-svg{
+  width:100%;
+  height:120px;
+
+  margin-top:40px;
+
+  opacity:.8;
+
+  animation:
+    waveFloat 8s ease-in-out infinite;
+}
+
+.brand-wave-svg svg{
+  width:100%;
+  height:100%;
+}
+
+@keyframes waveFloat{
+
+  0%{
+    transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(10px);
+  }
+
+  100%{
+    transform:translateY(0);
+  }
+
+}
+
+/* =========================
+   Mobile
+   ========================= */
+
+@media (max-width:768px){
+
+  .brand-slider{
+    gap:22px;
+  }
+
+  .brand-track{
+    gap:28px;
+    --brand-duration:110s;
+  }
+
+  .brand-title{
+    font-size:26px;
+  }
+
+  .brand-icon-wrap{
+    width:64px;
+    height:64px;
+
+    border-radius:18px;
+  }
+
+  .brand-icon,
+  .brand-logo{
+    width:32px;
+    height:32px;
+  }
+
+}
+/* Respect users who ask for less motion: the strip stops instead of scrolling. */
+@media (prefers-reduced-motion: reduce){
+  .brand-track{ animation:none; }
+  .brand-row{ overflow-x:auto; }
+}

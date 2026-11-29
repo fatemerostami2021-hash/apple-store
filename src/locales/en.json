@@ -1,0 +1,253 @@
+{
+  "menu": {
+    "home": "Home",
+    "apple_products": "Apple Products",
+    "samsung_products": "Samsung Products",
+    "accessories": "Accessories",
+    "articles": "Articles",
+    "about": "About Us",
+    "categories": "Product Categories",
+
+    "apple": {
+      "iphone": "iPhone",
+      "ipad": "iPad",
+      "macbook": "MacBook",
+      "watch": "Apple Watch",
+      "airpods": "AirPods"
+    },
+
+    "samsung": {
+      "a_series": "Galaxy A Series",
+      "s_series": "Galaxy S Series",
+      "z_series": "Galaxy Z Series",
+      "m_series": "Galaxy M Series",
+      "note_series": "Galaxy Note Series",
+      "tablets": "Samsung Tablets",
+      "laptops": "Samsung Laptops"
+    },
+
+    "acc": {
+      "cases": "Phone Cases",
+      "chargers": "Chargers",
+      "protection": "Screen Protectors",
+      "cables": "Cables",
+      "audio": "Audio Accessories"
+    }
+  },
+
+  "header": {
+    "store": "Apple Store",
+    "search": "Search",
+    "cart": "Cart",
+    "login": "Login",
+    "register": "Create Account",
+    "designer": "Website designed by Fatemeh Rostami",
+
+    "social": {
+      "instagram": "Instagram",
+      "whatsapp": "WhatsApp",
+      "telegram": "Telegram",
+      "linkedin": "LinkedIn",
+      "bale": "Bale"
+    }
+  },
+
+  "common": {
+    "login": "Join Us",
+    "register": "Register Now",
+    "cart": "Shop",
+    "search_placeholder": "Search products..."
+  },
+
+  "hero": {
+    "slides": {
+      "s24_ultra": {
+        "title": "Galaxy S24 Ultra",
+        "subtitle": "AI in your hands. Experience next-level photography and unmatched S-Pen power.",
+        "button": "Buy Galaxy"
+      },
+
+      "apple_ecosystem": {
+        "title": "Apple Ecosystem",
+        "subtitle": "A seamless experience across all devices. The magic of iPhone, Mac and iPad together.",
+        "button": "Explore Ecosystem"
+      },
+
+      "watch_s9": {
+        "title": "Apple Watch Series 9",
+        "subtitle": "Smarter, brighter and more powerful. Your perfect fitness and health companion.",
+        "button": "Buy Watch"
+      },
+
+      "iphone13_red": {
+        "title": "iPhone 13 Product Red",
+        "subtitle": "A bold color with limitless power. Designed for those who stand out.",
+        "button": "View iPhone 13"
+      },
+
+      "iphone15_pro": {
+        "title": "iPhone 15 Pro",
+        "subtitle": "Crafted from titanium. The lightest and most powerful Pro ever made.",
+        "button": "Buy 15 Pro"
+      },
+
+      "samsung_flagships": {
+        "title": "Samsung Flagships",
+        "subtitle": "The Galaxy S24 family. The peak of Android innovation in your hands.",
+        "button": "View Flagships"
+      },
+
+      "macbook_pro": {
+        "title": "MacBook Pro Series",
+        "subtitle": "Built for professionals. Experience the incredible power of M3 chips.",
+        "button": "Order MacBook"
+      },
+
+      "ipad_pro": {
+        "title": "iPad Pro with M2",
+        "subtitle": "A tablet powerful enough to replace your computer. Fast and elegant.",
+        "button": "Buy iPad Pro"
+      },
+
+      "iphone17_concept": {
+        "title": "iPhone 17 Pro Max",
+        "subtitle": "A futuristic Apple concept featuring a stunning metallic orange design.",
+        "button": "Pre-order Concept"
+      },
+
+      "dual_view": {
+        "title": "Dual-View Concept",
+        "subtitle": "A close-up look at the futuristic circular camera module design.",
+        "button": "Design Details"
+      },
+
+      "apple_setup": {
+        "title": "Full Apple Setup",
+        "subtitle": "The ultimate Apple setup for your premium workspace.",
+        "button": "Complete Setup"
+      },
+
+      "s24_family": {
+        "title": "Galaxy S24 Series",
+        "subtitle": "Choose between the best models. From standard to Ultra.",
+        "button": "Choose Model"
+      },
+
+      "ipad_creative": {
+        "title": "iPad Pro Creative",
+        "subtitle": "A creative powerhouse for artists and digital designers.",
+        "button": "Start Creating"
+      },
+
+      "watch_collection": {
+        "title": "Watch Collection",
+        "subtitle": "A variety of Apple Watch bands and models for every style.",
+        "button": "View Collection"
+      }
+    }
+  },
+
+  "footer": {
+    "storeDesc": "Apple Store is a specialized retailer of Apple and Samsung products with authenticity guarantee, competitive pricing, and professional support.",
+    "linksTitle": "Quick Links",
+    "socialTitle": "Social Media",
+    "locationTitle": "Our Location",
+    "locationAddress": "Tehran, Iran — Apple Store Main Branch"
+  },
+  
+  "home": {
+    "featured_products": "Featured Products"
+  },
+
+  "filters": {
+    "all": "All",
+    "apple": "Apple",
+    "samsung": "Samsung",
+    "phone": "Phone",
+    "watch": "Watch",
+    "accessories": "Accessories"
+  },
+
+  "product": {
+    "buy_now": "BUY NOW",
+    "brand_apple": "APPLE",
+    "brand_samsung": "SAMSUNG"
+  },
+
+  "featuredBrands": "Featured Brands",
+
+  "specs": {
+    "cpu": "CPU",
+    "camera": "Camera",
+    "battery": "Battery",
+    "colors": "Colors",
+    "benchmark": "Benchmarks",
+    "review": "Review"
+  },
+
+  "iphonePage": {
+    "hero": {
+      "heroTitle": "iPhone Evolution",
+      "heroSubtitle": "Explore the evolution of the world's most powerful smartphones from iPhone 12 to iPhone 17 Pro Max.",
+      "title1": "iPhone",
+      "title2": "Evolution",
+      "subtitle": "Discover the evolution of the world's most powerful smartphones from iPhone 12 to iPhone 17 Pro Max."
+    },
+    "compare": "Compare",
+    "newGen": "New Generation",
+    "specsTitle": "Specifications",
+    "discover": "Discover More",
+    "exploreAll": "Explore All Models",
+    "videoTitle": "Cinematic Experience",
+    "footerBrand": "APPLE IPHONE"
+  },
+
+  "blogPageTitle": "iPhone Articles",
+  "blogPageSubtitle": "Explore detailed articles and guides on Apple's iPhone lineup.",
+  "readMore": "View Details",
+  "articleNotFoundTitle": "Article Not Found",
+  "backToArticles": "Back to Articles",
+  "backToIphone": "Back to iPhones",
+  "viewProductPage": "View product page",
+  "backToAllArticles": "Back to All Articles",
+
+  "blog": {
+    "heroTitle": "Tech Magazine",
+    "heroDesc": "Latest news, reviews and buying guides for tech enthusiasts",
+    "search": "Search articles...",
+    "all": "All",
+    "newest": "Newest",
+    "mostViewed": "Most viewed",
+    "shortestRead": "Shortest read",
+    "trending": "Trending Articles",
+    "readArticle": "Read Article",
+    "noArticles": "No articles found",
+    "minute": "min"
+
+    
+  },
+  "brands": {
+  "apple": "Apple",
+  "samsung": "Samsung",
+  "comparison": "Comparison"
+},
+
+  
+    "appleTitle": "The Future in Your Hands",
+    "appleSub": "An expert review of Apple's new ecosystem and its impact on daily life.",
+    "samsungTitle": "Samsung's Artificial Intelligence",
+    "samsungSub": "The new Galaxy with AI capabilities that pushes the boundaries of technology.",
+    "techTitle": "Tech World 2026",
+    "techSub": "Latest news from the world of gadgets and the giant steps of the digital world."
+    
+  
+  ,
+  "readOurArticle": "Read our article"
+}
+
+
+
+
+
+
+
