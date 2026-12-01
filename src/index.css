@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Tailwind v4 ignores darkMode:"class" in tailwind.config.js, so dark: followed the phone/PC setting
+   instead of the site theme toggle (light site + dark OS = pale icons). This ties dark: to the .dark class. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* =========================
    GLOBAL FONTS
 ========================= */

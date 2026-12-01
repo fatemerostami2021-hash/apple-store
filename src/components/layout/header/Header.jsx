@@ -22,7 +22,7 @@ const GOLD = "#d4af37";
 
 const iconBtn =
   "flex items-center justify-center w-10 h-10 rounded-full transition-colors " +
-  "text-neutral-700 hover:bg-black/5 hover:text-neutral-900 " +
+  "text-neutral-900 hover:bg-black/5 " +
   "dark:text-neutral-200 dark:hover:bg-white/10 dark:hover:text-white " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d4af37]";
 
@@ -107,9 +107,9 @@ export default function Header() {
       >
         <div className="mx-auto flex h-16 md:h-[72px] w-full max-w-[1500px] items-center justify-between gap-4 px-4 md:px-8">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2.5 shrink-0" aria-label={t("header.store")}>
-            <FaApple size={26} style={{ color: isDark ? GOLD : "#1d1d1f" }} />
-            <span className={`text-lg md:text-xl font-bold tracking-tight ${isFa ? "" : "uppercase tracking-wide"}`}>
+          <Link to="/" className="flex items-center gap-2 shrink-0" aria-label={t("header.store")}>
+            <FaApple className="shrink-0 w-[22px] h-[22px] md:w-6 md:h-6" style={{ color: isDark ? GOLD : "#1d1d1f" }} />
+            <span className={`whitespace-nowrap text-[15px] md:text-lg font-bold leading-none ${isFa ? "" : "uppercase tracking-wide"}`}>
               {t("header.store")}
             </span>
           </Link>
@@ -122,7 +122,7 @@ export default function Header() {
           {/* Actions */}
           <div className="flex items-center gap-1">
             <button type="button" onClick={() => setSearchOpen(true)} className={iconBtn} aria-label={t("header.search")}>
-              <Search size={21} />
+              <Search size={22} strokeWidth={2.4} />
             </button>
 
             <div className="hidden md:flex items-center gap-1">
@@ -135,7 +135,7 @@ export default function Header() {
                 {isFa ? "EN" : "فا"}
               </button>
               <button type="button" onClick={toggleTheme} className={iconBtn} aria-label="Theme">
-                {isDark ? <Sun size={21} /> : <Moon size={21} />}
+                {isDark ? <Sun size={21} strokeWidth={2.2} /> : <Moon size={21} strokeWidth={2.2} />}
               </button>
             </div>
 
@@ -152,7 +152,7 @@ export default function Header() {
               aria-label="Menu"
               aria-expanded={mobileOpen}
             >
-              {mobileOpen ? <X size={26} /> : <Menu size={26} />}
+              {mobileOpen ? <X size={26} strokeWidth={2.4} /> : <Menu size={26} strokeWidth={2.4} />}
             </button>
           </div>
         </div>

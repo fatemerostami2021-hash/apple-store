@@ -29,3 +29,7 @@
 ## upgrade5 (article contents list)
 - The "Contents" list in the article sidebar always used the Persian text. It now follows the article language (English article -> English list, Persian -> Persian), including the labels and the author name.
 - Article headings now get ids (sec-0, sec-1, ...), so clicking an item scrolls to it and the active item highlights while scrolling. Both were broken before.
+
+## upgrade6 (light theme header)
+- Root cause of the pale hamburger/search in the light theme: Tailwind v4 ignores darkMode:"class", so every dark: style followed the phone/PC colour setting instead of the site's theme button. index.css now has @custom-variant dark tied to the .dark class (fixes this everywhere on the site, not only the header).
+- Store name next to the logo is smaller (15px on phones, 18px on desktop) and icons are darker/bolder.
