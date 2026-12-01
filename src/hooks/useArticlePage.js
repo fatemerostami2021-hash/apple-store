@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { API_BASE } from "../constants/ArticleData";
 
@@ -118,10 +119,13 @@ export function useComments(slug) {
 /* ── useActiveHeading ────────────────────────────────────── */
 export function useActiveHeading(article) {
   const [activeId, setActiveId] = useState("");
+  const { i18n } = useTranslation();
+  const language = i18n.language;
 
   useEffect(() => {
     if (!article) return;
-    const headings = document.querySelectorAll("h2[id], h3[id]");
+    setActiveId("");
+    const headings = document.querySelectorAll("h2[id^='sec-'], h3[id^='sec-']");
     if (!headings.length) return;
 
     const observer = new IntersectionObserver(
@@ -132,7 +136,7 @@ export function useActiveHeading(article) {
     );
     headings.forEach((h) => observer.observe(h));
     return () => observer.disconnect();
-  }, [article]);
+  }, [article, language]);
 
   return activeId;
 }

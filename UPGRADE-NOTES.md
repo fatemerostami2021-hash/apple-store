@@ -25,3 +25,7 @@
 - Fonts: the three IRANYekanX .woff2 files in the repo were 0 bytes (broken). The site now uses the free Vazirmatn font under the same family name.
 - Images: 60 big PNG/JPG converted to WebP (-3.5 MB); wrong paths fixed (galexy/galaxy S26 404); missing /images/placeholder.png created.
 - Backend is not needed: data comes from src/data/static.
+
+## upgrade5 (article contents list)
+- The "Contents" list in the article sidebar always used the Persian text. It now follows the article language (English article -> English list, Persian -> Persian), including the labels and the author name.
+- Article headings now get ids (sec-0, sec-1, ...), so clicking an item scrolls to it and the active item highlights while scrolling. Both were broken before.

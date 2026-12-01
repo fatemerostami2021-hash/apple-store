@@ -1,5 +1,5 @@
 import YouTubeFacade from "../ui/YouTubeFacade";
-import { useState, useCallback } from "react";
+import { useState, useCallback, useMemo } from "react";
 import { HiOutlineEye, HiHeart } from "react-icons/hi";
 import { motion } from "framer-motion";
 import { getMainVideo, getRelatedVideos } from "../../constants/ArticleData";
@@ -204,19 +204,19 @@ export function Sidebar({ article, activeId, views, isRtl }) {
   const { theme } = useTheme();
   const isDark = theme === "dark";
   const { liked, count, toggle } = useLike(article?.slug, article?.likes || 0);
-  const [sections, setSections] = useState([]);
+  const lang = isRtl ? "fa" : "en";
 
-  useState(() => {
-    if (!article?.content?.fa) return;
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(article.content.fa, "text/html");
-    setSections(
-      Array.from(doc.querySelectorAll("h2, h3")).map((h, idx) => ({
-        id: `sec-${idx}`,
-        title: h.textContent,
-      }))
-    );
-  });
+  // Contents list follows the language of the article that is on screen.
+  // Heading ids (sec-0, sec-1, ...) are added in the same order by ArticleContent.
+  const sections = useMemo(() => {
+    const html = article?.content?.[lang];
+    if (!html || typeof DOMParser === "undefined") return [];
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    return Array.from(doc.querySelectorAll("h2, h3")).map((h, idx) => ({
+      id: `sec-${idx}`,
+      title: (h.textContent || "").trim(),
+    }));
+  }, [article, lang]);
 
   const scrollTo = (id) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -235,9 +235,9 @@ export function Sidebar({ article, activeId, views, isRtl }) {
       <div className={`relative overflow-hidden text-center p-5 rounded-2xl backdrop-blur-2xl backdrop-saturate-150 ${glass}`}>
         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-500/50 to-transparent" />
         <div className="relative w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-amber-400 via-amber-500 to-amber-700 flex items-center justify-center text-black text-xl font-black shadow-[0_6px_20px_rgba(245,158,11,0.35)] ring-2 ring-amber-500/20">
-          {(article?.author?.[0] || "T").toUpperCase()}
+          {(!isRtl && (!article?.author || article.author === "مدیر سایت") ? "S" : (article?.author?.[0] || "T")).toUpperCase()}
         </div>
-        <h4 className={`mt-3 font-bold text-sm ${textPrimary}`}>{article?.author || "Tech Team"}</h4>
+        <h4 className={`mt-3 font-bold text-sm ${textPrimary}`}>{!isRtl && (!article?.author || article.author === "مدیر سایت") ? "Site Admin" : (article?.author || "Tech Team")}</h4>
         <p className={`mt-0.5 text-[11px] font-medium tracking-wide uppercase ${textMuted}`}>
           {isRtl ? "نویسنده" : "Author"}
         </p>
@@ -275,7 +275,7 @@ export function Sidebar({ article, activeId, views, isRtl }) {
       {sections.length > 0 && (
         <nav
           className={`p-4 rounded-2xl backdrop-blur-2xl backdrop-saturate-150 ${glass}`}
-          aria-label="فهرست مطالب"
+          aria-label={isRtl ? "فهرست مطالب" : "Table of contents"}
         >
           <p className="text-[11px] font-bold text-amber-500 mb-3 uppercase tracking-[0.15em]">
             {isRtl ? "فهرست مطالب" : "Contents"}
@@ -311,7 +311,7 @@ export function Sidebar({ article, activeId, views, isRtl }) {
       {/* Tags */}
       {article?.tags?.length > 0 && (
         <div className={`p-4 rounded-2xl backdrop-blur-2xl backdrop-saturate-150 ${glass}`}>
-          <div className="flex flex-wrap gap-1.5" role="list" aria-label="تگ‌ها">
+          <div className="flex flex-wrap gap-1.5" role="list" aria-label={isRtl ? "تگ‌ها" : "Tags"}>
             {article.tags.slice(0, 8).map((t) => (
               <span
                 key={t}

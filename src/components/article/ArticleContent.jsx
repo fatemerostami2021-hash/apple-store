@@ -6,7 +6,7 @@ const ArticleContent = ({ content, isRtl }) => {
   const sanitizedContent = useMemo(() => {
     if (!content) return "";
     
-    return DOMPurify.sanitize(content, {
+    const clean = DOMPurify.sanitize(content, {
       ALLOWED_TAGS: [
         "p", "br", "b", "strong", "i", "em", "u", "h1", "h2", "h3", "h4",
         "ul", "ol", "li", "a", "img", "table", "thead", "tbody", "tr", "td", "th",
@@ -14,6 +14,14 @@ const ArticleContent = ({ content, isRtl }) => {
       ],
       ALLOWED_ATTR: ["href", "src", "alt", "title", "class", "id", "target", "rel"]
     });
+    // Number the h2/h3 headings (sec-0, sec-1, ...) to match the sidebar contents list.
+    if (typeof DOMParser === "undefined") return clean;
+    const doc = new DOMParser().parseFromString(clean, "text/html");
+    doc.querySelectorAll("h2, h3").forEach((h, idx) => {
+      h.id = `sec-${idx}`;
+      h.style.scrollMarginTop = "96px";
+    });
+    return doc.body.innerHTML;
   }, [content]);
 
   // حالت خالی بودن محتوا
