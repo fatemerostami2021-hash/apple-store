@@ -16,3 +16,10 @@
 - PWA (installable, offline shell, caches images): vite.config.js (vite-plugin-pwa).
 - SEO: `npm run build` also runs scripts/postbuild-seo.mjs -> per-page static HTML with title/description/canonical/OG/JSON-LD for all 111 pages + sitemap.xml + robots.txt. Domain comes from SITE_URL or Vercel's production domain automatically.
 - Cookie notice (src/components/ui/CookieNotice.jsx) and /privacy, /terms pages (src/pages/legal/LegalPage.jsx). Legal text is a plain template: have it reviewed before relying on it.
+
+## Stage 5: professional search
+- Old header search only scanned a stale articles file (title+summary). Replaced by a full engine: src/lib/searchEngine.js
+  (products, articles incl. full text, pages; Persian+English in one index; typo tolerance; synonyms).
+- Mega menu overlay: src/components/search/SearchOverlay.jsx (categories, popular + recent searches, products, latest articles;
+  results with tabs, highlighting, keyboard navigation; Ctrl/Cmd+K or "/" opens it). Full results page: /search?q=...
+- Article image paths that never existed now fall back to the article cover (scripts/build-static-data.mjs).

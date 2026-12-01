@@ -573,7 +573,7 @@ const HeroSlider = () => {
                 transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 className={`
                   relative w-full md:w-[55%] 
-                  h-[50%] md:h-full 
+                  h-[calc(100vw*1.23)] sm:h-[50%] md:h-full 
                   flex items-center justify-center
                   perspective-[2000px] z-10
                   order-1 md:order-2
