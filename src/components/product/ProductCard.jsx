@@ -70,9 +70,6 @@ const ProductCard = memo(({ product, onQuickView, onWishlist, variant = "default
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
       whileHover={{ y: -4, scale: 1.005 }} // ✅ کاهش انیمیشن برای جلوگیری از لرزش
       transition={{ duration: 0.3, ease: "easeOut" }} // ✅ کاهش duration
       onClick={handleNavigate}

@@ -21,7 +21,6 @@ const Register = lazy(() => import("./pages/Register"));
 const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
 const Cart = lazy(() => import("./pages/Cart"));
 const CheckoutPage = lazy(() => import("./pages/CheckoutPage"));
-const SearchPage = lazy(() => import("./pages/SearchPage"));
 const LegalPage = lazy(() => import("./pages/legal/LegalPage"));
 const BlogPage = lazy(() => import("./pages/blog/BlogPage"));
 const ArticlePage = lazy(() => import("./pages/blog/ArticlePage"));
@@ -144,7 +143,6 @@ export default function App() {
               <Route path="/apple-products/watch/article/apple-watch-series-12" element={<ArticleAppleWatchSeries12 />} />
               <Route path="/apple-products/watch/article/apple-watch-se-3" element={<ArticleAppleWatchSE3 />} />
 
-              <Route path="/search" element={<SearchPage />} />
               <Route path="/privacy" element={<LegalPage kind="privacy" />} />
               <Route path="/terms" element={<LegalPage kind="terms" />} />
 

@@ -101,7 +101,7 @@ const AppleProducts = () => {
       {/* ===== HERO SECTION ===== */}
       <div className="relative w-full h-[200px] sm:h-[280px] md:h-[350px] lg:h-[420px] overflow-hidden mb-10 md:mb-14 rounded-2xl md:rounded-3xl">
         <img
-          src="/images/apple-hero-product-home.png"
+          src="/images/apple-hero-product-home.webp"
           alt="Apple Vision Pro"
           className="w-full h-full object-cover object-center"
         />

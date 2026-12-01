@@ -1,7 +1,8 @@
 import { FEATURES } from "../../../config/features";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { FaUser } from "react-icons/fa"; // ✅ اضافه شد
+import { FaUser } from "react-icons/fa";
+import { Sun, Moon } from "lucide-react";
 
 import { navigationConfig } from "@/config/navigation/navigation.config";
 import { getMobileNavigation } from "@/config/navigation/navigation.helpers";
@@ -50,7 +51,7 @@ const iconMap = {
   default: Smartphone,
 };
 
-export default function MobileNav({ close }) {
+export default function MobileNav({ close, isFa, isDark, onLang, onTheme }) {
   const { t } = useTranslation();
   const items = getMobileNavigation(navigationConfig);
 
@@ -61,13 +62,34 @@ export default function MobileNav({ close }) {
     <nav
       className="
         md:hidden
-        px-6 py-6
+        px-5 py-5 pb-24
         flex flex-col gap-5
         bg-white dark:bg-zinc-900
         border-t border-gray-200 dark:border-zinc-800
         animate-[fadeInUp_0.25s_ease]
       "
     >
+      {/* Language + theme live here on phones to keep the top bar clean */}
+      {onLang && (
+        <div className="flex gap-3">
+          <button
+            type="button"
+            onClick={onLang}
+            className="flex-1 rounded-xl border border-gray-300 dark:border-zinc-700 py-3 text-base font-bold text-gray-900 dark:text-white"
+          >
+            {isFa ? "English" : "فارسی"}
+          </button>
+          <button
+            type="button"
+            onClick={onTheme}
+            className="flex-1 flex items-center justify-center gap-2 rounded-xl border border-gray-300 dark:border-zinc-700 py-3 text-base font-bold text-gray-900 dark:text-white"
+          >
+            {isDark ? <Sun size={18} /> : <Moon size={18} />}
+            <span>{isDark ? (isFa ? "روشن" : "Light") : (isFa ? "تاریک" : "Dark")}</span>
+          </button>
+        </div>
+      )}
+
       {items.map((item) => {
         const Icon = iconMap[item.id] || iconMap.default;
 

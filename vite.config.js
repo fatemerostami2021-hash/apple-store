@@ -38,16 +38,16 @@ export default defineConfig({
         ],
       },
       workbox: {
-        navigateFallback: "/index.html",
-        navigateFallbackDenylist: [/^\/api\//],
-        // Precache only the small app shell; everything else is cached the first time it is used.
-        globPatterns: ["index.html", "assets/index-*.{js,css}", "assets/{react,router,i18n,motion,swiper}-*.js"],
-        maximumFileSizeToCacheInBytes: 1024 * 1024,
+        // A stale app shell caused a blank page after each deploy (old hashed files returned 404).
+        // So: no precached HTML/JS/CSS, pages always come from the network first,
+        // and hashed JS/CSS are served by the normal browser cache.
+        navigateFallback: null,
+        globPatterns: ["favicon.svg", "icon-*.png", "apple-touch-icon.png"],
         cleanupOutdatedCaches: true,
         skipWaiting: true,
         clientsClaim: true,
         runtimeCaching: [
-          { urlPattern: ({ url }) => url.pathname.startsWith("/assets/") && /\.(js|css)$/.test(url.pathname), handler: "StaleWhileRevalidate", options: { cacheName: "app-chunks", expiration: { maxEntries: 80 } } },
+          { urlPattern: ({ request }) => request.mode === "navigate", handler: "NetworkFirst", options: { cacheName: "pages-v2", networkTimeoutSeconds: 4, expiration: { maxEntries: 20 } } },
           { urlPattern: ({ request }) => request.destination === "image", handler: "CacheFirst", options: { cacheName: "images", expiration: { maxEntries: 150, maxAgeSeconds: 60 * 60 * 24 * 30 }, cacheableResponse: { statuses: [200] } } },
           { urlPattern: ({ request }) => request.destination === "font", handler: "CacheFirst", options: { cacheName: "fonts", expiration: { maxEntries: 10, maxAgeSeconds: 60 * 60 * 24 * 365 } } },
         ],

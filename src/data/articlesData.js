@@ -84,7 +84,7 @@ export const articlesData = [
     id: "iphone-14-pro-max",
     brand: "Apple",
     slug: "iphone-14-pro-max",
-    cover: "/assets/iphone/iphone-14-pro-max.png",
+    cover: "/assets/iphone/iphone-14-pro-max.webp",
     title: {
       fa: "آیفون ۱۴ پرو مکس: Dynamic Island و دوربین ۴۸ مگاپیکسلی",
       en: "iPhone 14 Pro Max: Dynamic Island and 48MP Camera",
@@ -130,7 +130,7 @@ export const articlesData = [
     id: "iphone-12-pro-max",
     brand: "Apple",
     slug: "iphone-12-pro-max",
-    cover: "/assets/iphone/iphone-12-pro-max.png",
+    cover: "/assets/iphone/iphone-12-pro-max.webp",
     title: {
       fa: "آیفون ۱۲ پرو مکس: آغاز عصر 5G و MagSafe",
       en: "iPhone 12 Pro Max: The Dawn of 5G and MagSafe",
@@ -156,7 +156,7 @@ export const articlesData = [
     id: "s24-ultra-ai-revolution",
     brand: "Samsung",
     slug: "galaxy-s24-ultra-ai-revolution",
-    cover: "/assets/samsung/galaxy-s24-ultra.png",
+    cover: "/assets/samsung/galaxy-s24-ultra.webp",
     title: {
       fa: "گلکسی S24 اولترا: انقلاب هوش مصنوعی در جیب تو",
       en: "Galaxy S24 Ultra: The AI Revolution in Your Pocket",
@@ -225,7 +225,7 @@ export const articlesData = [
     id: "z-flip6-genz-style",
     brand: "Samsung",
     slug: "z-flip-6-style-durability-review",
-    cover: "/assets/samsung/galaxy-z-flip6.png",
+    cover: "/assets/samsung/galaxy-z-flip6.webp",
     title: {
       fa: "Z Flip 6: چرا نسل جدید عاشق این گوشی تاشو شده؟",
       en: "Z Flip 6: Why the New Generation Loves This Foldable?",
@@ -317,11 +317,11 @@ export const articlesData = [
     publishDate: "2025-06-01",
     tags: ["مقایسه", "تحلیلی", "iPhone 14", "iPhone 15", "iPhone 16", "iPhone 17", "تکامل", "Apple Intelligence", "پیش‌بینی", "آیفون ۱۸"],
     media: [
-      { type: "image", src: "/assets/iphone/iphone18-promax-hero.png", alt: "iPhone 18 Pro Max Hero" },
+      { type: "image", src: "/assets/iphone/iphone18-promax-hero.webp", alt: "iPhone 18 Pro Max Hero" },
       { type: "image", src: "/assets/iphone/iphone-17-pro-max.png", alt: "iPhone 17 Pro Max" },
       { type: "image", src: "/assets/iphone/iphone-16-pro-max.png", alt: "iPhone 16 Pro Max" },
       { type: "image", src: "/assets/iphone/iphone-15-pro-max.png", alt: "iPhone 15 Pro Max" },
-      { type: "image", src: "/assets/iphone/iphone-14-pro-max.png", alt: "iPhone 14 Pro Max" },
+      { type: "image", src: "/assets/iphone/iphone-14-pro-max.webp", alt: "iPhone 14 Pro Max" },
       { type: "image", src: "/assets/iphone/iphone-18-promax.png", alt: "iPhone 18 Pro Max Concept" }
     ]
   }

@@ -13,3 +13,11 @@ createRoot(document.getElementById("root")).render(
     </BrowserRouter>
   </StrictMode>
 );
+
+// If a lazy chunk from an older deploy is missing, reload once to get the new files.
+window.addEventListener("vite:preloadError", () => {
+  if (!sessionStorage.getItem("chunk-reload")) {
+    sessionStorage.setItem("chunk-reload", "1");
+    window.location.reload();
+  }
+});

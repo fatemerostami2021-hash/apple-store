@@ -20,7 +20,7 @@ const seriesData = [
     id: 's-series',
     name: { en: 'Galaxy S Series', fa: 'سری گلکسی S' },
     description: { en: 'Premium flagship smartphones', fa: 'پرچمداران برتر سامسونگ' },
-    image: '/assets/samsung-megamenu/galaxy-s-samsung.png',
+    image: '/assets/samsung-megamenu/galaxy-s-samsung.webp',
     color: '#D4AF37',
     slug: 'galaxy-s',
     filter: (product) => 
@@ -31,7 +31,7 @@ const seriesData = [
     id: 'z-series',
     name: { en: 'Galaxy Z Series', fa: 'سری گلکسی Z' },
     description: { en: 'Foldable innovation', fa: 'نوآوری تاشو' },
-    image: '/assets/samsung-megamenu/galaxy-zfold.png',
+    image: '/assets/samsung-megamenu/galaxy-zfold.webp',
     color: '#6C5CE7',
     slug: 'galaxy-z',
     filter: (product) => 
@@ -53,7 +53,7 @@ const seriesData = [
     id: 'm-series',
     name: { en: 'Galaxy M Series', fa: 'سری گلکسی M' },
     description: { en: 'Monster performance', fa: 'عملکرد هیولایی' },
-    image: '/assets/samsung-megamenu/galaxy-m34-5g.png',
+    image: '/assets/samsung-megamenu/galaxy-m34-5g.webp',
     color: '#0984E3',
     slug: 'galaxy-m',
     filter: (product) => 
@@ -64,7 +64,7 @@ const seriesData = [
     id: 'note-series',
     name: { en: 'Galaxy Note Series', fa: 'سری گلکسی نوت' },
     description: { en: 'Productivity powerhouse', fa: 'نیروگاه بهره‌وری' },
-    image: '/assets/samsung-megamenu/galaxy-note-samsung.png',
+    image: '/assets/samsung-megamenu/galaxy-note-samsung.webp',
     color: '#6C5CE7',
     slug: 'galaxy-note',
     filter: (product) => 

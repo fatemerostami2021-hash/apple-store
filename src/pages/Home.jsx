@@ -143,11 +143,11 @@ const Home = () => {
   // تنظیمات Swiper بر اساس عرض صفحه (بهینه‌سازی موبایل)
   const getSwiperConfig = () => {
     if (screenWidth < 360) {
-      return { slidesPerView: 1, spaceBetween: 6, pagination: true, navigation: false, autoplay: false };
+      return { slidesPerView: 1, spaceBetween: 6, pagination: true, navigation: false, autoplay: true };
     } else if (screenWidth < 480) {
-      return { slidesPerView: 1, spaceBetween: 8, pagination: true, navigation: false, autoplay: false };
+      return { slidesPerView: 1, spaceBetween: 8, pagination: true, navigation: false, autoplay: true };
     } else if (screenWidth < 640) {
-      return { slidesPerView: 1.5, spaceBetween: 10, pagination: true, navigation: false, autoplay: false };
+      return { slidesPerView: 1.5, spaceBetween: 10, pagination: true, navigation: false, autoplay: true };
     } else if (screenWidth < 768) {
       return { slidesPerView: 2, spaceBetween: 12, pagination: true, navigation: false, autoplay: true };
     } else if (screenWidth < 1024) {
@@ -160,6 +160,7 @@ const Home = () => {
   };
 
   const swiperConfig = getSwiperConfig();
+  const featuredShown = filteredProducts.slice(0, maxFeaturedProducts);
 
   const getGridCols = () => {
     if (screenWidth < 360) return "grid-cols-1";
@@ -184,9 +185,9 @@ const Home = () => {
       <FilterBar activeFilter={activeFilter} setActiveFilter={setActiveFilter} />
 
       {/* ════════════════════ Featured Swiper ════════════════════ */}
-      <section className="py-3 sm:py-6 w-full min-h-[34.5rem] sm:min-h-0">
+      <section className="py-6 sm:py-10 w-full">
         <div className="w-full px-2 sm:px-4 md:px-6">
-          <h2 className="text-lg sm:text-2xl md:text-3xl font-black text-center mb-3 sm:mb-4 transition-colors duration-300 text-neutral-900 dark:text-amber-400">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-center mb-4 sm:mb-6 transition-colors duration-300 text-neutral-900 dark:text-amber-400">
             {t("home.featured_products") || (isRTL ? "محصولات ویژه" : "Featured Products")}
           </h2>
 
@@ -214,17 +215,18 @@ const Home = () => {
                 bulletClass: 'swiper-pagination-bullet !bg-amber-500/50',
                 bulletActiveClass: '!bg-amber-500'
               } : false}
-              autoplay={swiperConfig.autoplay && filteredProducts.length > swiperConfig.slidesPerView ? { 
-                delay: isMobile ? 5000 : 4000, 
-                disableOnInteraction: false 
+              autoplay={featuredShown.length > Math.ceil(swiperConfig.slidesPerView) ? {
+                delay: isMobile ? 3500 : 3200,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true
               } : false}
-              speed={isMobile ? 300 : 600}
-              loop={filteredProducts.length > swiperConfig.slidesPerView}
-              loopAdditionalSlides={swiperConfig.slidesPerView}
+              speed={isMobile ? 400 : 700}
+              loop={featuredShown.length >= Math.ceil(swiperConfig.slidesPerView) * 2 + 1}
+              rewind={featuredShown.length < Math.ceil(swiperConfig.slidesPerView) * 2 + 1}
               watchSlidesProgress
               className="pb-6 sm:pb-10"
             >
-              {filteredProducts.slice(0, maxFeaturedProducts).map((p) => (
+              {featuredShown.map((p) => (
                 <SwiperSlide key={p._id || p.id} className="h-auto">
                   <div className={`${isMobile ? 'px-0.5' : 'px-2'} h-full`}>
                     <ProductCard product={p} onQuickView={setSelectedProduct} />
@@ -243,7 +245,7 @@ const Home = () => {
         
         <div className="relative w-full h-[150px] sm:h-[260px] md:h-[340px] lg:h-[420px] overflow-hidden mb-4 sm:mb-10 md:mb-14 rounded-xl sm:rounded-2xl md:rounded-3xl">
           <img
-            src="/images/apple-hero-product-home.png"
+            src="/images/apple-hero-product-home.webp"
             alt="Apple Vision Pro"
             loading="lazy"
             className="w-full h-full object-cover object-center"

@@ -17,9 +17,11 @@
 - SEO: `npm run build` also runs scripts/postbuild-seo.mjs -> per-page static HTML with title/description/canonical/OG/JSON-LD for all 111 pages + sitemap.xml + robots.txt. Domain comes from SITE_URL or Vercel's production domain automatically.
 - Cookie notice (src/components/ui/CookieNotice.jsx) and /privacy, /terms pages (src/pages/legal/LegalPage.jsx). Legal text is a plain template: have it reviewed before relying on it.
 
-## Stage 5: professional search
-- Old header search only scanned a stale articles file (title+summary). Replaced by a full engine: src/lib/searchEngine.js
-  (products, articles incl. full text, pages; Persian+English in one index; typo tolerance; synonyms).
-- Mega menu overlay: src/components/search/SearchOverlay.jsx (categories, popular + recent searches, products, latest articles;
-  results with tabs, highlighting, keyboard navigation; Ctrl/Cmd+K or "/" opens it). Full results page: /search?q=...
-- Article image paths that never existed now fall back to the article cover (scripts/build-static-data.mjs).
+## upgrade4 (header, hero, featured, speed)
+- Header: minimal bar (logo, nav, search, language, theme, cart). On phones only logo/search/cart/menu; language + theme are inside the menu. Search now finds products and articles.
+- Hero: product image and video share ONE frame, no more big gap under the header; autoplay with CSS progress bar; bigger fonts.
+- Featured products: cards no longer start invisible (that was the "disappearing gallery"); gallery autoplays by itself on all screens.
+- Blank page after deploy FIXED: the PWA service worker kept old HTML/JS. Now pages load network-first and nothing stale is precached.
+- Fonts: the three IRANYekanX .woff2 files in the repo were 0 bytes (broken). The site now uses the free Vazirmatn font under the same family name.
+- Images: 60 big PNG/JPG converted to WebP (-3.5 MB); wrong paths fixed (galexy/galaxy S26 404); missing /images/placeholder.png created.
+- Backend is not needed: data comes from src/data/static.

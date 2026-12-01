@@ -1,6 +1,6 @@
 import React, { useMemo, useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination } from "swiper/modules";
+import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { HiOutlineArrowLeft, HiOutlineArrowRight, HiOutlineSparkles } from "react-icons/hi";
@@ -11,23 +11,6 @@ import "swiper/css/navigation";
 
 import ProductCard from "./product/ProductCard";
 import FeaturedBackground from "../animations/FeaturedBackground";
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1, delayChildren: 0.2 }
-  }
-};
-
-const itemVariants = {
-  hidden: { y: 30, opacity: 0 },
-  visible: {
-    y: 0,
-    opacity: 1,
-    transition: { type: "spring", stiffness: 100, damping: 12 }
-  }
-};
 
 export default function FeaturedProducts({
   products,
@@ -56,7 +39,7 @@ export default function FeaturedProducts({
 
   // ✅ تعداد اسلایدها برای لوپ
   const slideCount = stableProducts.length;
-  const enableLoop = slideCount > 4;
+  const enableLoop = slideCount > 7;
 
   const content = useMemo(() => ({
     title: title || (isFa ? "محصولات ویژه" : "Featured Products"),
@@ -76,12 +59,8 @@ export default function FeaturedProducts({
   }
 
   return (
-    <motion.section
+    <section
       dir={isRTL ? "rtl" : "ltr"}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.15 }}
-      variants={containerVariants}
       className={`
         relative overflow-hidden py-16 md:py-24 w-full 
         bg-gradient-to-b from-gray-50 via-gray-100 to-gray-50 
@@ -95,14 +74,11 @@ export default function FeaturedProducts({
       <div className="relative z-10 max-w-[1600px] mx-auto px-4 md:px-8 lg:px-12">
         
         {/* Header */}
-        <motion.div 
-          variants={itemVariants}
-          className="flex flex-col md:flex-row items-start md:items-end justify-between mb-10 md:mb-14 gap-4"
-        >
+        <div className="flex flex-col md:flex-row items-start md:items-end justify-between mb-8 md:mb-12 gap-4">
           <div className={`flex-1 ${isRTL ? "md:text-right" : "md:text-left"}`}>
             <div className="flex items-center gap-2 mb-2">
               <HiOutlineSparkles className="text-amber-500 text-lg" />
-              <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-amber-600 dark:text-amber-400">
+              <span className="text-sm font-bold text-amber-600 dark:text-amber-400">
                 {isFa ? "منتخب" : "Curated"}
               </span>
             </div>
@@ -125,15 +101,18 @@ export default function FeaturedProducts({
             <span>{content.viewAll}</span>
             {isRTL ? <HiOutlineArrowLeft className="w-4 h-4" /> : <HiOutlineArrowRight className="w-4 h-4" />}
           </motion.button>
-        </motion.div>
+        </div>
 
         {/* Swiper */}
-        <motion.div variants={itemVariants} className="relative group">
+        <div className="relative group">
           <Swiper
-            modules={[Navigation, Pagination]}
+            modules={[Navigation, Pagination, Autoplay]}
             spaceBetween={24}
             slidesPerView={1.4}
             loop={enableLoop}
+            rewind={!enableLoop}
+            autoplay={{ delay: 3200, disableOnInteraction: false, pauseOnMouseEnter: true }}
+            dir={isRTL ? "rtl" : "ltr"}
             grabCursor={true}
             watchSlidesProgress={true}
             onBeforeInit={(swiper) => {
@@ -158,15 +137,9 @@ export default function FeaturedProducts({
                   key={productId || `product-${index}`}
                   className="h-auto"
                 >
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.05, duration: 0.5 }}
-                    viewport={{ once: true }}
-                    className="h-full p-1"
-                  >
+                  <div className="h-full p-1">
                     <ProductCard product={product} />
-                  </motion.div>
+                  </div>
                 </SwiperSlide>
               );
             })}
@@ -226,20 +199,17 @@ export default function FeaturedProducts({
           {showPagination && (
             <div ref={paginationRef} className="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 flex justify-center gap-1.5 w-full" />
           )}
-        </motion.div>
+        </div>
 
         {/* Mobile View All Button */}
-        <motion.div 
-          variants={itemVariants}
-          className="mt-8 flex md:hidden justify-center"
-        >
+        <div className="mt-8 flex md:hidden justify-center">
           <button
             onClick={() => navigate("/products")}
             className="w-full max-w-xs py-3.5 rounded-full bg-amber-500 text-black text-sm font-bold tracking-wide hover:bg-amber-400 transition-colors shadow-lg"
           >
             {content.viewAll}
           </button>
-        </motion.div>
+        </div>
       </div>
 
       <style>{`
@@ -274,6 +244,6 @@ export default function FeaturedProducts({
           }
         }
       `}</style>
-    </motion.section>
+    </section>
   );
 }

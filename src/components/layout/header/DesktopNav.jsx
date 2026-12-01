@@ -80,14 +80,12 @@ export default function DesktopNav() {
 
   return (
     <nav
-      className={`hidden lg:flex items-center gap-10 text-[15px] font-semibold relative ${
+      className={`hidden lg:flex items-center gap-8 xl:gap-10 text-base font-semibold relative ${
         isDark ? "text-white" : "text-black"
       }`}
     >
       {headerItems.map((item) => {
-        const Icon = iconMap[item.id] || iconMap.default;
-
-        return (
+                return (
           <div
             key={item.id}
             className="relative group"
@@ -98,7 +96,7 @@ export default function DesktopNav() {
               <NavLink
                 to={item.path}
                 className={({ isActive }) =>
-                  `flex items-center gap-2 transition font-bold ${
+                  `flex items-center gap-2 py-2 transition font-semibold ${
                     isActive
                       ? "text-yellow-500"
                       : isDark
@@ -107,7 +105,6 @@ export default function DesktopNav() {
                   }`
                 }
               >
-                <Icon size={16} className="shrink-0" />
                 <span>{t(item.labelKey)}</span>
               </NavLink>
             )}
@@ -116,7 +113,7 @@ export default function DesktopNav() {
               <>
                 <button
                   type="button"
-                  className={`relative flex items-center gap-2 bg-transparent border-0 transition font-bold ${
+                  className={`relative flex items-center gap-2 py-2 bg-transparent border-0 transition font-semibold ${
                     hoverId === item.id
                       ? "text-yellow-500"
                       : isDark
@@ -124,7 +121,6 @@ export default function DesktopNav() {
                       : "text-black hover:text-yellow-500"
                   }`}
                 >
-                  <Icon size={16} className="shrink-0" />
                   <span>{t(item.labelKey)}</span>
 
                   {/* arrow indicator */}

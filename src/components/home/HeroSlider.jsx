@@ -8,12 +8,10 @@ import "swiper/css/navigation";
 
 import { useTranslation } from "react-i18next";
 import { useState, useEffect, useCallback, useRef } from "react";
-import { motion } from "framer-motion";
 import {
   HiOutlineShoppingBag,
   HiOutlineSparkles,
   HiOutlineEye,
-  HiOutlineArrowRight,
   HiPlay,
   HiPause,
 } from "react-icons/hi";
@@ -21,7 +19,6 @@ import {
 import HeroBackground from "../../animations/HeroBackground";
 import WaveCircleText from "../../animations/WaveCircleText";
 import { useTheme } from "../../store/theme";
-import { fadeIn } from "../../animations/variants";
 import { useSlides } from "../../hooks/useSlides";
 import { useCart } from "../../hooks/useCart.jsx";
 
@@ -127,7 +124,7 @@ const FloatingVideo = ({ darkMode, isRTL, isActive, shouldLoad }) => {
               d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
             />
           </svg>
-          <span className="text-[8px] md:text-[10px] text-white/70">
+          <span className="text-xs text-white/70">
             Video Error
           </span>
         </div>
@@ -141,7 +138,7 @@ const FloatingVideo = ({ darkMode, isRTL, isActive, shouldLoad }) => {
       <video
         ref={videoRef}
         src={VIDEO_PATH}
-        className="w-full h-full object-contain"
+        className="w-full h-full object-cover"
         loop
         muted={isMuted}
         playsInline
@@ -158,7 +155,7 @@ const FloatingVideo = ({ darkMode, isRTL, isActive, shouldLoad }) => {
       <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between gap-1 md:gap-3">
         <button
           onClick={togglePlay}
-          className="w-7 h-7 md:w-10 md:h-10 rounded-full bg-black/60 backdrop-blur-md border border-white/30 flex items-center justify-center text-white hover:text-amber-400 hover:border-amber-400/50 transition-all duration-300 hover:scale-110 z-10"
+          className="w-9 h-9 rounded-full bg-black/60 backdrop-blur-md border border-white/30 flex items-center justify-center text-white hover:text-amber-400 hover:border-amber-400/50 transition-all duration-300 hover:scale-110 z-10"
           aria-label={isPlaying ? "Pause" : "Play"}
         >
           {isPlaying ? (
@@ -170,7 +167,7 @@ const FloatingVideo = ({ darkMode, isRTL, isActive, shouldLoad }) => {
 
         <button
           onClick={toggleMute}
-          className="w-7 h-7 md:w-10 md:h-10 rounded-full bg-black/60 backdrop-blur-md border border-white/30 flex items-center justify-center text-white hover:text-amber-400 hover:border-amber-400/50 transition-all duration-300 hover:scale-110 z-10"
+          className="w-9 h-9 rounded-full bg-black/60 backdrop-blur-md border border-white/30 flex items-center justify-center text-white hover:text-amber-400 hover:border-amber-400/50 transition-all duration-300 hover:scale-110 z-10"
           aria-label={isMuted ? "Unmute" : "Mute"}
         >
           {isMuted ? (
@@ -212,7 +209,7 @@ const FloatingVideo = ({ darkMode, isRTL, isActive, shouldLoad }) => {
       </div>
 
       <div className="absolute top-2 left-2 md:top-3 md:left-3 z-10">
-        <span className="text-[6px] md:text-[9px] font-bold uppercase px-1.5 py-0.5 md:px-2.5 md:py-1 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 text-white/70 tracking-wider">
+        <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 text-white/70 tracking-wider">
           {isRTL ? "تبلیغ" : "Ad"}
         </span>
       </div>
@@ -259,7 +256,7 @@ const getDefaultSlides = (isRTL) => [
     description: isRTL
       ? "دوربین ۲۰۰ مگاپیکسل · هوش مصنوعی · قلم S Pen"
       : "200MP camera · AI features · S Pen included",
-    image: "/assets/galexy-series-s/galaxy-s26-ultra.png",
+    image: "/assets/galexy-series-s/galaxy-s-26.png",
     price: 1199,
     buttonText: { en: "Buy Now", fa: "خرید" },
     articleSlug: "galaxy-s26-ultra",
@@ -267,102 +264,36 @@ const getDefaultSlides = (isRTL) => [
 ];
 
 // ============================================================
-// 📝 کامپوننت TypingText
-// ============================================================
-const TypingText = ({ texts, className }) => {
-  const [currentTextIndex, setCurrentTextIndex] = useState(0);
-  const [currentText, setCurrentText] = useState(() => texts[0] || "");
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [isInitial, setIsInitial] = useState(true);
-
-  useEffect(() => {
-    const currentFullText = texts[currentTextIndex];
-    let timeout;
-
-    if (!isDeleting) {
-      if (currentText.length < currentFullText.length) {
-        const speed = isInitial ? 0 : 80;
-        timeout = setTimeout(() => {
-          setCurrentText(currentFullText.slice(0, currentText.length + 1));
-          setIsInitial(false);
-        }, speed);
-      } else {
-        timeout = setTimeout(() => {
-          setIsDeleting(true);
-        }, 3000);
-      }
-    } else {
-      if (currentText.length > 0) {
-        timeout = setTimeout(() => {
-          setCurrentText(currentFullText.slice(0, currentText.length - 1));
-        }, 50);
-      } else {
-        setIsDeleting(false);
-        setCurrentTextIndex((prev) => (prev + 1) % texts.length);
-      }
-    }
-
-    return () => clearTimeout(timeout);
-  }, [currentText, currentTextIndex, isDeleting, texts, isInitial]);
-
-  return (
-    <span className={className}>
-      {currentText}
-      <span className="inline-block w-[3px] h-6 md:h-10 bg-amber-400 animate-pulse ml-1 align-middle" />
-    </span>
-  );
-};
-
-// ============================================================
 // 🏠 کامپوننت اصلی HeroSlider
 // ============================================================
+const AUTOPLAY_DELAY = 5000;
+
 const HeroSlider = () => {
   const { i18n } = useTranslation();
   const { theme } = useTheme();
   const navigate = useNavigate();
-
   const { addToCart } = useCart();
 
   const darkMode = theme === "dark";
   const currentLang = i18n.resolvedLanguage || i18n.language || "fa";
   const isRTL = currentLang.startsWith("fa");
 
-  const { slides: slidesFromDB, loading } = useSlides();
+  const { slides: slidesFromDB } = useSlides();
 
   const [slides, setSlides] = useState(() => getDefaultSlides(isRTL));
   const [usingDefaults, setUsingDefaults] = useState(true);
-
-  const [mouse, setMouse] = useState({ x: 0, y: 0 });
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isHovering, setIsHovering] = useState(false);
-  const [progress, setProgress] = useState(0);
-
-  const frame = useRef();
   const swiperRef = useRef(null);
-  const progressInterval = useRef(null);
-  const autoplayDelay = 5000;
-
-  const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
 
   useEffect(() => {
     if (!slidesFromDB || slidesFromDB.length === 0) return;
 
     const formatted = slidesFromDB.map((slide, index) => {
       let articleSlug = slide.articleSlug || "";
-
       if (!articleSlug) {
         const productSlug = slide.productId?.slug || slide.productId || "";
-        articleSlug = slide.articleSlug || slide.article || productSlug || "";
+        articleSlug = slide.article || productSlug || "";
       }
-
-      if (!articleSlug) {
-        const title = slide.title?.en || slide.title || "";
-        articleSlug = title
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, "-")
-          .replace(/^-|-$/g, "");
-      }
-
       return {
         id: slide._id || `slide-${index}`,
         brand: slide.brand || "Apple",
@@ -370,7 +301,7 @@ const HeroSlider = () => {
         subtitle: isRTL ? slide.subtitle?.fa : slide.subtitle?.en,
         description: isRTL ? slide.description?.fa : slide.description?.en,
         image: slide.image || "/images/placeholder.png",
-        articleSlug: articleSlug,
+        articleSlug,
         productId: slide.productId?._id || slide.productId || null,
         price: slide.price || slide.productId?.price || 0,
         buttonText: {
@@ -382,71 +313,35 @@ const HeroSlider = () => {
       };
     });
 
-    const sorted = formatted
+    const seen = new Set();
+    const unique = formatted
       .filter((s) => s.active)
-      .sort((a, b) => a.order - b.order);
+      .sort((a, b) => a.order - b.order)
+      .filter((s) => (seen.has(s.image) ? false : (seen.add(s.image), true)));
 
-    const seenImages = new Set();
-    const uniqueSlides = sorted.filter((slide) => {
-      const imageKey = slide.image;
-      if (seenImages.has(imageKey)) return false;
-      seenImages.add(imageKey);
-      return true;
-    });
-
-    if (uniqueSlides.length > 0) {
-      setSlides(uniqueSlides);
+    if (unique.length > 0) {
+      setSlides(unique);
       setUsingDefaults(false);
     }
   }, [slidesFromDB, isRTL]);
 
   useEffect(() => {
-    if (usingDefaults) {
-      setSlides(getDefaultSlides(isRTL));
-    }
+    if (usingDefaults) setSlides(getDefaultSlides(isRTL));
   }, [isRTL, usingDefaults]);
 
-  const startProgress = useCallback(() => {
-    setProgress(0);
-    if (progressInterval.current) clearInterval(progressInterval.current);
+  useEffect(() => {
+    const swiper = swiperRef.current?.swiper;
+    if (swiper) {
+      swiper.changeDirection(isRTL ? "rtl" : "ltr");
+      swiper.update();
+    }
+  }, [isRTL]);
 
-    const startTime = Date.now();
-    progressInterval.current = setInterval(() => {
-      const elapsed = Date.now() - startTime;
-      const newProgress = (elapsed / autoplayDelay) * 100;
-      if (newProgress >= 100) {
-        clearInterval(progressInterval.current);
-        setProgress(100);
-      } else {
-        setProgress(newProgress);
-      }
-    }, 16);
-  }, []);
-
-  const stopProgress = useCallback(() => {
-    if (progressInterval.current) clearInterval(progressInterval.current);
-  }, []);
-
-  const handleMove = useCallback(
-    (e) => {
-      if (isMobile) return;
-      cancelAnimationFrame(frame.current);
-      frame.current = requestAnimationFrame(() => {
-        const x = (e.clientX / window.innerWidth - 0.5) * 20;
-        const y = (e.clientY / window.innerHeight - 0.5) * 20;
-        setMouse({ x, y });
-      });
-    },
-    [isMobile]
-  );
-
-  const getButtonText = (slide) => {
-    if (!slide?.buttonText) return isRTL ? "خرید" : "Buy Now";
-    return isRTL ? slide.buttonText.fa : slide.buttonText.en;
-  };
+  const getButtonText = (slide) =>
+    isRTL ? slide.buttonText?.fa || "خرید" : slide.buttonText?.en || "Buy Now";
 
   const handleAddToCart = (slide) => {
-    // Never add a 0-price line: slides without a priced product open the product/shop instead.
+    // Slides without a priced product open the shop instead of adding a 0-price line.
     if (!slide.price) {
       navigate(slide.productId ? `/product/${slide.productId}` : "/products");
       return;
@@ -454,7 +349,7 @@ const HeroSlider = () => {
     addToCart({
       id: slide.productId || slide.id,
       name: slide.title,
-      price: slide.price || 0,
+      price: slide.price,
       image: slide.image,
       thumbnail: slide.image,
       qty: 1,
@@ -463,36 +358,7 @@ const HeroSlider = () => {
     navigate("/cart");
   };
 
-  const handleViewArticle = (articleSlug) => {
-    if (articleSlug) {
-      navigate(`/articles/${articleSlug}`);
-    }
-  };
-
-  const getTypingTexts = (slide) => {
-    const title = slide.title;
-    return [title, title, title, title, title];
-  };
-
-  useEffect(() => {
-    if (swiperRef.current && swiperRef.current.swiper) {
-      const swiper = swiperRef.current.swiper;
-      swiper.changeDirection(isRTL ? "rtl" : "ltr");
-      swiper.update();
-    }
-  }, [isRTL]);
-
-  useEffect(() => {
-    if (!isHovering) {
-      startProgress();
-    } else {
-      stopProgress();
-    }
-    return () => stopProgress();
-  }, [activeIndex, isHovering, startProgress, stopProgress]);
-
-  // ── پنجره‌ی بارگذاری ویدیو: اسلاید فعال + همسایه‌های بلافصل ──
-  // این مقدار تعیین می‌کند کدام اسلایدها واقعاً src ویدیو می‌گیرند.
+  // Only the active slide and its two neighbours load the video.
   const shouldLoadVideo = useCallback(
     (idx) => {
       const n = slides.length;
@@ -504,374 +370,179 @@ const HeroSlider = () => {
     [activeIndex, slides.length]
   );
 
+  const canLoop = slides.length > 3;
+
   return (
     <section
       dir={isRTL ? "rtl" : "ltr"}
-      onMouseMove={handleMove}
-      onMouseEnter={() => setIsHovering(true)}
-      onMouseLeave={() => setIsHovering(false)}
-      className="relative w-full min-h-[420px] md:h-[680px] overflow-hidden group"
+      aria-label={isRTL ? "محصولات ویژه" : "Featured"}
+      className="relative w-full overflow-hidden group"
     >
       <HeroBackground darkMode={darkMode} />
       <WaveCircleText darkMode={darkMode} />
 
-      <div className="absolute top-0 left-0 right-0 z-50 h-1 bg-white/20">
-        <motion.div
-          className="h-full bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 rounded-r-full"
-          style={{ width: `${progress}%` }}
-          transition={{ duration: 0.016 }}
+      {/* Autoplay progress: pure CSS, no per-frame React state */}
+      <div className="absolute top-0 inset-x-0 z-40 h-1 bg-white/10">
+        <div
+          key={`${activeIndex}-${currentLang}`}
+          className="hero-progress h-full bg-gradient-to-r from-amber-400 to-amber-600"
         />
       </div>
 
       <Swiper
         ref={swiperRef}
-        key={`swiper-${currentLang}`}
+        key={`swiper-${currentLang}-${slides.length}`}
         modules={[Autoplay, Pagination, Navigation]}
         slidesPerView={1}
-        loop={true}
-        speed={isMobile ? 600 : 1200}
+        loop={canLoop}
+        rewind={!canLoop}
+        speed={700}
         dir={isRTL ? "rtl" : "ltr"}
-        autoplay={{
-          delay: autoplayDelay,
-          disableOnInteraction: false,
-          pauseOnMouseEnter: true,
-        }}
-        pagination={{
-          clickable: true,
-          el: ".hero-pagination",
-          dynamicBullets: false,
-        }}
-        navigation={{
-          nextEl: ".hero-next",
-          prevEl: ".hero-prev",
-        }}
-        onSlideChange={(swiper) => {
-          setActiveIndex(swiper.realIndex);
-          startProgress();
-        }}
-        onAutoplayStop={stopProgress}
-        onAutoplayStart={startProgress}
-        className="w-full h-full"
+        autoplay={{ delay: AUTOPLAY_DELAY, disableOnInteraction: false, pauseOnMouseEnter: true }}
+        pagination={{ clickable: true, el: ".hero-pagination" }}
+        navigation={{ nextEl: ".hero-next", prevEl: ".hero-prev" }}
+        onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
+        className="w-full"
       >
         {slides.map((slide, idx) => (
           <SwiperSlide key={`${slide.id}-${currentLang}`}>
-            <div
-              className={`
-                relative flex flex-col md:flex-row 
-                items-center justify-center 
-                h-full w-full 
-                px-2 md:px-6 lg:px-20 
-                gap-1 md:gap-6 
-                py-2 md:py-0
-                overflow-hidden
-                ${isRTL ? "md:flex-row-reverse text-right" : "md:flex-row text-left"}
-              `}
-            >
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9, x: isRTL ? 50 : -50 }}
-                animate={{ opacity: 1, scale: 1, x: 0 }}
-                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                className={`
-                  relative w-full md:w-[55%] 
-                  h-[calc(100vw*1.23)] sm:h-[50%] md:h-full 
-                  flex items-center justify-center
-                  perspective-[2000px] z-10
-                  order-1 md:order-2
-                  ${isRTL ? "md:justify-start" : "md:justify-end"}
-                `}
-              >
-                <div
-                  className="absolute w-[50%] h-[50%] blur-[90px] opacity-30 pointer-events-none"
-                  style={{
-                    background: `radial-gradient(
-                      circle at ${50 + mouse.x}% ${50 + mouse.y}%,
-                      ${darkMode ? "rgba(255,255,255,.9)" : "#3b82f6"},
-                      ${darkMode ? "rgba(212,175,55,0.3)" : "transparent"} 70%
-                    )`,
-                  }}
-                />
-
-                <motion.img
-                  key={`${slide.id}-${currentLang}`}
-                  initial={{ scale: 0.85, opacity: 0, x: isRTL ? 100 : -100 }}
-                  animate={{ scale: 1.03, opacity: 1, x: 0 }}
-                  exit={{ scale: 0.85, opacity: 0, x: isRTL ? -100 : 100 }}
-                  transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
-                  whileHover={
-                    isMobile
-                      ? {}
-                      : { scale: 1.05, rotateY: mouse.x * 0.3, rotateX: -mouse.y * 0.3 }
-                  }
-                  src={slide.image}
-                  alt={slide.title}
-                  draggable={false}
-                  loading={idx === 0 ? "eager" : "lazy"}
-                  fetchpriority={idx === 0 ? "high" : "auto"}
-                  decoding="async"
-                  className="hero-product-image relative w-[92%] md:w-[88%] lg:w-[92%] max-h-[88%] md:max-h-[92%] object-contain select-none will-change-transform drop-shadow-[0_60px_120px_rgba(0,0,0,0.35)]"
-                  style={{
-                    transform: isMobile
-                      ? `translateZ(0)`
-                      : `translateZ(0) translate3d(${mouse.x * 0.8}px, ${mouse.y * 0.8}px, 0)`,
-                  }}
-                  onError={(e) => {
-                    e.target.src = "/images/placeholder.png";
-                  }}
-                />
-              </motion.div>
-
-              <motion.div
-                variants={fadeIn(isRTL ? "left" : "right", 0.3)}
-                initial="hidden"
-                animate="show"
-                whileHover={isMobile ? {} : { y: -6, scale: 1.02 }}
-                transition={{ type: "spring", stiffness: 280, damping: 20 }}
-                className="hero-card relative z-30 w-[95%] md:w-[48%] lg:w-[38%] p-2 md:p-5 lg:p-7 order-2 md:order-1"
-              >
-                {/* 🎥 ویدیو - فقط ۳ اسلاید نزدیک واقعاً بارگذاری می‌شوند */}
-                <div className="w-full aspect-video rounded-lg md:rounded-xl overflow-hidden mb-2 md:mb-3 shadow-lg border border-white/10">
-                  <FloatingVideo
-                    darkMode={darkMode}
-                    isRTL={isRTL}
-                    isActive={idx === activeIndex}
-                    shouldLoad={shouldLoadVideo(idx)}
-                  />
+            <div className="mx-auto grid w-full max-w-[1400px] items-center gap-6 px-4 pt-8 pb-14 md:grid-cols-2 md:gap-10 md:px-10 md:pt-12 md:pb-16 lg:px-16">
+              {/* Media: product image + video share ONE frame */}
+              <div className="order-1 md:order-2 w-full">
+                <div className="hero-frame overflow-hidden rounded-3xl">
+                  <div className="relative flex aspect-[4/3] items-center justify-center p-4 md:aspect-[16/10] md:p-5">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute h-1/2 w-1/2 opacity-30 blur-[80px]"
+                      style={{
+                        background: darkMode
+                          ? "radial-gradient(circle, rgba(212,175,55,.8), transparent 70%)"
+                          : "radial-gradient(circle, #3b82f6, transparent 70%)",
+                      }}
+                    />
+                    <img
+                      src={slide.image}
+                      alt={slide.title}
+                      draggable={false}
+                      width="800"
+                      height="600"
+                      loading={idx === 0 ? "eager" : "lazy"}
+                      fetchpriority={idx === 0 ? "high" : "auto"}
+                      decoding="async"
+                      className="relative h-full w-full object-contain select-none drop-shadow-[0_30px_50px_rgba(0,0,0,0.35)]"
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = "/images/placeholder.png";
+                      }}
+                    />
+                  </div>
+                  <div className="aspect-[21/9] md:aspect-[24/9] w-full border-t border-white/10">
+                    <FloatingVideo
+                      darkMode={darkMode}
+                      isRTL={isRTL}
+                      isActive={idx === activeIndex}
+                      shouldLoad={shouldLoadVideo(idx)}
+                    />
+                  </div>
                 </div>
+              </div>
 
-                <div className="flex items-center gap-1 md:gap-2 mb-1 md:mb-2">
-                  <HiOutlineSparkles className="text-amber-400 text-[8px] md:text-sm flex-shrink-0" />
-                  <p className="hero-brand text-[7px] md:text-[11px] font-extrabold tracking-[0.2em] md:tracking-[0.25em] uppercase truncate">
-                    {slide.brand}
-                  </p>
-                </div>
-
-                <div className="min-h-[28px] md:min-h-[80px] lg:min-h-[100px]">
-                  <TypingText
-                    texts={getTypingTexts(slide)}
-                    className="hero-title text-base md:text-2xl lg:text-4xl font-black tracking-tight
-                               bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-600 
-                               bg-clip-text text-transparent
-                               drop-shadow-[0_0_20px_rgba(255,215,0,0.4)]"
-                  />
-                </div>
-
-                <p className="hero-subtitle mt-0.5 md:mt-2 text-[9px] md:text-base lg:text-lg font-bold opacity-90 line-clamp-1">
-                  {slide.subtitle}
+              {/* Text */}
+              <div className="order-2 md:order-1 flex flex-col items-start gap-3 md:gap-4">
+                <p className="hero-brand flex items-center gap-2 text-sm font-extrabold">
+                  <HiOutlineSparkles className="text-amber-400 text-lg shrink-0" />
+                  <span>{slide.brand}</span>
                 </p>
 
+                <h2 className="hero-title text-3xl font-black leading-tight sm:text-4xl lg:text-5xl bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-600 bg-clip-text text-transparent">
+                  {slide.title}
+                </h2>
+
+                {slide.subtitle && (
+                  <p className="text-lg font-bold leading-snug opacity-90 md:text-xl">{slide.subtitle}</p>
+                )}
+
                 {slide.description && (
-                  <p className="text-[7px] md:text-sm text-gray-400 mt-0.5 md:mt-1 opacity-70 font-medium line-clamp-1 md:line-clamp-2">
+                  <p className="max-w-xl text-base leading-relaxed opacity-75 md:text-lg line-clamp-3">
                     {slide.description}
                   </p>
                 )}
 
-                <div className="flex flex-col sm:flex-row gap-1 md:gap-2 mt-2 md:mt-4">
+                <div className="mt-2 flex w-full flex-wrap gap-3">
                   <button
+                    type="button"
                     onClick={() => handleAddToCart(slide)}
-                    className="hero-btn w-full sm:w-auto px-3 md:px-6 py-1.5 md:py-3 rounded-full text-[8px] md:text-sm font-black tracking-wide transition-all duration-300 group flex items-center justify-center gap-1 md:gap-2"
+                    className="hero-btn flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-base font-black"
                   >
                     <span>{getButtonText(slide)}</span>
-                    <HiOutlineShoppingBag className="w-3 h-3 md:w-4 md:h-4 group-hover:translate-x-1 transition-transform flex-shrink-0" />
+                    <HiOutlineShoppingBag className="h-5 w-5 shrink-0" />
                   </button>
 
                   {slide.articleSlug && (
                     <button
-                      onClick={() => handleViewArticle(slide.articleSlug)}
-                      className="w-full sm:w-auto px-3 md:px-5 py-1.5 md:py-3 rounded-full text-[8px] md:text-sm font-black tracking-wide transition-all duration-300 
-                                 bg-transparent border-2 border-amber-500/50 text-amber-400 
-                                 hover:bg-amber-500 hover:text-black hover:border-amber-500
-                                 flex items-center justify-center gap-1 md:gap-2 group"
+                      type="button"
+                      onClick={() => navigate(`/articles/${slide.articleSlug}`)}
+                      className="flex items-center justify-center gap-2 rounded-full border-2 border-amber-500/60 px-6 py-3.5 text-base font-black text-amber-500 transition-colors hover:bg-amber-500 hover:text-black"
                     >
-                      <HiOutlineEye className="w-3 h-3 md:w-4 md:h-4 group-hover:scale-110 transition flex-shrink-0" />
-                      <span className="whitespace-nowrap">
-                        {isRTL ? "مشاهده مقاله" : "View Article"}
-                      </span>
-                      <HiOutlineArrowRight className="w-2 h-2 md:w-3 md:h-3 group-hover:translate-x-1 transition hidden sm:block flex-shrink-0" />
+                      <HiOutlineEye className="h-5 w-5 shrink-0" />
+                      <span className="whitespace-nowrap">{isRTL ? "مشاهده مقاله" : "View Article"}</span>
                     </button>
                   )}
                 </div>
-              </motion.div>
+              </div>
             </div>
           </SwiperSlide>
         ))}
       </Swiper>
 
+      {/* Arrows: desktop only, they appear on hover */}
       <button
-        className="hero-prev absolute left-1 md:left-6 top-1/2 -translate-y-1/2 z-40
-                   w-8 h-8 md:w-12 md:h-12 rounded-full bg-black/40 backdrop-blur-md border border-white/20
-                   flex items-center justify-center text-white hover:text-amber-400 hover:bg-black/60
-                   hover:border-amber-400/50 hover:scale-110 transition-all duration-300 opacity-0
-                   group-hover:opacity-100 focus:opacity-100"
-        aria-label={isRTL ? "بعدی" : "Previous"}
+        type="button"
+        className="hero-prev absolute left-4 top-1/2 z-30 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white opacity-0 backdrop-blur-md transition hover:text-amber-400 group-hover:opacity-100 focus:opacity-100 md:flex"
+        aria-label={isRTL ? "قبلی" : "Previous"}
       >
-        <svg className="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2.5}
-            d={isRTL ? "M9 5l7 7-7 7" : "M15 19l-7-7 7-7"}
-          />
+        <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        className="hero-next absolute right-4 top-1/2 z-30 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white opacity-0 backdrop-blur-md transition hover:text-amber-400 group-hover:opacity-100 focus:opacity-100 md:flex"
+        aria-label={isRTL ? "بعدی" : "Next"}
+      >
+        <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
         </svg>
       </button>
 
-      <button
-        className="hero-next absolute right-1 md:right-6 top-1/2 -translate-y-1/2 z-40
-                   w-8 h-8 md:w-12 md:h-12 rounded-full bg-black/40 backdrop-blur-md border border-white/20
-                   flex items-center justify-center text-white hover:text-amber-400 hover:bg-black/60
-                   hover:border-amber-400/50 hover:scale-110 transition-all duration-300 opacity-0
-                   group-hover:opacity-100 focus:opacity-100"
-        aria-label={isRTL ? "قبلی" : "Next"}
-      >
-        <svg className="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2.5}
-            d={isRTL ? "M15 19l-7-7 7-7" : "M9 5l7 7-7 7"}
-          />
-        </svg>
-      </button>
-
-      <div className="hero-pagination absolute bottom-3 md:bottom-6 left-1/2 -translate-x-1/2 flex gap-2 md:gap-3 z-30" />
-
-      <div className="absolute bottom-3 md:bottom-6 right-2 md:right-6 z-30 hidden lg:block">
-        <div className="bg-black/40 backdrop-blur-md rounded-full px-2 md:px-4 py-0.5 md:py-2">
-          <span className="text-white text-[10px] md:text-sm font-mono font-bold">
-            {String(activeIndex + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
-          </span>
-        </div>
-      </div>
+      <div className="hero-pagination absolute bottom-4 left-1/2 z-30 flex -translate-x-1/2 gap-2 md:bottom-6" />
 
       <style>{`
-        .hero-card {
-          border-radius: 16px;
-          backdrop-filter: blur(20px) saturate(180%);
-          -webkit-backdrop-filter: blur(20px) saturate(180%);
-          background: rgba(255,255,255,0.08);
-          border: 1px solid rgba(255,255,255,0.12);
-          box-shadow: 0 25px 60px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
-          transition: all .3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        .hero-frame {
+          background: rgba(255,255,255,0.06);
+          border: 1px solid rgba(255,255,255,0.14);
+          box-shadow: 0 24px 60px rgba(0,0,0,0.35);
         }
-        html.dark .hero-card {
-          background: rgba(20,20,20,0.5);
-          border: 1px solid rgba(255,255,255,0.06);
-        }
-        @media (min-width: 768px) {
-          .hero-card {
-            border-radius: 24px;
-          }
-          .hero-card:hover {
-            transform: translateY(-8px) scale(1.01);
-            box-shadow: 0 40px 80px rgba(0,0,0,0.6);
-          }
-        }
-        .hero-brand {
-          letter-spacing: .4em;
-          font-weight: 900;
-          text-transform: uppercase;
-          opacity: .8;
-          color: #fbbf24;
-        }
-        .hero-subtitle {
-          line-height: 1.4;
-          opacity: .9;
-          max-width: 100%;
-        }
+        html.dark .hero-frame { background: rgba(20,20,20,0.55); border-color: rgba(255,255,255,0.08); }
+        .hero-brand { letter-spacing: .12em; color: #fbbf24; }
         .hero-btn {
           background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
-          color: white;
-          box-shadow: 0 8px 25px rgba(0,0,0,.4);
-          font-weight: 900;
+          color: #fff;
+          box-shadow: 0 8px 25px rgba(0,0,0,.35);
+          transition: transform .2s ease, box-shadow .2s ease;
         }
-        .hero-btn:hover {
-          transform: translateY(-2px) scale(1.03);
-          box-shadow: 0 15px 40px rgba(0,0,0,.5);
-        }
-        html.dark .hero-btn {
-          background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-          color: black;
-        }
+        .hero-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(0,0,0,.45); }
+        html.dark .hero-btn { background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); color: #000; }
         .hero-pagination .swiper-pagination-bullet {
-          width: 6px;
-          height: 6px;
-          background: #888;
-          opacity: .5;
-          transition: all .3s ease;
-          margin: 0 !important;
-          cursor: pointer;
+          width: 8px; height: 8px; background: #888; opacity: .5; margin: 0 !important; cursor: pointer;
+          transition: width .3s ease, background .3s ease;
         }
-        .hero-pagination .swiper-pagination-bullet-active {
-          width: 24px;
-          border-radius: 12px;
-          background: #fbbf24;
-          opacity: 1;
-        }
-        html.dark .hero-pagination .swiper-pagination-bullet-active {
-          background: #fbbf24;
-        }
-        .swiper {
-          overflow: visible !important;
-        }
-        .swiper-slide {
-          height: auto !important;
-        }
-        @keyframes blink {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0; }
-        }
-        .animate-pulse {
-          animation: blink 1s step-end infinite;
-        }
-
-        @media (max-width: 768px) {
-          .hero-card {
-            width: 100%;
-            padding: 8px 10px !important;
-            border-radius: 12px;
-            transform: none !important;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.3) !important;
-          }
-          .hero-card:hover {
-            transform: none !important;
-          }
-          .hero-title {
-            font-size: 1rem !important;
-            line-height: 1.2 !important;
-          }
-          .hero-subtitle {
-            max-width: 100%;
-            font-size: 0.65rem !important;
-            line-height: 1.3 !important;
-          }
-          .hero-btn {
-            padding: 4px 8px !important;
-            font-size: 8px !important;
-          }
-          .hero-brand {
-            letter-spacing: 0.15em;
-            font-size: 7px !important;
-          }
-          .hero-product-image {
-            width: 95% !important;
-            max-height: 90% !important;
-          }
-        }
-        @media (max-width: 480px) {
-          .hero-title {
-            font-size: 0.85rem !important;
-          }
-          .hero-card {
-            padding: 6px 8px !important;
-          }
-          .hero-btn {
-            padding: 3px 6px !important;
-            font-size: 7px !important;
-          }
-          .hero-product-image {
-            width: 96% !important;
-            max-height: 92% !important;
-          }
-        }
+        .hero-pagination .swiper-pagination-bullet-active { width: 26px; border-radius: 12px; background: #fbbf24; opacity: 1; }
+        .hero-progress { width: 0; animation: heroProgress ${AUTOPLAY_DELAY}ms linear forwards; }
+        .group:hover .hero-progress { animation-play-state: paused; }
+        @keyframes heroProgress { from { width: 0; } to { width: 100%; } }
+        @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+        .animate-pulse { animation: blink 1.4s ease-in-out infinite; }
       `}</style>
     </section>
   );

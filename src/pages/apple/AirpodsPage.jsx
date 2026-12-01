@@ -25,11 +25,11 @@ const airpodsModels = [
     price: 22000000,
     priceDisplay: "$549",
     colors: ["#D4AF37", "#2D2D2D", "#FFFFFF", "#4A6FA5", "#FF6B6B"],
-    image: "/assets/airpod/airpod-max.png",
+    image: "/assets/airpod/airpod-max.webp",
     gallery: [
-      "/assets/airpod/airpod-max.png",
-      "/assets/airpod/headphone-apple.png",
-      "/assets/airpod/apple-airpod.png",
+      "/assets/airpod/airpod-max.webp",
+      "/assets/airpod/headphone-apple.webp",
+      "/assets/airpod/apple-airpod.webp",
     ],
     features: [
       { en: "High-fidelity audio", fa: "صدای با کیفیت بالا" },
@@ -55,8 +55,8 @@ const airpodsModels = [
     price: 15000000,
     priceDisplay: "$249",
     colors: ["#FFFFFF", "#2D2D2D"],
-    image: "/assets/airpod/apple-airpod.png",
-    gallery: ["/assets/airpod/apple-airpod.png", "/assets/airpod/headphone-apple.png"],
+    image: "/assets/airpod/apple-airpod.webp",
+    gallery: ["/assets/airpod/apple-airpod.webp", "/assets/airpod/headphone-apple.webp"],
     features: [
       { en: "Adaptive Audio", fa: "صدای تطبیقی" },
       { en: "Active Noise Cancellation", fa: "حذف نویز فعال" },
@@ -228,7 +228,7 @@ const AirPodsHero = ({ isRTL, onBuyNow, onWatchVideo }) => {
             className="relative"
           >
             <div className="relative mx-auto aspect-square w-full max-w-md">
-              <ThreeDHeadphone image="/assets/airpod/airpod-max.png" alt="AirPods Max" className="h-full w-full" />
+              <ThreeDHeadphone image="/assets/airpod/airpod-max.webp" alt="AirPods Max" className="h-full w-full" />
 
               <motion.div
                 animate={{ y: [0, -10, 0] }}
@@ -571,7 +571,7 @@ export default function AirpodsPage() {
         <div className="max-w-6xl mx-auto px-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-3">
-              <img src="/assets/airpod/apple-airpod.png" alt="AirPods" className="h-8 w-auto" />
+              <img src="/assets/airpod/apple-airpod.webp" alt="AirPods" className="h-8 w-auto" />
               <span className="text-lg font-black text-neutral-900 dark:text-white">
                 {isRTL ? "ایرپاد" : "AirPods"}
               </span>

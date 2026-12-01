@@ -46,18 +46,7 @@ const slides = strip((db.slides || []).filter((s) => s.active !== false))
   });
 write("slides.json", slides);
 
-// Article images that were never uploaded: fall back to the article's own cover so nothing 404s.
-const fileExists = (p) => fs.existsSync(path.join(root, "public", p.replace(/^\//, "")));
-const healImages = (a) => {
-  const walk = (o) => {
-    if (typeof o === "string") return /^\/?(images|assets|uploads)\/.+\.(png|jpe?g|webp|svg)$/i.test(o) && !fileExists(o) && a.cover && fileExists(a.cover) ? a.cover : o;
-    if (Array.isArray(o)) return o.map(walk);
-    if (o && typeof o === "object") return Object.fromEntries(Object.entries(o).map(([k, v]) => [k, walk(v)]));
-    return o;
-  };
-  return walk(a);
-};
-const articles = fixPaths(strip(db.articles || [])).map(healImages).sort((a, b) => String(b.publishDate || "").localeCompare(String(a.publishDate || "")));
+const articles = strip(db.articles || []).sort((a, b) => String(b.publishDate || "").localeCompare(String(a.publishDate || "")));
 write("articles.json", articles);
 
 write("comments.json", strip((db.comments || []).filter((c) => c.isApproved !== false)));

@@ -26,11 +26,11 @@ const macbookData = [
     display: 'Liquid Retina XDR',
     battery: '22 Hours',
     colors: ['#1d1d1f', '#f5f5f7', '#d4af37'],
-    image: '/assets/macbook/macbook-pro.png',
+    image: '/assets/macbook/macbook-pro.webp',
     gallery: [
-      '/assets/macbook/macbook-pro.png',
-      '/assets/macbook/mackbook-pro-14-m3.png',
-      '/assets/macbook/mackbook-pro-13-inch.png'
+      '/assets/macbook/macbook-pro.webp',
+      '/assets/macbook/mackbook-pro-14-m3.webp',
+      '/assets/macbook/mackbook-pro-13-inch.webp'
     ],
     features: [
       { en: '16-core CPU, 40-core GPU', fa: '۱۶ هسته پردازشی، ۴۰ هسته گرافیکی' },
@@ -59,7 +59,7 @@ const macbookData = [
     image: '/assets/macbook/macboo-air-m3--.png',
     gallery: [
       '/assets/macbook/macboo-air-m3--.png',
-      '/assets/macbook/mackbook-pro-13-inch.png'
+      '/assets/macbook/mackbook-pro-13-inch.webp'
     ],
     features: [
       { en: 'Superlight and under half inch thin', fa: 'فوق سبک و ضخامت کمتر از نیم اینچ' },

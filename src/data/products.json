@@ -2,7 +2,7 @@
   {
     "id": 1,
     "name": { "en": "iPhone 15 Pro Max", "fa": "آیفون ۱۵ پرو مکس" },
-    "brand": "Apple", "category": "Smartphones", "price": 1199, "thumbnail": "/images/products/iphone-15-pro-max.png"
+    "brand": "Apple", "category": "Smartphones", "price": 1199, "thumbnail": "/images/products/iphone-15-pro-max.webp"
   },
   {
     "id": 2,
@@ -47,7 +47,7 @@
   {
     "id": 10,
     "name": { "en": "Samsung Galaxy Watch 6 Classic", "fa": "سامسونگ گلکسی واچ ۶ کلاسیک" },
-    "brand": "Samsung", "category": "Wearables", "price": 399, "thumbnail": "/images/products/samsung-watch-6.png"
+    "brand": "Samsung", "category": "Wearables", "price": 399, "thumbnail": "/images/products/samsung-watch-6.webp"
   },
   {
     "id": 11,
@@ -57,7 +57,7 @@
   {
     "id": 12,
     "name": { "en": "Samsung Galaxy Buds 2 Pro", "fa": "سامسونگ گلکسی بادز ۲ پرو" },
-    "brand": "Samsung", "category": "Audio", "price": 229, "thumbnail": "/images/products/samsung-buds-2.png"
+    "brand": "Samsung", "category": "Audio", "price": 229, "thumbnail": "/images/products/samsung-buds-2.webp"
   },
   {
     "id": 13,

@@ -36,14 +36,14 @@ export default function AirpodPage() {
       id:1,
       slug:"airpods-max",
       name:"AirPods Max",
-      img:"/assets/airpod/airpod-max.png",
+      img:"/assets/airpod/airpod-max.webp",
       price:"549",
       rating:4.8,
       colors:["#e5e5e5","#3b3b3b","#8e8e8e"],
       gallery:[
-        "/assets/airpod/airpod-max.png",
-        "/assets/airpod/headphone-apple.png",
-        "/assets/airpod/apple-airpod.png"
+        "/assets/airpod/airpod-max.webp",
+        "/assets/airpod/headphone-apple.webp",
+        "/assets/airpod/apple-airpod.webp"
       ],
       description:{
         fa:"ایرپاد مکس هدفون پرچمدار اپل با کیفیت صدای فوق‌العاده و نویز کنسلینگ فعال است.",
@@ -55,14 +55,14 @@ export default function AirpodPage() {
       id:2,
       slug:"airpods-pro",
       name:"AirPods Pro",
-      img:"/assets/airpod/apple-airpod.png",
+      img:"/assets/airpod/apple-airpod.webp",
       price:"249",
       rating:4.7,
       colors:["#ffffff","#e5e5e5"],
       gallery:[
-        "/assets/airpod/apple-airpod.png",
-        "/assets/airpod/headphone-apple.png",
-        "/assets/airpod/airpod-max.png"
+        "/assets/airpod/apple-airpod.webp",
+        "/assets/airpod/headphone-apple.webp",
+        "/assets/airpod/airpod-max.webp"
       ],
       description:{
         fa:"ایرپاد پرو با طراحی سبک، نویز کنسلینگ و صدای شفاف تجربه شنیداری عالی ارائه می‌دهد.",
@@ -74,14 +74,14 @@ export default function AirpodPage() {
       id:3,
       slug:"airpods",
       name:"AirPods",
-      img:"/assets/airpod/headphone-apple.png",
+      img:"/assets/airpod/headphone-apple.webp",
       price:"179",
       rating:4.6,
       colors:["#ffffff","#f2f2f2"],
       gallery:[
-        "/assets/airpod/headphone-apple.png",
-        "/assets/airpod/apple-airpod.png",
-        "/assets/airpod/airpod-max.png"
+        "/assets/airpod/headphone-apple.webp",
+        "/assets/airpod/apple-airpod.webp",
+        "/assets/airpod/airpod-max.webp"
       ],
       description:{
         fa:"ایرپاد استاندارد اپل با اتصال سریع و باتری طولانی.",

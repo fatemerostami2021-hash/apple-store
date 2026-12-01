@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { FaCommentDots, FaTimes, FaPaperPlane, FaWhatsapp, FaTelegram, FaInstagram, FaLinkedin, FaGithub, FaEnvelope, FaPhone } from "react-icons/fa";
 import { respond, SUGGESTIONS } from "../../lib/siteAssistant";
-import { loadSiteData } from "../../lib/siteData";
 import { WHATSAPP_NUMBER } from "../../config/features";
 
 const CONTACT = {
@@ -43,6 +42,20 @@ const SOCIALS = [
   { name: "LinkedIn", url: CONTACT.linkedin, icon: <FaLinkedin size={16} />, hover: "hover:text-blue-700" },
   { name: "GitHub", url: CONTACT.github, icon: <FaGithub size={16} />, hover: "hover:text-gray-500" },
 ];
+
+let dataPromise = null;
+function loadSiteData() {
+  dataPromise ??= Promise.all([
+    fetch("/api/products?limit=200").then((r) => r.json()),
+    fetch("/api/articles").then((r) => r.json()),
+  ])
+    .then(([p, a]) => ({ products: p.products || p || [], articles: Array.isArray(a) ? a : [] }))
+    .catch(() => {
+      dataPromise = null;
+      return { products: [], articles: [] };
+    });
+  return dataPromise;
+}
 
 export default function SupportChat() {
   const { i18n } = useTranslation();

@@ -7,7 +7,7 @@ export const appleProducts = [
     },
     brand: "Apple",
     price: 999,
-    thumbnail: "/images/iphone17-pro.png"
+    thumbnail: "/images/iphone17-pro.webp"
   },
   {
     id: 2,
@@ -17,7 +17,7 @@ export const appleProducts = [
     },
     brand: "Apple",
     price: 1399,
-    thumbnail: "/images/iphone17-pro-max.png"
+    thumbnail: "/images/iphone17-pro-max.webp"
   },
   {
     id: 3,
@@ -47,7 +47,7 @@ export const appleProducts = [
     },
     brand: "Apple",
     price: 1299,
-    thumbnail: "/images/mac-pro-m4.png"
+    thumbnail: "/images/mac-pro-m4.webp"
   },
   {
     id: 6,
@@ -57,6 +57,6 @@ export const appleProducts = [
     },
     brand: "Apple",
     price: 1599,
-    thumbnail: "/images/imac-24-silver.png"
+    thumbnail: "/images/imac-24-silver.webp"
   }
 ];

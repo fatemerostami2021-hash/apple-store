@@ -5,11 +5,11 @@ export const airpodsModels = [
     tagline: { en: 'The ultimate over-ear headphones', fa: 'هدفون‌های روی گوشی نهایی' },
     price: '$549',
     colors: ['#D4AF37', '#2D2D2D', '#FFFFFF', '#4A6FA5'],
-    image: '/assets/airpod/airpod-max.png',
+    image: '/assets/airpod/airpod-max.webp',
     gallery: [
-      '/assets/airpod/airpod-max.png',
-      '/assets/airpod/headphone-apple.png',
-      '/assets/airpod/apple-airpod.png'
+      '/assets/airpod/airpod-max.webp',
+      '/assets/airpod/headphone-apple.webp',
+      '/assets/airpod/apple-airpod.webp'
     ],
     features: [
       { en: 'High-fidelity audio', fa: 'صدای با کیفیت بالا' },
@@ -28,10 +28,10 @@ export const airpodsModels = [
     tagline: { en: 'The best in-ear experience', fa: 'بهترین تجربه درون گوشی' },
     price: '$249',
     colors: ['#FFFFFF', '#2D2D2D'],
-    image: '/assets/airpod/apple-airpod.png',
+    image: '/assets/airpod/apple-airpod.webp',
     gallery: [
-      '/assets/airpod/apple-airpod.png',
-      '/assets/airpod/headphone-apple.png'
+      '/assets/airpod/apple-airpod.webp',
+      '/assets/airpod/headphone-apple.webp'
     ],
     features: [
       { en: 'Adaptive Audio', fa: 'صدای تطبیقی' },
