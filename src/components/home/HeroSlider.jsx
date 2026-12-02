@@ -307,8 +307,11 @@ const HeroSlider = () => {
           en: slide.buttonText?.en || "Buy Now",
           fa: slide.buttonText?.fa || "خرید",
         },
-        order: slide.order || index,
+        order: slide.order ?? index,
         active: slide.active !== false,
+        isNew: !!slide.isNew,
+        wide: !!slide.wide,
+        ctaUrl: slide.ctaUrl || "",
       };
     });
 
@@ -340,6 +343,10 @@ const HeroSlider = () => {
     isRTL ? slide.buttonText?.fa || "خرید" : slide.buttonText?.en || "Buy Now";
 
   const handleAddToCart = (slide) => {
+    if (slide.ctaUrl) {
+      navigate(slide.ctaUrl);
+      return;
+    }
     // Slides without a priced product open the shop instead of adding a 0-price line.
     if (!slide.price) {
       navigate(slide.productId ? `/product/${slide.productId}` : "/products");
@@ -407,7 +414,7 @@ const HeroSlider = () => {
               {/* Media: product image + video share ONE frame */}
               <div className="order-1 md:order-2 w-full">
                 <div className="hero-frame overflow-hidden rounded-3xl">
-                  <div className="relative flex aspect-[4/3] items-center justify-center p-4 md:aspect-[16/10] md:p-5">
+                  <div className={`relative flex items-center justify-center ${slide.wide ? "aspect-[2.2/1] p-3 md:p-4" : "aspect-[4/3] p-4 md:aspect-[16/10] md:p-5"}`}>
                     <div
                       aria-hidden="true"
                       className="pointer-events-none absolute h-1/2 w-1/2 opacity-30 blur-[80px]"
@@ -447,6 +454,11 @@ const HeroSlider = () => {
               {/* Text */}
               <div className="order-2 md:order-1 flex flex-col items-start gap-3 md:gap-4">
                 <p className="hero-brand flex items-center gap-2 text-sm font-extrabold">
+                  {slide.isNew && (
+                    <span className="rounded-full bg-[#D4AF37] px-3 py-1 text-xs font-black tracking-normal text-black">
+                      {isRTL ? "جدید" : "NEW"}
+                    </span>
+                  )}
                   <HiOutlineSparkles className="text-amber-400 text-lg shrink-0" />
                   <span>{slide.brand}</span>
                 </p>
@@ -472,7 +484,7 @@ const HeroSlider = () => {
                     className="hero-btn flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-base font-black"
                   >
                     <span>{getButtonText(slide)}</span>
-                    <HiOutlineShoppingBag className="h-5 w-5 shrink-0" />
+                    {!slide.ctaUrl && <HiOutlineShoppingBag className="h-5 w-5 shrink-0" />}
                   </button>
 
                   {slide.articleSlug && (

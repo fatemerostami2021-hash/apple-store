@@ -22,7 +22,6 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 
 import { useProducts } from "../hooks/useProducts";
-import NewArrivals from "../components/home/NewArrivals";
 import { useCart } from "../hooks/useCart";
 import { getLangText, getProductName } from "../utils/helpers";
 
@@ -181,8 +180,6 @@ const Home = () => {
         WebkitOverflowScrolling: 'touch'
       }}
     >
-      <NewArrivals />
-
       <HeroSlider />
       
       <FilterBar activeFilter={activeFilter} setActiveFilter={setActiveFilter} />

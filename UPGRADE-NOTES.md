@@ -47,3 +47,8 @@
 - New compact "NEW" slider above the hero: image, short info, price, Buy / View product buttons and related products. Autoplay, swipe on phones, no dots.
 - Which products are shown: edit src/data/newArrivals.js (slug + related slugs).
 - Two products were added to src/data/static/products.json: iPhone 18 Pro Max and Galaxy S26 Ultra. THE PRICES ARE PLACEHOLDERS (110,000,000 and 105,000,000 Toman) - change "price" there.
+
+## upgrade9 (NEW slides inside the original hero)
+- The extra "NEW" slider above the hero is removed (and the two products I had invented for it: iPhone 18 Pro Max, Galaxy S26 Ultra).
+- The original hero (image + video in one frame) is the first section again, and its FIRST TWO slides are now iPhone 18 Pro and iPhone Duo with a "NEW / جدید" badge. Data: src/data/static/slides.json (order -2 and -1). Images: public/images/hero-slider-home/new-iphone-18-pro.webp and new-iphone-duo.webp.
+- Facts used (Apple event, 9 Sept 2026): iPhone 18 Pro from $1,199, A20 Pro, new burgundy finish, on sale 18 Sept; iPhone Duo = first foldable iPhone, from $1,999, 7.6-inch inner display. Prices are US launch prices in dollars. The button opens /apple-products/iphone.
