@@ -1,93 +1,75 @@
-import React, { useState, useEffect } from "react";
+// src/components/FilterBar.jsx
+// One tidy row of chips: [All] | brands | categories.
+// Phones: scrolls sideways (swipe), the active chip is kept in view.
+// Desktop: centered, everything visible. No backend call needed.
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { motion } from 'framer-motion';
-import axios from 'axios';
+import { FaApple } from "react-icons/fa";
+import { LayoutGrid, Smartphone, Tablet, Laptop, Watch, Headphones } from "lucide-react";
 
-// Known categories are rendered immediately (no spinner swap => no layout shift).
-// The list is refreshed from the data layer afterwards, only if it differs.
-const DEFAULT_CATEGORIES = ["Accessory", "Laptop", "Phone", "Tablet", "Watch"];
-const FA_LABELS = { Accessory: "لوازم جانبی", Laptop: "لپ‌تاپ", Phone: "موبایل", Tablet: "تبلت", Watch: "ساعت" };
+const BRANDS = [
+  { id: "Apple", fa: "اپل", icon: FaApple },
+  { id: "Samsung", fa: "سامسونگ", icon: null },
+];
+const CATEGORIES = [
+  { id: "Phone", fa: "موبایل", icon: Smartphone },
+  { id: "Tablet", fa: "تبلت", icon: Tablet },
+  { id: "Laptop", fa: "لپ‌تاپ", icon: Laptop },
+  { id: "Watch", fa: "ساعت", icon: Watch },
+  { id: "Accessory", fa: "لوازم جانبی", icon: Headphones },
+];
 
 const FilterBar = ({ activeFilter, setActiveFilter }) => {
-  const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === "fa";
-  const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
+  const { i18n } = useTranslation();
+  const isFa = i18n.language === "fa";
+  const activeRef = useRef(null);
 
+  // keep the selected chip visible when the row is scrollable (phones)
   useEffect(() => {
-    let cancelled = false;
-    axios
-      .get("/api/products/categories")
-      .then((res) => {
-        const list = res.data?.categories;
-        if (!cancelled && Array.isArray(list) && list.length && list.join() !== categories.join()) setCategories(list);
-      })
-      .catch(() => {});
-    return () => { cancelled = true; };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    activeRef.current?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+  }, [activeFilter]);
 
-  // ✅ فیلترهای پیش‌فرض + دسته‌بندی‌های دریافتی
-  const defaultFilters = [
-    { id: "All", label: t("filters.all") || (isRTL ? "همه" : "All") },
-    { id: "Apple", label: "Apple" },
-    { id: "Samsung", label: "Samsung" },
-  ];
+  const Chip = ({ id, label, Icon }) => {
+    const active = activeFilter === id;
+    return (
+      <button
+        type="button"
+        ref={active ? activeRef : null}
+        onClick={() => setActiveFilter(id)}
+        aria-pressed={active}
+        className={`flex shrink-0 snap-center items-center gap-2 rounded-full border px-4 py-2.5 text-[15px] font-bold leading-none whitespace-nowrap transition-all duration-200 md:px-5 md:text-base ${
+          active
+            ? "border-[#D4AF37] bg-[#D4AF37] text-black shadow-[0_6px_18px_rgba(212,175,55,0.35)]"
+            : "border-neutral-300 bg-white/70 text-neutral-800 hover:border-[#D4AF37] hover:text-[#b8921f] dark:border-white/15 dark:bg-white/5 dark:text-neutral-200 dark:hover:text-[#D4AF37]"
+        }`}
+      >
+        {Icon && <Icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />}
+        <span>{label}</span>
+      </button>
+    );
+  };
 
-  // ✅ اضافه کردن دسته‌بندی‌های دریافتی
-  const categoryFilters = categories.map(cat => ({
-    id: cat,
-    label: isRTL ? FA_LABELS[cat] || cat : cat
-  }));
-
-  // ✅ ترکیب فیلترها
-  const allFilters = [...defaultFilters, ...categoryFilters];
-
-  // ✅ حذف موارد تکراری
-  const uniqueFilters = allFilters.filter(
-    (filter, index, self) => self.findIndex(f => f.id === filter.id) === index
-  );
+  const Divider = () => <span aria-hidden="true" className="mx-1 h-6 w-px shrink-0 bg-neutral-300 dark:bg-white/15" />;
 
   return (
-    <div
-      className={`flex flex-wrap justify-center gap-3 my-8 px-4 ${
-        isRTL ? "rtl" : "ltr"
-      }`}
+    <nav
+      dir={isFa ? "rtl" : "ltr"}
+      aria-label={isFa ? "فیلتر محصولات" : "Product filters"}
+      className="mx-auto my-6 w-full max-w-[1200px] px-4 md:my-10"
     >
-      <div
-        className="
-          flex flex-wrap gap-2 p-2 rounded-full
-          backdrop-blur-md
-          border
-          bg-white/60 border-neutral-200
-          dark:bg-neutral-900/60 dark:border-neutral-700
-          shadow-sm transition-all
-        "
-      >
-        {uniqueFilters.map((filter) => {
-          const isActive = activeFilter === filter.id;
-
-          return (
-            <motion.button
-              key={filter.id}
-              onClick={() => setActiveFilter(filter.id)}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className={`
-                px-4 md:px-6 py-1.5 md:py-2 rounded-full font-semibold text-xs md:text-sm
-                transition-all duration-300 whitespace-nowrap
-                ${
-                  isActive
-                    ? "bg-[#D4AF37] text-black shadow-[0_0_20px_rgba(212,175,55,0.4)] scale-105"
-                    : "text-neutral-600 dark:text-neutral-300 hover:text-[#D4AF37] hover:bg-amber-500/10"
-                }
-              `}
-            >
-              {filter.label}
-            </motion.button>
-          );
-        })}
+      <div className="no-scrollbar -mx-4 flex snap-x items-center gap-2 overflow-x-auto px-4 py-1 md:mx-0 md:justify-center md:overflow-visible md:px-0">
+        <Chip id="All" label={isFa ? "همه" : "All"} Icon={LayoutGrid} />
+        <Divider />
+        {BRANDS.map((b) => (
+          <Chip key={b.id} id={b.id} label={isFa ? b.fa : b.id} Icon={b.icon} />
+        ))}
+        <Divider />
+        {CATEGORIES.map((c) => (
+          <Chip key={c.id} id={c.id} label={isFa ? c.fa : c.id} Icon={c.icon} />
+        ))}
       </div>
-    </div>
+      <style>{`.no-scrollbar{scrollbar-width:none}.no-scrollbar::-webkit-scrollbar{display:none}`}</style>
+    </nav>
   );
 };
 

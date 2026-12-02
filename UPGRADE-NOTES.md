@@ -33,3 +33,11 @@
 ## upgrade6 (light theme header)
 - Root cause of the pale hamburger/search in the light theme: Tailwind v4 ignores darkMode:"class", so every dark: style followed the phone/PC colour setting instead of the site's theme button. index.css now has @custom-variant dark tied to the .dark class (fixes this everywhere on the site, not only the header).
 - Store name next to the logo is smaller (15px on phones, 18px on desktop) and icons are darker/bolder.
+
+## upgrade7 (filter bar, hero dots, product images)
+- Hero: removed the dots under the slider and the rotating text ring that overlapped the image.
+- Filter bar rebuilt: one clean row with icons ([All] | Apple, Samsung | Phone, Tablet, Laptop, Watch, Accessory). It swipes sideways on phones, no backend call.
+- Watch products had the "iPhone 17 Pro" ad as their picture, so the Watch filter showed no watches. Now they use /assets/watch/*. "Apple Watch Series 10" is renamed "Series 12" (that is what the picture and the article are; slug unchanged).
+- MacBook Pro M4 had an iPad picture -> now /assets/macbook/macbook-pro.webp. iPhone 16 / iPhone 17 pictures were swapped (the file named iphone-16 shows the 16 Pro). S24 Ultra uses its own picture.
+- Removed the duplicate "Tempered Glass Screen Protector" (it used the case picture). "SCOMMRCL Premium Accessory" is now "Samsung Wireless Earbuds (Rose)" because the picture shows Samsung earbuds.
+- STILL NEEDS REAL PHOTOS: Galaxy S24, Galaxy S24 Plus (both files show the S24 Ultra with S Pen), iPhone 17 (plain). Put new files in public/assets and change "thumbnail" in src/data/static/products.json.

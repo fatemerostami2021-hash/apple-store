@@ -1,9 +1,8 @@
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination, Navigation } from "swiper/modules";
+import { Autoplay, Navigation } from "swiper/modules";
 import { useNavigate } from "react-router-dom";
 
 import "swiper/css";
-import "swiper/css/pagination";
 import "swiper/css/navigation";
 
 import { useTranslation } from "react-i18next";
@@ -379,7 +378,6 @@ const HeroSlider = () => {
       className="relative w-full overflow-hidden group"
     >
       <HeroBackground darkMode={darkMode} />
-      <WaveCircleText darkMode={darkMode} />
 
       {/* Autoplay progress: pure CSS, no per-frame React state */}
       <div className="absolute top-0 inset-x-0 z-40 h-1 bg-white/10">
@@ -392,21 +390,20 @@ const HeroSlider = () => {
       <Swiper
         ref={swiperRef}
         key={`swiper-${currentLang}-${slides.length}`}
-        modules={[Autoplay, Pagination, Navigation]}
+        modules={[Autoplay, Navigation]}
         slidesPerView={1}
         loop={canLoop}
         rewind={!canLoop}
         speed={700}
         dir={isRTL ? "rtl" : "ltr"}
         autoplay={{ delay: AUTOPLAY_DELAY, disableOnInteraction: false, pauseOnMouseEnter: true }}
-        pagination={{ clickable: true, el: ".hero-pagination" }}
         navigation={{ nextEl: ".hero-next", prevEl: ".hero-prev" }}
         onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
         className="w-full"
       >
         {slides.map((slide, idx) => (
           <SwiperSlide key={`${slide.id}-${currentLang}`}>
-            <div className="mx-auto grid w-full max-w-[1400px] items-center gap-6 px-4 pt-8 pb-14 md:grid-cols-2 md:gap-10 md:px-10 md:pt-12 md:pb-16 lg:px-16">
+            <div className="mx-auto grid w-full max-w-[1400px] items-center gap-6 px-4 pt-6 pb-8 md:grid-cols-2 md:gap-10 md:px-10 md:pt-12 md:pb-14 lg:px-16">
               {/* Media: product image + video share ONE frame */}
               <div className="order-1 md:order-2 w-full">
                 <div className="hero-frame overflow-hidden rounded-3xl">
@@ -515,7 +512,6 @@ const HeroSlider = () => {
         </svg>
       </button>
 
-      <div className="hero-pagination absolute bottom-4 left-1/2 z-30 flex -translate-x-1/2 gap-2 md:bottom-6" />
 
       <style>{`
         .hero-frame {
@@ -533,11 +529,6 @@ const HeroSlider = () => {
         }
         .hero-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(0,0,0,.45); }
         html.dark .hero-btn { background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); color: #000; }
-        .hero-pagination .swiper-pagination-bullet {
-          width: 8px; height: 8px; background: #888; opacity: .5; margin: 0 !important; cursor: pointer;
-          transition: width .3s ease, background .3s ease;
-        }
-        .hero-pagination .swiper-pagination-bullet-active { width: 26px; border-radius: 12px; background: #fbbf24; opacity: 1; }
         .hero-progress { width: 0; animation: heroProgress ${AUTOPLAY_DELAY}ms linear forwards; }
         .group:hover .hero-progress { animation-play-state: paused; }
         @keyframes heroProgress { from { width: 0; } to { width: 100%; } }
