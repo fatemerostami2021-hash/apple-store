@@ -41,3 +41,9 @@
 - MacBook Pro M4 had an iPad picture -> now /assets/macbook/macbook-pro.webp. iPhone 16 / iPhone 17 pictures were swapped (the file named iphone-16 shows the 16 Pro). S24 Ultra uses its own picture.
 - Removed the duplicate "Tempered Glass Screen Protector" (it used the case picture). "SCOMMRCL Premium Accessory" is now "Samsung Wireless Earbuds (Rose)" because the picture shows Samsung earbuds.
 - STILL NEEDS REAL PHOTOS: Galaxy S24, Galaxy S24 Plus (both files show the S24 Ultra with S Pen), iPhone 17 (plain). Put new files in public/assets and change "thumbnail" in src/data/static/products.json.
+
+## upgrade8 (Store page + "New" slider)
+- Header/menu: "Home" is now "Store" (فروشگاه in Persian). Text lives in src/locales/en.json and fa.json (menu.home).
+- New compact "NEW" slider above the hero: image, short info, price, Buy / View product buttons and related products. Autoplay, swipe on phones, no dots.
+- Which products are shown: edit src/data/newArrivals.js (slug + related slugs).
+- Two products were added to src/data/static/products.json: iPhone 18 Pro Max and Galaxy S26 Ultra. THE PRICES ARE PLACEHOLDERS (110,000,000 and 105,000,000 Toman) - change "price" there.
