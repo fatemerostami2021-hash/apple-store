@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Helmet } from "react-helmet";
 import "keen-slider/keen-slider.min.css";
 import { Link } from "react-router-dom";
+import NewIphones from "../../components/product/NewIphones";
 
 // Assets
 import logo from "../../assets/iphone/iphone-logo.png";
@@ -201,6 +202,8 @@ export default function IphonePage() {
     </div>
   </div>
 </section>
+      <NewIphones />
+
       {/* PRODUCTS LOOP */}
       <section id="models" className="max-w-[1400px] mx-auto px-3 sm:px-6 py-10 sm:py-16 md:py-20 space-y-12 sm:space-y-20 md:space-y-28 lg:space-y-36">
         {models.map((m) => {

@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { FaUser } from "react-icons/fa";
 import { Sun, Moon } from "lucide-react";
+import { Flag } from "../../ui/LanguageSwitcher";
 
 import { navigationConfig } from "@/config/navigation/navigation.config";
 import { getMobileNavigation } from "@/config/navigation/navigation.helpers";
@@ -72,13 +73,22 @@ export default function MobileNav({ close, isFa, isDark, onLang, onTheme }) {
       {/* Language + theme live here on phones to keep the top bar clean */}
       {onLang && (
         <div className="flex gap-3">
-          <button
-            type="button"
-            onClick={onLang}
-            className="flex-1 rounded-xl border border-gray-300 dark:border-zinc-700 py-3 text-base font-bold text-gray-900 dark:text-white"
-          >
-            {isFa ? "English" : "فارسی"}
-          </button>
+          {["fa", "en"].map((l) => (
+            <button
+              key={l}
+              type="button"
+              onClick={() => onLang(l)}
+              aria-pressed={(isFa ? "fa" : "en") === l}
+              className={`flex flex-1 items-center justify-center gap-2 rounded-xl border py-3 text-base font-bold text-gray-900 dark:text-white ${
+                (isFa ? "fa" : "en") === l ? "border-[#d4af37] bg-[#d4af37]/15" : "border-gray-300 dark:border-zinc-700"
+              }`}
+            >
+              <span className="block h-5 w-5 overflow-hidden rounded-full ring-1 ring-black/10">
+                <Flag lang={l} className="h-full w-full" />
+              </span>
+              {l === "fa" ? "فارسی" : "English"}
+            </button>
+          ))}
           <button
             type="button"
             onClick={onTheme}

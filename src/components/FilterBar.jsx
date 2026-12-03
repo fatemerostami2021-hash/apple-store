@@ -24,8 +24,14 @@ const FilterBar = ({ activeFilter, setActiveFilter }) => {
   const isFa = i18n.language === "fa";
   const activeRef = useRef(null);
 
-  // keep the selected chip visible when the row is scrollable (phones)
+  // keep the selected chip visible when the row is scrollable (phones).
+  // Skipped on first render, otherwise the whole page jumps down on load.
+  const first = useRef(true);
   useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
     activeRef.current?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
   }, [activeFilter]);
 

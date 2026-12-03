@@ -52,3 +52,10 @@
 - The extra "NEW" slider above the hero is removed (and the two products I had invented for it: iPhone 18 Pro Max, Galaxy S26 Ultra).
 - The original hero (image + video in one frame) is the first section again, and its FIRST TWO slides are now iPhone 18 Pro and iPhone Duo with a "NEW / جدید" badge. Data: src/data/static/slides.json (order -2 and -1). Images: public/images/hero-slider-home/new-iphone-18-pro.webp and new-iphone-duo.webp.
 - Facts used (Apple event, 9 Sept 2026): iPhone 18 Pro from $1,199, A20 Pro, new burgundy finish, on sale 18 Sept; iPhone Duo = first foldable iPhone, from $1,999, 7.6-inch inner display. Prices are US launch prices in dollars. The button opens /apple-products/iphone.
+
+## upgrade10 (flags, new iPhones as products, marketplace-style product page)
+- Language button: country flags (inline SVG, works on Windows) + small menu "فارسی / English". Phone menu has two flag buttons.
+- iPhone 18 Pro and iPhone Duo are real products now (status "coming-soon", no Toman price). Their hero slides open the product page. The iPhone page has a "NEW" strip at the top.
+- Product page rebuilt: gallery | key features | buy box, similar products, tabs (Overview / Specifications / Reviews). Coming-soon products show "Notify me" (email saved in the browser for now, a real list needs the backend later).
+- Specs/highlights live in src/data/static/products.json ("specs", "highlights" per language). Products without specs show brand/category/status.
+- Fixed: the page jumped down ~180px on load (filter bar scrolled itself into view); the sticky header stopped sticking while the phone menu was open.

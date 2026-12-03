@@ -11,6 +11,7 @@ import { Search, Sun, Moon, Menu, X, ArrowRight } from "lucide-react";
 
 import { useTheme } from "@/store/theme";
 import CartIcon from "../../ui/CartIcon";
+import LanguageSwitcher, { setSiteLanguage } from "../../ui/LanguageSwitcher";
 import DesktopNav from "./DesktopNav";
 import MobileNav from "./MobileNav";
 import TabletNav from "./TabletNav";
@@ -40,16 +41,7 @@ export default function Header() {
   const lang = isFa ? "fa" : "en";
   const isDark = theme === "dark";
 
-  const changeLang = () => {
-    const next = isFa ? "en" : "fa";
-    i18n.changeLanguage(next);
-    try {
-      localStorage.setItem("lang", next);
-    } catch {
-      /* ignore */
-    }
-    document.documentElement.dir = next === "fa" ? "rtl" : "ltr";
-  };
+  const changeLang = (l) => setSiteLanguage(i18n, l);
 
   const closeSearch = () => {
     setSearchOpen(false);
@@ -88,11 +80,12 @@ export default function Header() {
     if (searchOpen) setTimeout(() => inputRef.current?.focus(), 80);
   }, [searchOpen]);
 
-  // Lock page scroll while the phone menu is open.
+  // Lock page scroll while the phone menu is open (on <html>, so the sticky header keeps working).
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    const root = document.documentElement;
+    root.style.overflow = mobileOpen ? "hidden" : "";
     return () => {
-      document.body.style.overflow = "";
+      root.style.overflow = "";
     };
   }, [mobileOpen]);
 
@@ -126,14 +119,7 @@ export default function Header() {
             </button>
 
             <div className="hidden md:flex items-center gap-1">
-              <button
-                type="button"
-                onClick={changeLang}
-                className="h-10 min-w-10 px-3 rounded-full text-sm font-bold transition-colors border border-black/10 dark:border-white/15 hover:border-[#d4af37] hover:text-[#d4af37]"
-                aria-label="Language"
-              >
-                {isFa ? "EN" : "فا"}
-              </button>
+              <LanguageSwitcher />
               <button type="button" onClick={toggleTheme} className={iconBtn} aria-label="Theme">
                 {isDark ? <Sun size={21} strokeWidth={2.2} /> : <Moon size={21} strokeWidth={2.2} />}
               </button>

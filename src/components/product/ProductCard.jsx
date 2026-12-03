@@ -20,11 +20,12 @@ const ProductCard = memo(({ product, onQuickView, onWishlist, variant = "default
 
   const name = typeof product?.name === "object" ? (product.name[lang] || product.name.en || "") : (product?.name || "");
   const thumb = product?.thumbnail || product?.image || PH;
-  const price = typeof product?.price === "number" ? `${product.price.toLocaleString()} ${isRTL ? 'تومان' : 'Toman'}` : (product?.price || "");
+  const comingSoon = product?.status === "coming-soon";
+  const price = comingSoon ? (isRTL ? "به‌زودی" : "Coming soon") : typeof product?.price === "number" ? `${product.price.toLocaleString()} ${isRTL ? 'تومان' : 'Toman'}` : (product?.price || "");
   const id = product?._id || product?.id;
   const hasArticle = product?.article || product?.articleSlug;
 
-  const inStock = product?.inStock !== false;
+  const inStock = product?.inStock !== false && !comingSoon;
 
   // ✅ رفتن به صفحه محصول یا مقاله
   const handleNavigate = useCallback(() => {
@@ -109,7 +110,7 @@ const ProductCard = memo(({ product, onQuickView, onWishlist, variant = "default
         </div>
         {!inStock && (
           <span className="bg-gray-800/90 text-white text-[9px] sm:text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-lg backdrop-blur-sm">
-            {isRTL ? "ناموجود" : "Out of Stock"}
+            {comingSoon ? (isRTL ? "به‌زودی" : "Coming soon") : (isRTL ? "ناموجود" : "Out of Stock")}
           </span>
         )}
       </div>
