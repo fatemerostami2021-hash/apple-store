@@ -7,7 +7,7 @@ import { useCart } from "../../hooks/useCart";
 
 const PH = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23f5f5f5'/%3E%3C/svg%3E";
 
-const ProductCard = memo(({ product, onQuickView, onWishlist, variant = "default", className = "" }) => {
+const ProductCard = memo(({ product, onQuickView, onWishlist, variant = "default", className = "", priority = false }) => {
   const { i18n, t } = useTranslation();
   const navigate = useNavigate();
   const { add } = useCart();
@@ -144,7 +144,7 @@ const ProductCard = memo(({ product, onQuickView, onWishlist, variant = "default
           whileHover={{ scale: 1.05, rotate: -1 }} // ✅ کاهش انیمیشن
           transition={{ duration: 0.4 }}
           className="w-full h-full object-contain p-2 sm:p-3"
-          loading="lazy"
+          loading={priority ? "eager" : "lazy"}
           decoding="async"
           onError={() => setImgError(true)}
           draggable={false}

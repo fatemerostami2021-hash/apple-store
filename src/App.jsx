@@ -4,6 +4,7 @@ import Header from "./components/layout/header/Header";
 import Footer from "./components/layout/footer/Footer";
 import SupportChat from "./components/chat/SupportChat";
 import CookieNotice from "./components/ui/CookieNotice";
+import InstallPrompt from "./components/ui/InstallPrompt";
 import "./i18n";
 import { useTheme } from "./store/theme";
 import { useTranslation } from "react-i18next";
@@ -156,6 +157,7 @@ export default function App() {
         <Footer />
         <SupportChat />
         <CookieNotice />
+        <InstallPrompt />
       </div>
     </CartProvider>
   );

@@ -59,3 +59,8 @@
 - Product page rebuilt: gallery | key features | buy box, similar products, tabs (Overview / Specifications / Reviews). Coming-soon products show "Notify me" (email saved in the browser for now, a real list needs the backend later).
 - Specs/highlights live in src/data/static/products.json ("specs", "highlights" per language). Products without specs show brand/category/status.
 - Fixed: the page jumped down ~180px on load (filter bar scrolled itself into view); the sticky header stopped sticking while the phone menu was open.
+
+## upgrade11 (install popup + screenshot/fade fixes)
+- NEW install popup for phones: Android / Samsung Internet / Chrome get a real one-tap "Install app" button; iPhone Safari gets the 3 steps (Share -> Add to Home Screen). It appears ~4 s after the cookie notice is answered, "Not now" hides it for 7 days, and it never shows when the app is already installed. Component: src/components/ui/InstallPrompt.jsx. NOTE: it only shows in the browser, not inside the already-installed app.
+- Screenshot/fade fix: product cards on the Store page used "hidden until scrolled into view" animations (opacity 0), so full-page screenshot tools caught them blank or half-faded. They are visible from the start now, and the Featured gallery images load immediately.
+- The two new iPhones show "Coming soon" instead of "0 Toman" on the Store page and the Apple products list, and their Buy button is disabled.

@@ -229,7 +229,7 @@ const Home = () => {
               {featuredShown.map((p) => (
                 <SwiperSlide key={p._id || p.id} className="h-auto">
                   <div className={`${isMobile ? 'px-0.5' : 'px-2'} h-full`}>
-                    <ProductCard product={p} onQuickView={setSelectedProduct} />
+                    <ProductCard product={p} onQuickView={setSelectedProduct} priority />
                   </div>
                 </SwiperSlide>
               ))}
@@ -286,8 +286,6 @@ const Home = () => {
 
         <div className="container mx-auto px-2 sm:px-4 md:px-6">
           <motion.div
-            initial={{ opacity: 0, y: isMobile ? 10 : 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: isMobile ? 0.2 : 0.7 }}
             viewport={{ once: true }}
             className="text-center mb-3 sm:mb-8 md:mb-12"
@@ -337,8 +335,6 @@ const Home = () => {
                   return (
                     <motion.div
                       key={product._id || index}
-                      initial={{ opacity: 0, y: isMobile ? 5 : 35 }}
-                      whileInView={{ opacity: 1, y: 0 }}
                       transition={{ duration: isMobile ? 0.15 : 0.45, delay: isMobile ? 0 : Math.min(index * 0.05, 0.3) }}
                       viewport={{ once: true }}
                       whileHover={isMobile ? undefined : { y: -5 }}
@@ -365,10 +361,16 @@ const Home = () => {
 
                         <div className="mt-1 sm:mt-3 flex items-center justify-between">
                           <span className="text-[10px] sm:text-lg font-black text-amber-500 dark:text-amber-400">
-                            {product.price?.toLocaleString()}
-                            <span className="text-[7px] sm:text-xs font-normal text-gray-400 mr-0.5 sm:mr-1">
-                              {isRTL ? "تومان" : "Toman"}
-                            </span>
+                            {product.status === "coming-soon" ? (
+                              <span className="text-[11px] sm:text-base">{isRTL ? "به‌زودی" : "Coming soon"}</span>
+                            ) : (
+                              <>
+                                {product.price?.toLocaleString()}
+                                <span className="text-[7px] sm:text-xs font-normal text-gray-400 mr-0.5 sm:mr-1">
+                                  {isRTL ? "تومان" : "Toman"}
+                                </span>
+                              </>
+                            )}
                           </span>
                         </div>
 
@@ -383,7 +385,8 @@ const Home = () => {
 
                           <button
                             onClick={(e) => handleAddToCart(product, e)}
-                            className={`flex-1 px-1 sm:px-3 py-1 sm:py-2 rounded-lg sm:rounded-xl transition text-[8px] sm:text-xs font-bold flex items-center justify-center gap-0.5 sm:gap-1 ${
+                            disabled={product.status === "coming-soon"}
+                            className={`flex-1 px-1 sm:px-3 py-1 sm:py-2 rounded-lg sm:rounded-xl transition text-[8px] sm:text-xs font-bold flex items-center justify-center gap-0.5 sm:gap-1 disabled:opacity-40 disabled:cursor-not-allowed ${
                               isAdded
                                 ? "bg-green-500 text-white"
                                 : "bg-gray-900 dark:bg-amber-500 text-white dark:text-black hover:opacity-90"

@@ -141,7 +141,7 @@ const AppleProducts = () => {
 
       {/* ===== PRODUCTS GRID ===== */}
       <div className="max-w-7xl mx-auto px-4 md:px-6">
-        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
+        <motion.div
           transition={{ duration: .7 }} viewport={{ once: true }} className="text-center mb-8">
           <h2 className="text-2xl md:text-4xl font-bold text-gray-900 dark:text-white tracking-tight">
             {isRTL ? "ویترین محصولات اپل" : "Apple Products Showcase"}
@@ -161,7 +161,6 @@ const AppleProducts = () => {
             return (
               <motion.div
                 key={id}
-                initial={{ opacity: 0, y: 35 }} whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: .45, delay: index * .05 }} viewport={{ once: true }}
                 whileHover={{ y: -6, scale: 1.02 }}
                 onClick={() => navigate(`/product/${product.slug || id}`)}
@@ -183,7 +182,7 @@ const AppleProducts = () => {
 
                   <div className="mt-3 flex items-center justify-between">
                     <span className="text-sm font-bold text-[#D4AF37]">
-                      ${product.price?.toLocaleString()}
+                      {product.status === "coming-soon" ? (isRTL ? "به‌زودی" : "Coming soon") : `$${product.price?.toLocaleString()}`}
                     </span>
                   </div>
 
