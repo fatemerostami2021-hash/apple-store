@@ -36,7 +36,7 @@ const BrandWaveSlider = () => {
         style={{ "--brand-color": brand.color }}
       >
         <div className="brand-icon-wrap">
-          <Icon className="brand-icon" style={{ color: brand.color }} />
+          <Icon className="brand-icon" aria-hidden="true" focusable="false" style={{ color: brand.color }} />
         </div>
         <span className="brand-name">
           {isFa ? brand.name_fa : brand.name_en}

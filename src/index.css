@@ -616,3 +616,15 @@ html.dark .hero-muted { color: rgba(255, 255, 255, 0.78); }
     display: none !important;
   }
 }
+
+/* ── Accessibility: readable text colours (WCAG AA, 4.5:1) ──
+   Tailwind's pale greys / amber / gold are too faint. Light theme gets darker text, dark theme gets lighter text. */
+html:not(.dark) [class~="text-gray-400"], html:not(.dark) [class~="text-gray-500"],
+html:not(.dark) [class~="text-neutral-400"], html:not(.dark) [class~="text-neutral-500"],
+html:not(.dark) [class~="text-zinc-400"], html:not(.dark) [class~="text-zinc-500"],
+html:not(.dark) [class~="text-slate-400"], html:not(.dark) [class~="text-slate-500"] { color: #4b5563; }
+html:not(.dark) [class~="text-amber-500"], html:not(.dark) [class~="text-amber-600"] { color: #92400e; }
+html:not(.dark) [class~="text-[#D4AF37]"], html:not(.dark) [class~="text-[#d4af37]"], html:not(.dark) [class~="text-[#b8921f]"] { color: #7a5f0f; }
+html.dark [class~="text-gray-500"], html.dark [class~="text-neutral-500"], html.dark [class~="text-zinc-500"], html.dark [class~="text-slate-500"],
+html.dark [class~="dark:text-gray-500"], html.dark [class~="dark:text-neutral-500"], html.dark [class~="dark:text-zinc-500"], html.dark [class~="dark:text-slate-500"],
+html.dark [class~="text-gray-400"], html.dark [class~="text-neutral-400"] { color: #b7bcc7; }

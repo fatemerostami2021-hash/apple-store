@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import AccordionItem from "../../components/accordion/AccordionItem";
 import { useKeenSlider } from "keen-slider/react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m as motion, AnimatePresence } from "framer-motion";
 import { Helmet } from "react-helmet";
 import "keen-slider/keen-slider.min.css";
 import { Link } from "react-router-dom";

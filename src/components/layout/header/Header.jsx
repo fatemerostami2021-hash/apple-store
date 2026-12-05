@@ -5,7 +5,7 @@
 import { useState, useEffect, useRef, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { motion, AnimatePresence } from "framer-motion";
+import { m as motion, AnimatePresence } from "framer-motion";
 import { FaApple } from "react-icons/fa";
 import { Search, Sun, Moon, Menu, X, ArrowRight } from "lucide-react";
 

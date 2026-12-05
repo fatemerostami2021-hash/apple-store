@@ -1,6 +1,6 @@
 // src/components/BrandBubbles.jsx - نسخه با لوپ نامحدود
 import React, { useEffect, useState, useRef, useCallback } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const brands = [
   "Apple", "Samsung", "Google", "Microsoft", "Amazon", "Meta", "Tesla",

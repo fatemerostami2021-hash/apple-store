@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const WaveCircleText = ({ darkMode }) => {
   const text = "PREMIUM QUALITY • APPLE INNOVATION • DESIGNED FOR FUTURE • ";

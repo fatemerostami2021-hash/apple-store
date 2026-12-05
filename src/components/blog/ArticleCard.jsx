@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { HiOutlineClock, HiOutlineEye } from "react-icons/hi";
 import { cardVariants, imageVariants, fadeUp } from "../../utils/motionVariants";
 

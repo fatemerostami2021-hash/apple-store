@@ -174,7 +174,7 @@ export default function ProductPage() {
 
       <div className="mx-auto max-w-[1300px] px-4 pb-16">
         {/* breadcrumb */}
-        <nav aria-label="breadcrumb" className="flex flex-wrap items-center gap-2 py-4 text-sm text-neutral-500">
+        <nav aria-label="breadcrumb" className="flex flex-wrap items-center gap-2 py-4 text-sm text-neutral-600 dark:text-neutral-400">
           <Link to="/" className="hover:text-[#D4AF37]">{t.store}</Link>
           <span aria-hidden="true">/</span>
           <Link to="/products" className="hover:text-[#D4AF37]">{product.brand}</Link>
@@ -234,7 +234,7 @@ export default function ProductPage() {
           {/* key facts */}
           <section className="flex flex-col gap-4">
             <div>
-              <span className="text-sm font-bold text-[#b8921f] dark:text-[#D4AF37]">{product.brand}</span>
+              <span className="text-sm font-bold text-[#7a5f0f] dark:text-[#D4AF37]">{product.brand}</span>
               <h1 className="mt-1 text-3xl font-black leading-tight text-neutral-900 dark:text-white md:text-4xl">{name}</h1>
               <p className="mt-3 text-base leading-relaxed text-neutral-600 dark:text-neutral-300">{desc}</p>
             </div>
@@ -357,7 +357,7 @@ export default function ProductPage() {
                 type="button"
                 onClick={() => goTab(k)}
                 className={`relative shrink-0 px-5 py-4 text-base font-bold transition-colors ${
-                  tab === k ? "text-[#b8921f] dark:text-[#D4AF37]" : "text-neutral-500 hover:text-neutral-900 dark:hover:text-white"
+                  tab === k ? "text-[#7a5f0f] dark:text-[#D4AF37]" : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
                 }`}
               >
                 {label}
@@ -386,7 +386,7 @@ export default function ProductPage() {
                   <tbody>
                     {specRows.map(([k, v], i) => (
                       <tr key={k} className={i % 2 ? "bg-neutral-50 dark:bg-white/[0.03]" : ""}>
-                        <th scope="row" className="w-2/5 px-4 py-3 text-start text-sm font-semibold text-neutral-500 md:text-base">{k}</th>
+                        <th scope="row" className="w-2/5 px-4 py-3 text-start text-sm font-semibold text-neutral-600 dark:text-neutral-400 md:text-base">{k}</th>
                         <td className="px-4 py-3 text-sm font-semibold text-neutral-900 dark:text-white md:text-base">{v}</td>
                       </tr>
                     ))}
@@ -395,7 +395,7 @@ export default function ProductPage() {
               </div>
             )}
 
-            {tab === "reviews" && <p className="py-6 text-center text-base text-neutral-500">{t.noReviews}</p>}
+            {tab === "reviews" && <p className="py-6 text-center text-base text-neutral-600 dark:text-neutral-400">{t.noReviews}</p>}
           </div>
         </section>
       </div>

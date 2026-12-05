@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import DOMPurify from "dompurify";
+import { trustedHTML } from "../../lib/trustedTypes";
 
 const ArticleContent = ({ content, isRtl }) => {
   // Sanitize HTML برای جلوگیری از XSS
@@ -15,13 +16,13 @@ const ArticleContent = ({ content, isRtl }) => {
       ALLOWED_ATTR: ["href", "src", "alt", "title", "class", "id", "target", "rel"]
     });
     // Number the h2/h3 headings (sec-0, sec-1, ...) to match the sidebar contents list.
-    if (typeof DOMParser === "undefined") return clean;
-    const doc = new DOMParser().parseFromString(clean, "text/html");
+    if (typeof DOMParser === "undefined") return trustedHTML(clean);
+    const doc = new DOMParser().parseFromString(trustedHTML(clean), "text/html");
     doc.querySelectorAll("h2, h3").forEach((h, idx) => {
       h.id = `sec-${idx}`;
       h.style.scrollMarginTop = "96px";
     });
-    return doc.body.innerHTML;
+    return trustedHTML(doc.body.innerHTML);
   }, [content]);
 
   // حالت خالی بودن محتوا

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Helmet } from "react-helmet";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
   FaStar,
@@ -119,24 +119,24 @@ export default function About() {
   // آمار فروشگاه
   // ============================================================
   const storeStats = [
-    { value: "31+", label: isRtl ? "محصولات برتر" : "Premium Products", icon: <FaShoppingBag className="text-amber-500" size={28} /> },
-    { value: "42", label: isRtl ? "مقالات تخصصی" : "Expert Articles", icon: <FaStar className="text-amber-500" size={28} /> },
-    { value: "14", label: isRtl ? "اسلاید هیرو" : "Hero Slides", icon: <FaMobileAlt className="text-amber-500" size={28} /> },
-    { value: "2", label: isRtl ? "برندهای معروف" : "Top Brands", icon: <FaUsers className="text-amber-500" size={28} /> },
+    { value: "31+", label: isRtl ? "محصولات برتر" : "Premium Products", icon: <FaShoppingBag aria-hidden="true" className="text-amber-500" size={28} /> },
+    { value: "42", label: isRtl ? "مقالات تخصصی" : "Expert Articles", icon: <FaStar aria-hidden="true" className="text-amber-500" size={28} /> },
+    { value: "14", label: isRtl ? "اسلاید هیرو" : "Hero Slides", icon: <FaMobileAlt aria-hidden="true" className="text-amber-500" size={28} /> },
+    { value: "2", label: isRtl ? "برندهای معروف" : "Top Brands", icon: <FaUsers aria-hidden="true" className="text-amber-500" size={28} /> },
   ];
 
   // ============================================================
   // تکنولوژی‌ها با لینک به سایت اصلی
   // ============================================================
   const techIcons = [
-    { icon: <FaReact className="text-[#61DAFB]" size={36} />, name: "React", url: "https://react.dev/" },
-    { icon: <SiTypescript className="text-[#3178C6]" size={34} />, name: "TypeScript", url: "https://www.typescriptlang.org/" },
-    { icon: <SiTailwindcss className="text-[#06B6D4]" size={36} />, name: "Tailwind CSS", url: "https://tailwindcss.com/" },
-    { icon: <FaNodeJs className="text-[#339933]" size={36} />, name: "Node.js", url: "https://nodejs.org/" },
-    { icon: <SiExpress className="text-gray-500 dark:text-gray-400" size={36} />, name: "Express", url: "https://expressjs.com/" },
-    { icon: <SiMongodb className="text-[#47A248]" size={34} />, name: "MongoDB", url: "https://www.mongodb.com/" },
-    { icon: <FaDatabase className="text-[#F7DF1E]" size={34} />, name: "Mongoose", url: "https://mongoosejs.com/" },
-    { icon: <FaServer className="text-[#FF6C37]" size={34} />, name: "REST API", url: "https://restfulapi.net/" },
+    { icon: <FaReact aria-hidden="true" className="text-[#61DAFB]" size={36} />, name: "React", url: "https://react.dev/" },
+    { icon: <SiTypescript aria-hidden="true" className="text-[#3178C6]" size={34} />, name: "TypeScript", url: "https://www.typescriptlang.org/" },
+    { icon: <SiTailwindcss aria-hidden="true" className="text-[#06B6D4]" size={36} />, name: "Tailwind CSS", url: "https://tailwindcss.com/" },
+    { icon: <FaNodeJs aria-hidden="true" className="text-[#339933]" size={36} />, name: "Node.js", url: "https://nodejs.org/" },
+    { icon: <SiExpress aria-hidden="true" className="text-gray-500 dark:text-gray-400" size={36} />, name: "Express", url: "https://expressjs.com/" },
+    { icon: <SiMongodb aria-hidden="true" className="text-[#47A248]" size={34} />, name: "MongoDB", url: "https://www.mongodb.com/" },
+    { icon: <FaDatabase aria-hidden="true" className="text-[#F7DF1E]" size={34} />, name: "Mongoose", url: "https://mongoosejs.com/" },
+    { icon: <FaServer aria-hidden="true" className="text-[#FF6C37]" size={34} />, name: "REST API", url: "https://restfulapi.net/" },
   ];
 
   // ============================================================
@@ -425,7 +425,7 @@ We believe that an online store is not just a place to buy; it's a bridge betwee
               >
                 {tech.icon}
                 <span className="text-[10px] font-bold text-gray-500 dark:text-gray-400">{tech.name}</span>
-                <FaExternalLinkAlt className="text-[8px] text-amber-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <FaExternalLinkAlt aria-hidden="true" className="text-[8px] text-amber-400 opacity-0 group-hover:opacity-100 transition-opacity" />
               </motion.a>
             ))}
           </div>
@@ -465,7 +465,7 @@ We believe that an online store is not just a place to buy; it's a bridge betwee
                   className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-amber-600 font-black rounded-xl hover:bg-neutral-100 transition-all duration-300 text-sm hover:scale-105"
                 >
                   {isRtl ? "مشاهده پورتفولیو" : "View Portfolio"}
-                  <FaExternalLinkAlt size={15} />
+                  <FaExternalLinkAlt aria-hidden="true" size={15} />
                 </a>
               )}
               {about.creator.githubUrl && (
@@ -475,7 +475,7 @@ We believe that an online store is not just a place to buy; it's a bridge betwee
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/20 backdrop-blur-sm border border-white/30 text-white font-black rounded-xl hover:bg-white/30 transition-all duration-300 text-sm hover:scale-105"
                 >
-                  <FaGithub size={15} />
+                  <FaGithub aria-hidden="true" size={15} />
                   GitHub
                 </a>
               )}
@@ -486,7 +486,7 @@ We believe that an online store is not just a place to buy; it's a bridge betwee
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/20 backdrop-blur-sm border border-white/30 text-white font-black rounded-xl hover:bg-white/30 transition-all duration-300 text-sm hover:scale-105"
                 >
-                  <FaLinkedin size={15} />
+                  <FaLinkedin aria-hidden="true" size={15} />
                   LinkedIn
                 </a>
               )}

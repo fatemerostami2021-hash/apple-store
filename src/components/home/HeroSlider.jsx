@@ -48,7 +48,31 @@ const VIDEO_PATH = new URL(
 // 3) object-cover به object-contain تغییر کرد تا کل فریم ویدیو
 //    (نه فقط بخش برش‌خورده‌ی وسط) در موبایل دیده شود.
 // ============================================================
+// The promo video starts on the visitor's first action (scroll, touch, click, key) or after 12 s,
+// whichever comes first. Until then the poster picture is shown, so the video never competes with
+// the hero image for bandwidth and does not keep repainting the first screen.
+function useIdleGate(delay = 12000) {
+  const [idle, setIdle] = useState(false);
+  useEffect(() => {
+    const events = ["pointerdown", "touchstart", "keydown", "scroll", "wheel"];
+    let t;
+    const go = () => {
+      setIdle(true);
+      events.forEach((e) => window.removeEventListener(e, go));
+      clearTimeout(t);
+    };
+    events.forEach((e) => window.addEventListener(e, go, { passive: true, once: true }));
+    t = setTimeout(go, delay);
+    return () => {
+      events.forEach((e) => window.removeEventListener(e, go));
+      clearTimeout(t);
+    };
+  }, [delay]);
+  return idle;
+}
+
 const FloatingVideo = ({ darkMode, isRTL, isActive, shouldLoad }) => {
+  const idle = useIdleGate();
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [isLoaded, setIsLoaded] = useState(false);
@@ -58,7 +82,7 @@ const FloatingVideo = ({ darkMode, isRTL, isActive, shouldLoad }) => {
   // پخش/توقف بر اساس فعال بودن اسلاید (نه IntersectionObserver)
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !shouldLoad) return;
+    if (!video || !shouldLoad || !idle) return;
 
     if (isActive) {
       const playPromise = video.play();
@@ -76,7 +100,7 @@ const FloatingVideo = ({ darkMode, isRTL, isActive, shouldLoad }) => {
         /* noop */
       }
     }
-  }, [isActive, shouldLoad]);
+  }, [isActive, shouldLoad, idle]);
 
   const togglePlay = () => {
     if (!videoRef.current) return;
@@ -136,18 +160,21 @@ const FloatingVideo = ({ darkMode, isRTL, isActive, shouldLoad }) => {
       {/* ویدیو - object-contain به‌جای object-cover تا کل ویدیو دیده شود */}
       <video
         ref={videoRef}
-        src={VIDEO_PATH}
+        src={idle ? VIDEO_PATH : undefined}
         className="w-full h-full object-cover"
         loop
         muted={isMuted}
         playsInline
         preload={isActive ? "metadata" : "none"}
         poster="/assets/video/iphon-18-poster.jpg"
+        aria-label="Product promo video"
         onLoadedData={() => setIsLoaded(true)}
         onError={() => setError("Failed to load video")}
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
-      />
+      >
+        <track kind="captions" srcLang="en" label="English" src="/assets/video/hero-captions.vtt" />
+      </video>
 
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
 
@@ -283,6 +310,7 @@ const HeroSlider = () => {
   const [usingDefaults, setUsingDefaults] = useState(true);
   const [activeIndex, setActiveIndex] = useState(0);
   const swiperRef = useRef(null);
+  const started = useIdleGate();
 
   useEffect(() => {
     if (!slidesFromDB || slidesFromDB.length === 0) return;
@@ -309,6 +337,8 @@ const HeroSlider = () => {
         },
         order: slide.order ?? index,
         active: slide.active !== false,
+        srcSet: slide.srcSet || undefined,
+        sizes: slide.sizes || undefined,
         isNew: !!slide.isNew,
         wide: !!slide.wide,
         ctaUrl: slide.ctaUrl || "",
@@ -376,6 +406,14 @@ const HeroSlider = () => {
     [activeIndex, slides.length]
   );
 
+  // hold the auto-rotation until the visitor interacts (or 7 s pass) so the first screen stays still
+  useEffect(() => {
+    const ap = swiperRef.current?.swiper?.autoplay;
+    if (!ap) return;
+    if (started) ap.start();
+    else ap.stop();
+  }, [started, slides.length, currentLang]);
+
   const canLoop = slides.length > 3;
 
   return (
@@ -426,6 +464,8 @@ const HeroSlider = () => {
                     />
                     <img
                       src={slide.image}
+                      srcSet={slide.srcSet}
+                      sizes={slide.sizes}
                       alt={slide.title}
                       draggable={false}
                       width="800"

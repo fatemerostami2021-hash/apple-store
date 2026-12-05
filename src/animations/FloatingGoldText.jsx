@@ -1,9 +1,4 @@
-import {
-  motion,
-  AnimatePresence,
-  useMotionValue,
-  useTransform,
-} from "framer-motion";
+import { m as motion, AnimatePresence, useMotionValue, useTransform } from "framer-motion";
 
 import { useEffect, useState } from "react";
 

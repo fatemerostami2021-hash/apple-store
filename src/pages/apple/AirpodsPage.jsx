@@ -2,7 +2,7 @@ import React, { useState, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet";
-import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
+import { m as motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import {
   HiOutlinePlay,
   HiOutlineArrowRight,

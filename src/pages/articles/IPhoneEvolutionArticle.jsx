@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { m as motion, AnimatePresence } from "framer-motion";
 import { 
   Play, X, ChevronLeft, ChevronRight, ChevronDown, 
   Smartphone, Cpu, Camera, Battery, Award, Clock, Eye, 

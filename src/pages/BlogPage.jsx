@@ -1,7 +1,7 @@
 import { useState, useMemo, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { HiOutlineClock, HiOutlineCalendar, HiOutlineEye } from "react-icons/hi";
 import OptimizedImage from "../components/ui/OptimizedImage";
 import { SEOHead } from "../components/seo/SEOHead";

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { HiOutlineEye, HiOutlineShoppingCart, HiOutlineCheck, HiOutlineNewspaper } from 'react-icons/hi';
 import { useCart } from '../../hooks/useCart';
 

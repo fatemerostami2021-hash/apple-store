@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { motion, AnimatePresence } from "framer-motion";
+import { m as motion, AnimatePresence } from "framer-motion";
 import { HiOutlineTrash, HiOutlineShoppingBag, HiOutlineArrowLeft } from "react-icons/hi";
 import OptimizedImage from "../components/ui/OptimizedImage";
 import { SEOHead } from "../components/seo/SEOHead";

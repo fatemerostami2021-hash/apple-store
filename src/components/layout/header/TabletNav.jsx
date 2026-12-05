@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m as motion, AnimatePresence } from "framer-motion";
 
 import { navigationConfig } from "@/config/navigation/navigation.config";
 import { getHeaderNavigation } from "@/config/navigation/navigation.helpers";

@@ -6,6 +6,9 @@
     <title>Apple Store | فروشگاه اپل و سامسونگ</title>
     <meta name="description" content="فروشگاه تخصصی محصولات اپل و سامسونگ: آیفون، آیپد، مک‌بوک، اپل واچ، گلکسی و لوازم جانبی، به‌همراه مقالات و بررسی‌های کامل. Apple and Samsung products, reviews and guides." />
     <meta name="theme-color" content="#000000" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="author" content="Apple Store" />
+    <meta name="application-name" content="Apple Store" />
     <meta name="color-scheme" content="dark light" />
     <link rel="canonical" href="__SITE_URL__/" />
 
@@ -31,17 +34,40 @@
     <meta name="twitter:title" content="Apple Store | فروشگاه اپل و سامسونگ" />
     <meta name="twitter:description" content="فروشگاه تخصصی محصولات اپل و سامسونگ، همراه با مقالات و بررسی‌ها." />
     <meta name="twitter:image" content="__SITE_URL__/og-image.png" />
+    <meta name="twitter:image:alt" content="Apple Store | فروشگاه اپل و سامسونگ" />
+    <meta name="twitter:url" content="__SITE_URL__/" />
+    <meta property="og:image:alt" content="Apple Store | فروشگاه اپل و سامسونگ" />
 
+    <!--HOME-ONLY-->
+    <!-- the hero picture (LCP): found by the browser immediately, before any JavaScript runs -->
+    <link rel="preload" as="image" href="/images/hero-slider-home/new-iphone-18-pro-1000.webp" imagesrcset="/images/hero-slider-home/new-iphone-18-pro-640.webp 640w, /images/hero-slider-home/new-iphone-18-pro-1000.webp 1000w" imagesizes="(min-width: 768px) 560px, 92vw" fetchpriority="high" />
+    <!--/HOME-ONLY-->
     <link rel="preload" href="/fonts/vazirmatn-arabic-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/vazirmatn-arabic-700.woff2" as="font" type="font/woff2" crossorigin />
-    <style>html{background:#000}body{margin:0;background:#000}</style>
+    <style>html{background:#000}body{margin:0;background:#000}
+    /* same first colour as the real theme (it follows the phone/PC setting by default), so there is no dark flash for light-mode visitors */
+    @media (prefers-color-scheme: light){html:not(.dark),html:not(.dark) body{background:#e8f4fd}#boot,#boot a{color:#111!important}#boot h1{color:#7a5f0f!important}}</style>
 
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"Store","name":"Apple Store | فروشگاه اپل","description":"Apple and Samsung products, reviews and guides.","url":"__SITE_URL__/","logo":"__SITE_URL__/icon-512.png","image":"__SITE_URL__/og-image.png","email":"fatimarostami963369@gmail.com","telephone":"+989177892994","address":{"@type":"PostalAddress","addressLocality":"Shiraz","addressCountry":"IR"}}
     </script>
   </head>
   <body class="font-iranyekan">
-    <div id="root"></div>
+        <div id="root"><!--HOME-ONLY--><div id="boot" style="min-height:100vh;padding:20px 16px;color:#fff;font-family:Vazirmatn,system-ui,sans-serif;line-height:1.7">
+      <p style="font-weight:800;font-size:18px;margin:0 0 24px">Apple Store | فروشگاه اپل</p>
+      <img src="/images/hero-slider-home/new-iphone-18-pro-1000.webp" srcset="/images/hero-slider-home/new-iphone-18-pro-640.webp 640w, /images/hero-slider-home/new-iphone-18-pro-1000.webp 1000w" sizes="(min-width: 768px) 560px, 92vw" width="1000" height="368" alt="iPhone 18 Pro" fetchpriority="high" decoding="async" style="display:block;width:100%;max-width:560px;height:auto;margin:0 0 20px;border-radius:24px;background:#111" />
+      <h1 style="font-size:28px;line-height:1.3;margin:0 0 12px;color:#d4af37">Apple Store | فروشگاه اپل و سامسونگ</h1>
+      <p style="margin:0 0 20px;max-width:640px;opacity:.9">فروشگاه تخصصی محصولات اپل و سامسونگ: آیفون، آیپد، مک‌بوک، اپل واچ، گلکسی و لوازم جانبی، به‌همراه مقالات و بررسی‌ها. Apple and Samsung products, reviews and guides.</p>
+      <nav aria-label="Main"><ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px">
+        <li><a style="color:#fff" href="/apple-products/iphone">آیفون | iPhone</a></li>
+        <li><a style="color:#fff" href="/apple-products/watch">اپل واچ | Apple Watch</a></li>
+        <li><a style="color:#fff" href="/apple-products/ipad">آیپد | iPad</a></li>
+        <li><a style="color:#fff" href="/apple-products/macbook">مک‌بوک | MacBook</a></li>
+        <li><a style="color:#fff" href="/samsung">سامسونگ | Samsung</a></li>
+        <li><a style="color:#fff" href="/accessories">لوازم جانبی | Accessories</a></li>
+        <li><a style="color:#fff" href="/blog">مقالات | Articles</a></li>
+      </ul></nav>
+    </div><!--/HOME-ONLY--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

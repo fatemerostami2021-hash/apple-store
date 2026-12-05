@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { motion, AnimatePresence } from "framer-motion";
+import { m as motion, AnimatePresence } from "framer-motion";
 import { 
   FaTrashAlt, FaPlus, FaMinus, FaShoppingBag, 
   FaArrowLeft, FaArrowRight, FaCreditCard, FaTruck, FaShieldAlt 

@@ -1,7 +1,8 @@
 import YouTubeFacade from "../ui/YouTubeFacade";
+import { trustedHTML } from "../../lib/trustedTypes";
 import { useState, useCallback, useMemo } from "react";
 import { HiOutlineEye, HiHeart } from "react-icons/hi";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { getMainVideo, getRelatedVideos } from "../../constants/ArticleData";
 import { useComments, useLike } from "../../hooks/useArticlePage";
 import { useTheme } from "../../store/theme";
@@ -211,7 +212,7 @@ export function Sidebar({ article, activeId, views, isRtl }) {
   const sections = useMemo(() => {
     const html = article?.content?.[lang];
     if (!html || typeof DOMParser === "undefined") return [];
-    const doc = new DOMParser().parseFromString(html, "text/html");
+    const doc = new DOMParser().parseFromString(trustedHTML(html), "text/html");
     return Array.from(doc.querySelectorAll("h2, h3")).map((h, idx) => ({
       id: `sec-${idx}`,
       title: (h.textContent || "").trim(),

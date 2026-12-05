@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useTranslation }react-i18next";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { HiOutlineHome } from "react-icons/hi";
 
 export default function NotFound() {

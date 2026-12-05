@@ -5,6 +5,8 @@ import Footer from "./components/layout/footer/Footer";
 import SupportChat from "./components/chat/SupportChat";
 import CookieNotice from "./components/ui/CookieNotice";
 import InstallPrompt from "./components/ui/InstallPrompt";
+import AppOpenSplash from "./components/ui/AppOpenSplash";
+import ScrollToTop from "./components/ScrollToTop";
 import "./i18n";
 import { useTheme } from "./store/theme";
 import { useTranslation } from "react-i18next";
@@ -98,6 +100,7 @@ export default function App() {
         <Header />
         <main className="flex-1 w-full">
           <Suspense fallback={<PageFallback />}>
+            <ScrollToTop />
             <Routes>
               {/* ===== Main pages ===== */}
               <Route path="/" element={<Home />} />
@@ -158,6 +161,7 @@ export default function App() {
         <SupportChat />
         <CookieNotice />
         <InstallPrompt />
+        <AppOpenSplash />
       </div>
     </CartProvider>
   );

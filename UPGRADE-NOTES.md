@@ -64,3 +64,14 @@
 - NEW install popup for phones: Android / Samsung Internet / Chrome get a real one-tap "Install app" button; iPhone Safari gets the 3 steps (Share -> Add to Home Screen). It appears ~4 s after the cookie notice is answered, "Not now" hides it for 7 days, and it never shows when the app is already installed. Component: src/components/ui/InstallPrompt.jsx. NOTE: it only shows in the browser, not inside the already-installed app.
 - Screenshot/fade fix: product cards on the Store page used "hidden until scrolled into view" animations (opacity 0), so full-page screenshot tools caught them blank or half-faded. They are visible from the start now, and the Featured gallery images load immediately.
 - The two new iPhones show "Coming soon" instead of "0 Toman" on the Store page and the Apple products list, and their Buy button is disabled.
+
+## upgrade12 (security, speed, accessibility, cookie, welcome popup, scroll)
+- Security headers in vercel.json: Content-Security-Policy (incl. Trusted Types), X-Frame-Options + frame-ancestors (no embedding), Cross-Origin-Opener-Policy, Referrer-Policy, Permissions-Policy, nosniff, HSTS. Tested on all pages in fa/en with the real headers: zero violations. IF YOU ADD A BACKEND OR EXTERNAL SERVICE: add its address to connect-src (API) / img-src / script-src in vercel.json, otherwise the browser blocks it.
+- Trusted Types policies live in src/lib/trustedTypes.js (article HTML is cleaned by DOMPurify first).
+- Speed: hero image is preloaded and also placed in the first HTML (found immediately instead of after JS); promo video + hero auto-rotation start on the first touch/scroll/click or after 12 s; framer-motion loaded lazily (-46 KB); cache headers for /assets, /images, /fonts.
+- Accessibility 100: text colours fixed for light and dark, icon-only buttons named, decorative icons hidden from screen readers, video has a captions track (public/assets/video/hero-captions.vtt, says "no speech").
+- SEO/AI: robots + author meta, full Twitter tags, WebSite + WebPage schema on the home page, real text + links inside the first HTML, /llms.txt (generated at build). /.well-known/* now returns 404 instead of the app page.
+- New cookie banner (phone: bottom sheet, desktop: card) with "Accept all" / "Essential only" and a details list. The choice is stored in cookie_notice_v1 as {choice, at}.
+- Welcome popup when the INSTALLED app opens (image: public/images/pwa/welcome.webp). Shows once per launch, tap to skip, never in a normal browser tab.
+- Every click on a link now opens the page from the top (header, footer, cards, same-page links). Back/forward buttons keep the browser's scroll.
+- The "PWA install" popup now waits for the cookie answer (as before).

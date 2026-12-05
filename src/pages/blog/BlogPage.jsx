@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { HiOutlineClock, HiOutlineEye, HiOutlineArrowRight, HiOutlineSparkles } from "react-icons/hi";
 import { GiSwapBag } from "react-icons/gi";
 import axios from "axios";

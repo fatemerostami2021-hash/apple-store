@@ -1,7 +1,7 @@
 import React, { useCallback, useState, memo } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { HiOutlineShoppingCart, HiOutlineEye, HiOutlineHeart, HiHeart, HiOutlineCheck, HiOutlineBookOpen } from "react-icons/hi";
 import { useCart } from "../../hooks/useCart";
 
@@ -82,7 +82,7 @@ const ProductCard = memo(({ product, onQuickView, onWishlist, variant = "default
         shadow-sm hover:shadow-2xl dark:hover:shadow-[#D4AF37]/10
         transition-all duration-300
         ${getVariantClasses()}
-        ${!inStock ? 'opacity-75' : ''}
+        ${!inStock && !comingSoon ? 'opacity-75' : ''}
         ${isHorizontal ? 'flex flex-row items-center gap-4' : 'flex flex-col'}
         ${className}
         ${isRTL ? "text-right" : "text-left"}
@@ -109,7 +109,7 @@ const ProductCard = memo(({ product, onQuickView, onWishlist, variant = "default
           )}
         </div>
         {!inStock && (
-          <span className="bg-gray-800/90 text-white text-[9px] sm:text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-lg backdrop-blur-sm">
+          <span className="bg-gray-900 text-white text-[9px] sm:text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-lg backdrop-blur-sm">
             {comingSoon ? (isRTL ? "به‌زودی" : "Coming soon") : (isRTL ? "ناموجود" : "Out of Stock")}
           </span>
         )}

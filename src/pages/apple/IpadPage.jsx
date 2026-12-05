@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { m as motion, useScroll, useTransform } from "framer-motion";
 import { 
   Tablet, Cpu, Camera, Battery, Award, Clock, Eye, 
   Star, Users, BookOpen, Pen, Layers, ArrowRight, ChevronDown

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import { m as motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import axios from 'axios';
@@ -193,7 +193,8 @@ const ProductCard = ({ product, isRTL, onView, onAddToCart, isAdded, index }) =>
 
         <button
           onClick={(e) => { e.stopPropagation(); setIsLiked(!isLiked); }}
-          className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/80 dark:bg-black/50 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110"
+          aria-label={isRTL ? "افزودن به علاقه‌مندی‌ها" : "Add to wishlist"}
+          className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/80 dark:bg-black/50 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-all duration-300 hover:scale-110"
         >
           <HiOutlineHeart className={`w-4 h-4 ${isLiked ? 'text-red-500 fill-red-500' : 'text-gray-600 dark:text-gray-400'}`} />
         </button>

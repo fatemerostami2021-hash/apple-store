@@ -5,7 +5,7 @@ import FilterBar from "../components/FilterBar";
 import ProductCard from "../components/product/ProductCard";
 import QuickViewModal from "../components/QuickViewModal";
 import { useTranslation } from "react-i18next";
-import { motion, AnimatePresence } from "framer-motion";
+import { m as motion, AnimatePresence } from "framer-motion";
 import FloatingGoldText from "../animations/FloatingGoldText";
 import { HiOutlineShoppingCart, HiOutlineEye, HiOutlineCheck, HiOutlineArrowRight } from "react-icons/hi";
 
@@ -226,10 +226,10 @@ const Home = () => {
               watchSlidesProgress
               className="pb-6 sm:pb-10"
             >
-              {featuredShown.map((p) => (
+              {featuredShown.map((p, idx) => (
                 <SwiperSlide key={p._id || p.id} className="h-auto">
                   <div className={`${isMobile ? 'px-0.5' : 'px-2'} h-full`}>
-                    <ProductCard product={p} onQuickView={setSelectedProduct} priority />
+                    <ProductCard product={p} onQuickView={setSelectedProduct} priority={idx < 6} />
                   </div>
                 </SwiperSlide>
               ))}

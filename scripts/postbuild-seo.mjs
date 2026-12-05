@@ -20,6 +20,8 @@ const en = (o) => (o && typeof o === "object" ? o.en || o.fa || "" : o || "");
 
 function page({ route, title, description, image, type = "website", jsonLd }) {
   let html = template;
+  // pre-loaded hero image + text skeleton belong to the home page only
+  html = route === "/" ? html.replace(/<!--\/?HOME-ONLY-->\n?/g, "") : html.replace(/<!--HOME-ONLY-->[\s\S]*?<!--\/HOME-ONLY-->\n?/g, "");
   const url = `${SITE}${route === "/" ? "/" : route}`;
   const full = `${title} | Apple Store`;
   const set = (re, val) => { html = html.replace(re, val); };
@@ -61,8 +63,15 @@ const sections = [
   ["/privacy", "حریم خصوصی", "سیاست حریم خصوصی و ذخیره‌سازی اطلاعات در مرورگر."],
   ["/terms", "قوانین استفاده", "شرایط استفاده از سایت و ثبت درخواست سفارش."],
 ];
+const homeGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: "Apple Store | فروشگاه اپل", inLanguage: ["fa", "en"] },
+    { "@type": "WebPage", "@id": `${SITE}/#webpage`, url: `${SITE}/`, name: "Apple Store | فروشگاه اپل و سامسونگ", isPartOf: { "@id": `${SITE}/#website` }, inLanguage: "fa" },
+  ],
+};
 for (const [route, title, description] of sections) {
-  page({ route, title, description });
+  page({ route, title, description, ...(route === "/" ? { jsonLd: homeGraph } : {}) });
   urls.push({ loc: route, priority: route === "/" ? "1.0" : "0.8" });
 }
 
@@ -115,4 +124,32 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://w
   .join("\n")}\n</urlset>\n`;
 if (SITE) fs.writeFileSync(path.join(dist, "sitemap.xml"), sitemap);
 fs.writeFileSync(path.join(dist, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /cart\nDisallow: /checkout\n${SITE ? `\nSitemap: ${SITE}/sitemap.xml\n` : ""}`);
+/* ── llms.txt (a Markdown guide for AI assistants) ── */
+const L = (p) => `${SITE}${p}`;
+fs.writeFileSync(
+  path.join(dist, "llms.txt"),
+  `# Apple Store | فروشگاه اپل و سامسونگ
+
+> Bilingual (Persian/English) store and magazine for Apple and Samsung products: iPhone, iPad, MacBook, Apple Watch, Galaxy phones and accessories, with reviews and guides.
+
+## Main pages
+
+- [Home](${L("/")}): featured products and the newest Apple releases
+- [iPhone](${L("/apple-products/iphone")}): all iPhone models, including iPhone 18 Pro and iPhone Duo
+- [Apple Watch](${L("/apple-products/watch")}): Apple Watch models and specifications
+- [iPad](${L("/apple-products/ipad")}): iPad models
+- [MacBook](${L("/apple-products/macbook")}): MacBook Air and Pro
+- [Samsung](${L("/samsung")}): Galaxy phones, tablets and laptops
+- [Accessories](${L("/accessories")}): cases, chargers, cables and audio
+
+## Articles
+
+- [Articles and reviews](${L("/blog")}): in-depth reviews and buying guides
+
+## Optional
+
+- [About us](${L("/about")})
+- [Privacy policy](${L("/privacy")})
+`
+);
 console.log(`SEO: ${urls.length} pages prepared${SITE ? ` for ${SITE}` : " (no SITE_URL: sitemap skipped, canonical tags relative)"}`);

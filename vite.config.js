@@ -42,7 +42,7 @@ export default defineConfig({
         // So: no precached HTML/JS/CSS, pages always come from the network first,
         // and hashed JS/CSS are served by the normal browser cache.
         navigateFallback: null,
-        globPatterns: ["favicon.svg", "icon-*.png", "apple-touch-icon.png"],
+        globPatterns: ["favicon.svg", "icon-*.png", "apple-touch-icon.png", "images/pwa/welcome.webp"],
         cleanupOutdatedCaches: true,
         skipWaiting: true,
         clientsClaim: true,

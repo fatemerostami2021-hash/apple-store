@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Helmet } from "react-helmet";
-import { motion, useMotionValue, useTransform, animate } from "framer-motion";
+import { m as motion, useMotionValue, useTransform, animate } from "framer-motion";
 import { FaApple, FaEnvelope, FaLock, FaEye, FaEyeSlash, FaGoogle, FaGithub, FaArrowRight, FaArrowLeft, FaShieldAlt, FaServer, FaCloud, FaNetworkWired, FaExternalLinkAlt } from "react-icons/fa";
 import { HiOutlineSparkles } from "react-icons/hi";
 import axios from 'axios';
