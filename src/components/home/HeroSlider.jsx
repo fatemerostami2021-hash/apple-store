@@ -166,7 +166,7 @@ const FloatingVideo = ({ darkMode, isRTL, isActive, shouldLoad }) => {
         muted={isMuted}
         playsInline
         preload={isActive ? "metadata" : "none"}
-        poster="/assets/video/iphon-18-poster.jpg"
+        poster="/assets/video/iphon-18-poster.webp"
         aria-label="Product promo video"
         onLoadedData={() => setIsLoaded(true)}
         onError={() => setError("Failed to load video")}
@@ -269,7 +269,7 @@ const getDefaultSlides = (isRTL) => [
     description: isRTL
       ? "تراشه A18 پرو · طراحی تیتانیوم · دوربین ۴۸ مگاپیکسل"
       : "A18 Pro chip · Titanium design · 48MP camera",
-    image: "/assets/iphone/iphone-17-pro-max.png",
+    image: "/assets/iphone/iphone-17-pro-max.webp",
     price: 1299,
     buttonText: { en: "Buy Now", fa: "خرید" },
     articleSlug: "iphone-17-pro-max",
@@ -282,7 +282,7 @@ const getDefaultSlides = (isRTL) => [
     description: isRTL
       ? "دوربین ۲۰۰ مگاپیکسل · هوش مصنوعی · قلم S Pen"
       : "200MP camera · AI features · S Pen included",
-    image: "/assets/galexy-series-s/galaxy-s-26.png",
+    image: "/assets/galexy-series-s/galaxy-s-26.webp",
     price: 1199,
     buttonText: { en: "Buy Now", fa: "خرید" },
     articleSlug: "galaxy-s26-ultra",

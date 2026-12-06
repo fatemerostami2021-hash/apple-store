@@ -117,7 +117,7 @@ const ThreeDHeadphone = ({ image, alt = "AirPods", className = "" }) => {
       style={{ transformStyle: "preserve-3d" }}
     >
       <div className="relative flex h-full w-full items-center justify-center">
-        <img
+        <img width="400" height="400"
           src={image}
           alt={alt}
           draggable={false}
@@ -320,7 +320,7 @@ const AirPodsModelSection = ({ model, index, isRTL, onAddToCart, onViewArticle }
                     }`}
                     aria-label="Change product image"
                   >
-                    <img src={image} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                    <img width="400" height="400" src={image} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
                   </button>
                 ))}
               </div>
@@ -468,7 +468,7 @@ const VideoSection = ({ isRTL, videoId }) => {
               className="relative w-full h-full cursor-pointer group"
               onClick={handlePlay}
             >
-              <img loading="lazy" decoding="async"
+              <img width="400" height="400" loading="lazy" decoding="async"
                 src={`https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`}
                 alt="Video thumbnail"
                 className="w-full h-full object-cover opacity-40"
@@ -571,7 +571,7 @@ export default function AirpodsPage() {
         <div className="max-w-6xl mx-auto px-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-3">
-              <img src="/assets/airpod/apple-airpod.webp" alt="AirPods" className="h-8 w-auto" />
+              <img width="640" height="640" src="/assets/airpod/apple-airpod.webp" alt="AirPods" className="h-8 w-auto" />
               <span className="text-lg font-black text-neutral-900 dark:text-white">
                 {isRTL ? "ایرپاد" : "AirPods"}
               </span>

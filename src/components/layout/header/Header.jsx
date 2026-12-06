@@ -227,7 +227,7 @@ export default function Header() {
                           onClick={closeSearch}
                           className="group flex items-center gap-4 border-b border-black/5 p-3 hover:bg-black/[0.03] dark:border-white/5 dark:hover:bg-white/5"
                         >
-                          <img src={p.thumbnail} alt="" loading="lazy" className="h-12 w-12 rounded-lg object-contain bg-neutral-100 dark:bg-white/5" />
+                          <img width="400" height="400" src={p.thumbnail} alt="" loading="lazy" className="h-12 w-12 rounded-lg object-contain bg-neutral-100 dark:bg-white/5" />
                           <div className="min-w-0 flex-1">
                             <p className="truncate font-semibold text-neutral-900 dark:text-white">{getProductName(p, lang)}</p>
                             <p className="text-sm text-neutral-500 dark:text-neutral-400">{p.brand}</p>
@@ -242,7 +242,7 @@ export default function Header() {
                           onClick={closeSearch}
                           className="group flex items-center gap-4 border-b border-black/5 p-3 last:border-0 hover:bg-black/[0.03] dark:border-white/5 dark:hover:bg-white/5"
                         >
-                          <img src={a.cover} alt="" loading="lazy" className="h-12 w-12 rounded-lg object-cover bg-neutral-100 dark:bg-white/5" />
+                          <img width="400" height="400" src={a.cover} alt="" loading="lazy" className="h-12 w-12 rounded-lg object-cover bg-neutral-100 dark:bg-white/5" />
                           <div className="min-w-0 flex-1">
                             <p className="truncate font-semibold text-neutral-900 dark:text-white">{a.title?.[lang]}</p>
                             <p className="text-sm text-neutral-500 dark:text-neutral-400">{isFa ? "مقاله" : "Article"}</p>

@@ -19,6 +19,7 @@ export default defineConfig({
     siteUrlPlugin(),
     VitePWA({
       registerType: "autoUpdate",
+      injectRegister: "script-defer",
       includeAssets: ["favicon.svg", "favicon-32.png", "apple-touch-icon.png"],
       manifest: {
         name: "Apple Store | فروشگاه اپل",

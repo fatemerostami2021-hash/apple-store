@@ -49,7 +49,7 @@ const ArticleAppleWatchSE3 = () => {
           {/* LEFT COLUMN */}
           <div className="lg:col-span-2 space-y-8">
             <div className="rounded-2xl overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-900 p-8">
-              <img src={watchSE3} alt="Apple Watch SE 3" className="w-full max-w-md mx-auto object-contain drop-shadow-2xl" />
+              <img width="400" height="400" src={watchSE3} alt="Apple Watch SE 3" className="w-full max-w-md mx-auto object-contain drop-shadow-2xl" />
             </div>
 
             <div className="text-center">

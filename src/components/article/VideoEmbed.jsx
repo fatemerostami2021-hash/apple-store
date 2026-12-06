@@ -26,7 +26,7 @@ export default function VideoEmbed({ type, src, title }) {
             aria-label={title || "Play video"}
           >
             {/* Thumbnail */}
-            <img
+            <img width="400" height="400"
               src={thumbUrl}
               alt={title || "Video thumbnail"}
               className="w-full h-full object-cover"

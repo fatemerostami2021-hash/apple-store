@@ -16,7 +16,7 @@ function SafeImg({ src, alt, className, priority = false }) {
   const [s, setS] = useState(src || PLACEHOLDER);
   useEffect(() => setS(src || PLACEHOLDER), [src]);
   return (
-    <img
+    <img width="400" height="400"
       src={s}
       alt={alt}
       loading={priority ? "eager" : "lazy"}

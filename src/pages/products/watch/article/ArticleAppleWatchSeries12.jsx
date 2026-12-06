@@ -80,7 +80,7 @@ const ArticleAppleWatchSeries12 = () => {
               animate={{ opacity: 1, y: 0 }} 
               className="rounded-2xl overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-900 p-8"
             >
-              <img src={watchS12} alt="Apple Watch Series 12" className="w-full max-w-md mx-auto object-contain drop-shadow-2xl" />
+              <img width="400" height="400" src={watchS12} alt="Apple Watch Series 12" className="w-full max-w-md mx-auto object-contain drop-shadow-2xl" />
             </motion.div>
 
             <div className="text-center">

@@ -75,3 +75,9 @@
 - Welcome popup when the INSTALLED app opens (image: public/images/pwa/welcome.webp). Shows once per launch, tap to skip, never in a normal browser tab.
 - Every click on a link now opens the page from the top (header, footer, cards, same-page links). Back/forward buttons keep the browser's scroll.
 - The "PWA install" popup now waits for the cookie answer (as before).
+
+## upgrade13 (speed round 2 + Greadme meta tags)
+- Stylesheets no longer block the first paint: they are preloaded (high priority) and React starts as soon as they arrive (src/main.jsx, scripts/postbuild-seo.mjs). Nothing shows unstyled; if the CSS is very slow the app still starts after 4 s.
+- All remaining PNG/JPG images (51 more) are WebP; every <img> now has width + height; the two new iPhones use small 640px thumbnails in cards; the hero picture picks the right size for the real display width.
+- registerSW.js is deferred; chat button and install popup load after the page (the install event is kept in window.__installPrompt so it is never missed).
+- Meta tags: creator, publisher, keywords added. Twitter site/creator are added automatically when the environment variable TWITTER_HANDLE (without @) is set in Vercel (Settings -> Environment Variables), then redeploy.

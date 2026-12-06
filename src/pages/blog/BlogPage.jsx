@@ -94,7 +94,7 @@ export default function BlogPage() {
       {featuredArticle && (
         <section className="relative w-full h-[70vh] min-h-[500px] overflow-hidden">
           <div className="absolute inset-0">
-            <img
+            <img width="400" height="400"
               src={featuredArticle.cover || PLACEHOLDER}
               alt={getLang(featuredArticle.title)}
               className="w-full h-full object-cover scale-105"
@@ -220,7 +220,7 @@ export default function BlogPage() {
                       <Link to={`/blog/${article.slug}`} aria-label={getLang(article.title)}>
                         {/* Cover — لایه‌های چندبعدی */}
                         <div className="h-48 overflow-hidden relative">
-                          <img src={article.cover || PLACEHOLDER} alt={getLang(article.title)}
+                          <img width="400" height="400" src={article.cover || PLACEHOLDER} alt={getLang(article.title)}
                             className="h-48 w-full object-cover scale-100 group-hover:scale-110 transition-transform duration-700 ease-out"
                             onError={e => { e.currentTarget.src = PLACEHOLDER; }} />
 

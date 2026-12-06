@@ -118,7 +118,7 @@ const ArticleAppleWatchUltra4 = () => {
           {/* LEFT COLUMN */}
           <div className="lg:col-span-2 space-y-8">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="rounded-2xl overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-900 p-8">
-              <img src={watchUltra4} alt="Apple Watch Ultra 4" className="w-full max-w-md mx-auto object-contain drop-shadow-2xl" />
+              <img width="400" height="400" src={watchUltra4} alt="Apple Watch Ultra 4" className="w-full max-w-md mx-auto object-contain drop-shadow-2xl" />
             </motion.div>
 
             <div className="text-center">

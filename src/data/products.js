@@ -27,7 +27,7 @@ export const appleProducts = [
     },
     brand: "Apple",
     price: 1449,
-    thumbnail: "/images/iphone-17-pro-max-black.png"
+    thumbnail: "/images/iphone-17-pro-max-black.webp"
   },
   {
     id: 4,
@@ -37,7 +37,7 @@ export const appleProducts = [
     },
     brand: "Apple",
     price: 299,
-    thumbnail: "/images/apple-watch-ultra.png"
+    thumbnail: "/images/apple-watch-ultra.webp"
   },
   {
     id: 5,

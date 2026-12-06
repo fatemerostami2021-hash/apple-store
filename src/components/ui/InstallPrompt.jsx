@@ -70,6 +70,10 @@ export default function InstallPrompt() {
       setOpen(false);
       setCanInstall(false);
     };
+    if (window.__installPrompt) {
+      deferred.current = window.__installPrompt; // event arrived before this component loaded
+      setCanInstall(true);
+    }
     window.addEventListener("beforeinstallprompt", onPrompt);
     window.addEventListener("appinstalled", onInstalled);
     return () => {

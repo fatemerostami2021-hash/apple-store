@@ -177,7 +177,7 @@ const MacBookHero = ({ isRTL, selectedModel, onBuyNow }) => {
           transition={{ duration: 0.6 }}
           className="flex justify-center"
         >
-          <motion.img
+          <motion.img width="400" height="400"
             src={selectedModel.image}
             alt={selectedModel.name.en}
             className="w-[80%] max-w-[450px] drop-shadow-2xl"
@@ -222,7 +222,7 @@ const MacBookModelCard = ({ model, isRTL, selected, onSelect }) => {
       }`}
     >
       <div className="w-40 h-40 mx-auto mb-3 flex items-center justify-center">
-        <img
+        <img width="400" height="400"
           src={model.image}
           alt={getLangText(model.name)}
           className="w-full h-full object-contain drop-shadow-2xl group-hover:scale-105 transition-transform duration-500"
@@ -274,7 +274,7 @@ const MacBookDetail = ({ model, isRTL, onAddToCart, onViewArticle, isAdded }) =>
         <div>
           <div className="relative rounded-2xl overflow-hidden bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-900 p-6">
             <AnimatePresence mode="wait">
-              <motion.img
+              <motion.img width="400" height="400"
                 key={activeImg}
                 src={activeImg}
                 alt={getLangText(model.name)}
@@ -302,7 +302,7 @@ const MacBookDetail = ({ model, isRTL, onAddToCart, onViewArticle, isAdded }) =>
                   activeImg === img ? 'border-amber-500' : 'border-transparent hover:border-amber-300'
                 }`}
               >
-                <img src={img} alt="" className="w-full h-full object-cover" />
+                <img width="400" height="400" src={img} alt="" className="w-full h-full object-cover" />
               </button>
             ))}
           </div>
@@ -402,7 +402,7 @@ const MacBookDetail = ({ model, isRTL, onAddToCart, onViewArticle, isAdded }) =>
                 onClick={() => window.location.reload()}
                 className="bg-white/30 dark:bg-black/30 p-4 rounded-2xl border border-gray-200 dark:border-gray-800 cursor-pointer hover:shadow-lg transition text-center"
               >
-                <img src={m.image} className="h-20 mx-auto object-contain mb-2" alt={m.name.en} />
+                <img width="400" height="400" src={m.image} className="h-20 mx-auto object-contain mb-2" alt={m.name.en} />
                 <p className="text-xs font-bold">{isRTL ? m.name.fa : m.name.en}</p>
                 <p className="text-amber-500 font-bold text-xs">{m.priceDisplay}</p>
               </div>
@@ -457,7 +457,7 @@ const RelatedProducts = ({ isRTL, onViewProduct }) => {
             className="bg-white/30 dark:bg-black/30 rounded-xl p-4 border border-gray-200 dark:border-gray-800 hover:border-amber-400/50 transition cursor-pointer"
             onClick={() => onViewProduct(product)}
           >
-            <img loading="lazy" decoding="async"
+            <img width="400" height="400" loading="lazy" decoding="async"
               src={product.thumbnail || '/images/placeholder.png'}
               alt={getLangText(product.name)}
               className="w-full h-28 object-contain mb-2"
@@ -504,7 +504,7 @@ const VideoSection = ({ isRTL, videoId }) => {
       <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-video bg-black/90">
         {!isPlaying ? (
           <div className="relative w-full h-full cursor-pointer group" onClick={handlePlay}>
-            <img loading="lazy" decoding="async"
+            <img width="400" height="400" loading="lazy" decoding="async"
               src={`https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`}
               alt="Video thumbnail"
               className="w-full h-full object-cover opacity-40"

@@ -138,7 +138,7 @@ const ProductCard = memo(({ product, onQuickView, onWishlist, variant = "default
         bg-gradient-to-br from-neutral-50 to-neutral-100 dark:from-neutral-800 dark:to-neutral-900
         ${isHorizontal ? 'w-32 h-32 sm:w-40 sm:h-40 flex-shrink-0 rounded-xl' : 'w-full aspect-square rounded-xl sm:rounded-2xl mb-3 sm:mb-4'}
       `}>
-        <motion.img
+        <motion.img width="400" height="400"
           src={imgError ? PH : thumb}
           alt={name}
           whileHover={{ scale: 1.05, rotate: -1 }} // ✅ کاهش انیمیشن

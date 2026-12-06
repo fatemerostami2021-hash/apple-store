@@ -47,7 +47,7 @@ const SamsungProductModal = ({ product, isOpen, onClose, isRTL }) => {
                 }}
               />
 
-              <img
+              <img width="400" height="400"
                 src={`/images/samsung-pic/${product.heroImage || product.thumbnail}`}
                 alt={getLangText(product.name)}
                 className="samsung-modal-image"

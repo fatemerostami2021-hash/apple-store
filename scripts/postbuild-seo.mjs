@@ -8,9 +8,17 @@ import path from "node:path";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "..");
 const dist = path.join(root, "dist");
+const TWITTER = (process.env.TWITTER_HANDLE || "").replace(/^@/, "").trim();
 const SITE = (process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "")).replace(/\/$/, "");
 const read = (f) => JSON.parse(fs.readFileSync(path.join(root, "src/data/static", f), "utf8"));
-const template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
+let template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
+// Stylesheets must not block the first paint. Each one is preloaded (high priority) and attached with
+// media="print"; src/main.jsx switches it to "all" once it has arrived and only then starts React,
+// so the page never shows unstyled. <noscript> keeps it working without JavaScript.
+template = template.replace(/<link rel="stylesheet"([^>]*?)href="([^"]+\.css)"([^>]*)>/g, (m, a, href, b) => {
+  const cors = /crossorigin/.test(a + b) ? " crossorigin" : "";
+  return `<link rel="preload" as="style" href="${href}"${cors}><link rel="stylesheet" media="print" data-async-css href="${href}"${cors}><noscript><link rel="stylesheet" href="${href}"></noscript>`;
+});
 
 const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const clip = (s = "", n = 155) => { const t = String(s).replace(/\s+/g, " ").replace(/[#*_`>]/g, "").trim(); return t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t; };
@@ -20,6 +28,10 @@ const en = (o) => (o && typeof o === "object" ? o.en || o.fa || "" : o || "");
 
 function page({ route, title, description, image, type = "website", jsonLd }) {
   let html = template;
+  // X/Twitter handle (optional): set TWITTER_HANDLE (without @) in the Vercel environment variables
+  html = TWITTER
+    ? html.replace(/<!--\/?TWITTER-HANDLE-->/g, "").replace(/__TWITTER__/g, TWITTER)
+    : html.replace(/<!--TWITTER-HANDLE-->[\s\S]*?<!--\/TWITTER-HANDLE-->/g, "");
   // pre-loaded hero image + text skeleton belong to the home page only
   html = route === "/" ? html.replace(/<!--\/?HOME-ONLY-->\n?/g, "") : html.replace(/<!--HOME-ONLY-->[\s\S]*?<!--\/HOME-ONLY-->\n?/g, "");
   const url = `${SITE}${route === "/" ? "/" : route}`;

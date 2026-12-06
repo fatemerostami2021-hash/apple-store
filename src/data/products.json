@@ -27,7 +27,7 @@
   {
     "id": 6,
     "name": { "en": "MagSafe Charger", "fa": "شارژر مگ‌سیف" },
-    "brand": "Apple", "category": "Accessories", "price": 39, "thumbnail": "/images/products/magsafe-charger.png"
+    "brand": "Apple", "category": "Accessories", "price": 39, "thumbnail": "/images/products/magsafe-charger.webp"
   },
   {
     "id": 7,
@@ -42,7 +42,7 @@
   {
     "id": 9,
     "name": { "en": "Samsung Galaxy Tab S9 Ultra", "fa": "سامسونگ گلکسی تب S9 اولترا" },
-    "brand": "Samsung", "category": "Tablets", "price": 1199, "thumbnail": "/images/products/samsung-tab-s9.png"
+    "brand": "Samsung", "category": "Tablets", "price": 1199, "thumbnail": "/images/products/samsung-tab-s9.webp"
   },
   {
     "id": 10,
@@ -77,12 +77,12 @@
   {
     "id": 16,
     "name": { "en": "S24 Ultra Trio (Hero)", "fa": "سامسونگ اس ۲۴ اولترا (سه‌گانه)" },
-    "brand": "Samsung", "category": "Smartphones", "price": 1299, "thumbnail": "/images/products/hero-12.png"
+    "brand": "Samsung", "category": "Smartphones", "price": 1299, "thumbnail": "/images/products/hero-12.webp"
   },
   {
     "id": 17,
     "name": { "en": "iPad Pro M4 (Hero)", "fa": "آیپد پرو M4 (تصویر اصلی)" },
-    "brand": "Apple", "category": "Tablets", "price": 1099, "thumbnail": "/images/products/ipad-pro-horizontal.png"
+    "brand": "Apple", "category": "Tablets", "price": 1099, "thumbnail": "/images/products/ipad-pro-horizontal.webp"
   },
   {
     "id": 18,
@@ -107,12 +107,12 @@
   {
     "id": 22,
     "name": { "en": "iPhone 17 Pro Max (Triple)", "fa": "آیفون ۱۷ پرو مکس (سه رنگ)" },
-    "brand": "Apple", "category": "Smartphones", "price": 1299, "thumbnail": "/images/products/iphone-17-pro-max-triple.png"
+    "brand": "Apple", "category": "Smartphones", "price": 1299, "thumbnail": "/images/products/iphone-17-pro-max-triple.webp"
   },
   {
     "id": 23,
     "name": { "en": "Galaxy AI Ecosystem", "fa": "اکوسیستم هوش مصنوعی گلکسی" },
-    "brand": "Samsung", "category": "Smartphones", "price": 1899, "thumbnail": "/images/products/samsung-fold-flip-ai.png"
+    "brand": "Samsung", "category": "Smartphones", "price": 1899, "thumbnail": "/images/products/samsung-fold-flip-ai.webp"
   },
   {
     "id": 24,

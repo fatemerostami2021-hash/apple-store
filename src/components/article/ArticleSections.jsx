@@ -34,7 +34,7 @@ export function CinematicGallery({ images, isRtl }) {
             onClick={() => setLightbox(img)}
             aria-label={`تصویر ${idx + 1}`}
           >
-            <img
+            <img width="400" height="400"
               src={img}
               alt={`gallery ${idx + 1}`}
               loading="lazy"
@@ -56,7 +56,7 @@ export function CinematicGallery({ images, isRtl }) {
           aria-modal="true"
           aria-label="تصویر بزرگ"
         >
-          <img
+          <img width="400" height="400"
             src={lightbox}
             alt=""
             className="max-w-[90vw] max-h-[90vh] rounded-lg shadow-2xl shadow-amber-500/20"

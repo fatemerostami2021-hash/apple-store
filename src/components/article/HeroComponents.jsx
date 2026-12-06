@@ -34,7 +34,7 @@ export function HeroSlider({ images, lang }) {
       <Swiper modules={[Autoplay, EffectFade, Pagination]} effect="fade" autoplay={{ delay: 5000 }} pagination={{ clickable: true }} loop speed={1000} className="w-full h-full">
         {images.map((img, idx) => (
           <SwiperSlide key={idx}>
-            <img src={img} alt={`hero ${idx + 1}`} className="w-full h-full object-cover" style={{ filter: "brightness(0.85) contrast(1.05)" }} />
+            <img width="400" height="400" src={img} alt={`hero ${idx + 1}`} className="w-full h-full object-cover" style={{ filter: "brightness(0.85) contrast(1.05)" }} />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
           </SwiperSlide>
         ))}

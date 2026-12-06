@@ -42,7 +42,7 @@ const QuickViewModal = ({ product, onClose }) => {
             
             {/* image */}
             <div className="bg-neutral-50 dark:bg-neutral-800/30 p-12 flex items-center justify-center">
-              <motion.img
+              <motion.img width="400" height="400"
                 src={product.thumbnail}
                 alt={product.name?.[lang]}
                 className="max-h-[350px] w-full object-contain drop-shadow-2xl"

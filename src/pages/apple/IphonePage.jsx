@@ -172,7 +172,7 @@ export default function IphonePage() {
     >
       {/* گلوی نرم پشت لوگو برای حس حرفه‌ای‌تر */}
       <div className="absolute inset-0 -z-10 blur-[60px] opacity-40 bg-gradient-to-br from-blue-400 via-gray-300 to-amber-300 dark:from-blue-500/40 dark:via-gray-400/20 dark:to-amber-400/40 rounded-full scale-110" />
-      <img
+      <img width="400" height="400"
         src={logo}
         alt="Apple Brand Logo"
         className="w-32 sm:w-44 md:w-60 lg:w-72 xl:w-80 drop-shadow-[0_20px_50px_rgba(0,0,0,0.3)] dark:invert"
@@ -215,7 +215,7 @@ export default function IphonePage() {
               <div className="lg:col-span-5 lg:sticky lg:top-20 order-1 lg:order-none">
                 <div className="relative group">
                   <AnimatePresence mode="wait">
-                    <motion.img
+                    <motion.img width="400" height="400"
                       key={activeImage}
                       src={activeImage}
                       alt={m.name}
@@ -231,7 +231,7 @@ export default function IphonePage() {
                 {/* Gallery */}
                 <div className="grid grid-cols-3 gap-2 sm:gap-3 md:gap-4 mt-6 sm:mt-10 px-2 sm:px-4">
                   {m.gallery.map((img, index) => (
-                    <motion.img
+                    <motion.img width="400" height="400"
                       key={index}
                       src={img}
                       whileHover={{ y: -4, scale: 1.05 }}

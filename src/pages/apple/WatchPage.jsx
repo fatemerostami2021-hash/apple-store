@@ -322,7 +322,7 @@ const HeroSlider = () => {
         {heroSliderImages.map((image) => (
           <SwiperSlide key={image.id}>
             <div className="relative bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-900 rounded-3xl p-8">
-              <img
+              <img width="400" height="400"
                 src={image.src}
                 alt={image.alt}
                 className="w-full h-auto object-contain drop-shadow-2xl"
@@ -345,7 +345,7 @@ const HeroSlider = () => {
 const VideoCard = ({ video, isActive, onClick }) => (
   <div onClick={onClick} className={`cursor-pointer rounded-xl overflow-hidden bg-white/10 dark:bg-black/30 backdrop-blur-md border transition-all duration-300 ${isActive ? "border-amber-500 shadow-lg shadow-amber-500/20" : "border-gray-200 dark:border-white/10 hover:border-amber-500/50"}`}>
     <div className="flex gap-3 p-3">
-      <img loading="lazy" decoding="async" src={video.thumbnail} alt={video.title} className="w-24 h-16 rounded-lg object-cover" />
+      <img width="400" height="400" loading="lazy" decoding="async" src={video.thumbnail} alt={video.title} className="w-24 h-16 rounded-lg object-cover" />
       <div className="flex-1">
         <h4 className="text-sm font-bold text-gray-900 dark:text-white line-clamp-2">{video.title}</h4>
         <div className="flex items-center gap-2 mt-1">
@@ -519,7 +519,7 @@ export default function WatchPage() {
               <div className="lg:col-span-5 sticky top-24">
                 <div className="relative bg-white/60 dark:bg-white/5 backdrop-blur-xl rounded-2xl p-4 border border-gray-200 dark:border-white/10 shadow-md">
                   <AnimatePresence mode="wait">
-                    <motion.img
+                    <motion.img width="400" height="400"
                       key={activeImage}
                       src={activeImage}
                       alt={m.name}
@@ -545,7 +545,7 @@ export default function WatchPage() {
                 {m.gallery.length > 1 && (
                   <div className="flex justify-center gap-2 mt-4">
                     {m.gallery.map((img, index) => (
-                      <motion.img
+                      <motion.img width="400" height="400"
                         key={index}
                         src={img}
                         whileHover={{ y: -2 }}
@@ -678,7 +678,7 @@ export default function WatchPage() {
               {/* ✅ اسلایدر محصولات به مسیر جدید لینک شد */}
               <Link to={`/apple-products/watch/article/${model.slug}`} className="block">
                 <div className="bg-white/60 dark:bg-white/5 backdrop-blur-xl rounded-xl p-3 text-center border border-gray-200 dark:border-white/10 hover:border-amber-500/50 transition-all duration-300 hover:scale-105 cursor-pointer shadow-sm">
-                  <img src={model.img} className="h-20 mx-auto object-contain mb-2" alt={model.name} />
+                  <img width="400" height="400" src={model.img} className="h-20 mx-auto object-contain mb-2" alt={model.name} />
                   <p className="text-xs font-extrabold text-gray-900 dark:text-white mb-0.5">{model.name}</p>
                   <p className="text-amber-600 dark:text-amber-400 font-bold text-[11px]">${model.price}</p>
                 </div>

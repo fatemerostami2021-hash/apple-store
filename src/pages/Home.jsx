@@ -244,7 +244,7 @@ const Home = () => {
       <section className="relative w-full py-4 sm:py-12 md:py-20 overflow-hidden bg-transparent transition-colors duration-300">
         
         <div className="relative w-full h-[150px] sm:h-[260px] md:h-[340px] lg:h-[420px] overflow-hidden mb-4 sm:mb-10 md:mb-14 rounded-xl sm:rounded-2xl md:rounded-3xl">
-          <img
+          <img width="846" height="295"
             src="/images/apple-hero-product-home.webp"
             alt="Apple Vision Pro"
             loading="lazy"
@@ -341,7 +341,7 @@ const Home = () => {
                       className="group relative bg-white/90 dark:bg-neutral-900/90 backdrop-blur-sm border border-gray-200 dark:border-neutral-800 rounded-xl sm:rounded-2xl p-1.5 sm:p-3 md:p-4 shadow-sm hover:shadow-xl transition-all duration-300"
                     >
                       <div className="flex items-center justify-center h-20 sm:h-36 md:h-40 mb-1.5 sm:mb-3 bg-gray-50 dark:bg-neutral-800/50 rounded-lg sm:rounded-xl overflow-hidden">
-                        <img
+                        <img width="400" height="400"
                           src={product.thumbnail || "/images/placeholder.png"}
                           alt={productName}
                           loading="lazy"
@@ -437,8 +437,8 @@ const Home = () => {
 
         <div className="relative mx-auto flex max-w-[1200px] flex-col items-center gap-4 sm:gap-8 text-center lg:flex-row lg:items-center lg:gap-12 lg:text-right rtl:lg:text-right ltr:lg:text-left">
           <div className="flex-1 w-full">
-            <img
-              src="/images/samsung-pic/samsung-logo.png"
+            <img width="299" height="147"
+              src="/images/samsung-pic/samsung-logo.webp"
               alt="Samsung"
               loading="lazy"
               className="mx-auto lg:mx-0 mb-2 sm:mb-5 w-8 sm:w-20 opacity-95"
@@ -468,8 +468,8 @@ const Home = () => {
           </div>
 
           <div className="flex flex-1 w-full items-center justify-center">
-            <img
-              src="/images/samsung-pic/samsung-products-main.png"
+            <img width="320" height="145"
+              src="/images/samsung-pic/samsung-products-main.webp"
               alt="Samsung Galaxy Ecosystem"
               loading="lazy"
               className="w-full max-w-[150px] sm:max-w-[360px] lg:max-w-[420px] h-auto object-contain"

@@ -152,7 +152,7 @@ export const heroSlides = [
     title: "iPad Pro Creative",
     subtitle: "ابزاری برای هنرمندان و طراحان دیجیتال",
     description: "Apple Pencil Pro | Procreate | Final Cut Pro",
-    image: "/images/hero-slider-home/hero-13.png",
+    image: "/images/hero-slider-home/hero-13.webp",
     buttonText: { fa: "شروع خلق کردن", en: "Start Creating" },
     buttonLink: "/product/ipad-pro-creative",  // اصلاح شد
     gradient: "from-purple-600/20 to-pink-600/20",
@@ -164,7 +164,7 @@ export const heroSlides = [
     title: "Watch Collection",
     subtitle: "تنوعی از بندها و مدل‌های اپل واچ برای هر سلیقه",
     description: "Apple Watch Series 9 | Ultra 2 | SE",
-    image: "/images/hero-slider-home/hero-14.png",
+    image: "/images/hero-slider-home/hero-14.webp",
     buttonText: { fa: "مشاهده کلکسیون", en: "View Collection" },
     buttonLink: "/product/watch-collection",  // اصلاح شد
     gradient: "from-gray-600/20 to-blue-600/20",

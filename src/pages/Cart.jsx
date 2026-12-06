@@ -67,7 +67,7 @@ export default function Cart() {
                   exit={{ opacity: 0, x: -100 }}
                   className="flex items-center gap-4 bg-white dark:bg-neutral-900 rounded-2xl p-4 border border-neutral-200 dark:border-neutral-800 hover:border-[#D4AF37]/50 transition"
                 >
-                  <img
+                  <img width="400" height="400"
                     src={item.thumb || '/images/placeholder.png'}
                     alt={getLang(item.name)}
                     className="w-20 h-20 rounded-xl bg-neutral-50 dark:bg-neutral-800 flex-shrink-0 object-cover"

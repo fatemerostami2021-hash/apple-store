@@ -2,9 +2,7 @@ import { CartProvider } from "./hooks/useCart.jsx";
 import { Routes, Route, Navigate, useParams } from "react-router-dom";
 import Header from "./components/layout/header/Header";
 import Footer from "./components/layout/footer/Footer";
-import SupportChat from "./components/chat/SupportChat";
 import CookieNotice from "./components/ui/CookieNotice";
-import InstallPrompt from "./components/ui/InstallPrompt";
 import AppOpenSplash from "./components/ui/AppOpenSplash";
 import ScrollToTop from "./components/ScrollToTop";
 import "./i18n";
@@ -15,6 +13,8 @@ import { FEATURES } from "./config/features";
 
 import Home from "./pages/Home";
 
+const SupportChat = lazy(() => import("./components/chat/SupportChat"));
+const InstallPrompt = lazy(() => import("./components/ui/InstallPrompt"));
 const GalaxyBackground = lazy(() => import("./components/GalaxyBackground"));
 const Products = lazy(() => import("./pages/Products"));
 const ProductPage = lazy(() => import("./pages/ProductPage"));
@@ -72,6 +72,17 @@ export default function App() {
   const { theme } = useTheme();
   const { i18n } = useTranslation();
   const showGalaxy = useShowGalaxy(theme);
+  // chat button, install popup and welcome splash are not needed for the first screen
+  const [widgetsReady, setWidgetsReady] = useState(false);
+  useEffect(() => {
+    const go = () => setWidgetsReady(true);
+    if (document.readyState === "complete") {
+      const t = setTimeout(go, 800);
+      return () => clearTimeout(t);
+    }
+    window.addEventListener("load", go, { once: true });
+    return () => window.removeEventListener("load", go);
+  }, []);
 
   useEffect(() => {
     document.documentElement.dir = i18n.language === "fa" ? "rtl" : "ltr";
@@ -158,10 +169,18 @@ export default function App() {
           </Suspense>
         </main>
         <Footer />
-        <SupportChat />
+        {widgetsReady && (
+          <Suspense fallback={null}>
+            <SupportChat />
+          </Suspense>
+        )}
         <CookieNotice />
-        <InstallPrompt />
         <AppOpenSplash />
+        {widgetsReady && (
+          <Suspense fallback={null}>
+            <InstallPrompt />
+          </Suspense>
+        )}
       </div>
     </CartProvider>
   );

@@ -42,7 +42,7 @@ const seriesData = [
     id: 'a-series',
     name: { en: 'Galaxy A Series', fa: 'سری گلکسی A' },
     description: { en: 'Awesome for everyone', fa: 'عالی برای همه' },
-    image: '/assets/samsung-megamenu/Galaxy-A37-5G.png',
+    image: '/assets/samsung-megamenu/Galaxy-A37-5G.webp',
     color: '#00B894',
     slug: 'galaxy-a',
     filter: (product) => 
@@ -75,7 +75,7 @@ const seriesData = [
     id: 'tablets',
     name: { en: 'Galaxy Tablets', fa: 'تبلت‌های گلکسی' },
     description: { en: 'Tablets for every need', fa: 'تبلت برای هر نیازی' },
-    image: '/assets/samsung-megamenu/galaxy-tab10.png',
+    image: '/assets/samsung-megamenu/galaxy-tab10.webp',
     color: '#FDCB6E',
     slug: 'galaxy-tab',
     filter: (product) => 
@@ -86,7 +86,7 @@ const seriesData = [
     id: 'laptops',
     name: { en: 'Galaxy Laptops', fa: 'لپ‌تاپ‌های گلکسی' },
     description: { en: 'Powerful and portable', fa: 'قدرتمند و قابل حمل' },
-    image: '/assets/samsung-megamenu/samsung-laptop.png',
+    image: '/assets/samsung-megamenu/samsung-laptop.webp',
     color: '#636E72',
     slug: 'galaxy-book',
     filter: (product) => 
@@ -108,8 +108,8 @@ const SamsungHero = ({ isRTL }) => {
       <div className="flex flex-col md:flex-row items-center p-6 md:p-10 gap-6">
         <div className="flex-1 text-center md:text-left">
           <div className="flex items-center justify-center md:justify-start gap-3 mb-2">
-            <img 
-              src="/images/samsung-pic/samsung-logo.png" 
+            <img width="299" height="147" 
+              src="/images/samsung-pic/samsung-logo.webp" 
               alt="Samsung" 
               className="h-8 w-auto dark:brightness-90"
             />
@@ -135,8 +135,8 @@ const SamsungHero = ({ isRTL }) => {
           </div>
         </div>
         <div className="flex-shrink-0">
-          <img 
-            src="/images/samsung-pic/samsung-products-main.png" 
+          <img width="320" height="145" 
+            src="/images/samsung-pic/samsung-products-main.webp" 
             alt="Samsung Products" 
             className="h-32 md:h-40 w-auto object-contain"
           />
@@ -165,7 +165,7 @@ const ProductCard = ({ product, isRTL, onView, onAddToCart, isAdded }) => {
     >
       {/* Image */}
       <div className="flex items-center justify-center h-32 md:h-40 mb-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl overflow-hidden">
-        <img
+        <img width="400" height="400"
           src={product.thumbnail || '/images/placeholder.png'}
           alt={getLangText(product.name)}
           loading="lazy"
@@ -388,7 +388,7 @@ const SamsungPage = () => {
                   : 'bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-amber-500/20'
               }`}
             >
-              <img src={series.image} alt="" className="w-5 h-5 object-contain" />
+              <img width="400" height="400" src={series.image} alt="" className="w-5 h-5 object-contain" />
               {series.name[lang]}
             </button>
           ))}

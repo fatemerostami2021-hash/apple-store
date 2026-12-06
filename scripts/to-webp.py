@@ -9,7 +9,7 @@ src_files = [f for f in glob.glob("src/**/*", recursive=True) if f.endswith((".j
 texts = {f: open(f, encoding="utf-8").read() for f in src_files}
 done = saved = 0
 for f in files:
-    if f.startswith(SKIP) or os.path.getsize(f) < 40_000: continue
+    if f.startswith(SKIP) or os.path.getsize(f) < 6_000: continue
     web = "/" + f[len("public/"):]
     users = [p for p, t in texts.items() if web in t]
     if not users: continue

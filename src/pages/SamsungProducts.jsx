@@ -94,8 +94,8 @@ const SamsungProducts = () => {
           className="text-center mb-10"
         >
           <div className="flex items-center justify-center gap-3 mb-4">
-            <img 
-              src="/images/samsung-pic/samsung-logo.png" 
+            <img width="299" height="147" 
+              src="/images/samsung-pic/samsung-logo.webp" 
               alt="Samsung" 
               className="h-10 w-auto dark:brightness-90"
             />
@@ -159,7 +159,7 @@ const SamsungProducts = () => {
                 >
                   {/* Image */}
                   <div className="flex items-center justify-center h-32 md:h-40 mb-3 bg-gradient-to-b from-blue-50 to-white dark:from-gray-800 dark:to-gray-900 rounded-xl overflow-hidden">
-                    <img
+                    <img width="400" height="400"
                       src={product.thumbnail || '/images/placeholder.png'}
                       alt={getLangText(product.name)}
                       loading="lazy"

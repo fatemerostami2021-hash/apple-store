@@ -33,7 +33,7 @@ export default function ArticleCard({ article, lang, index = 0 }) {
       >
         {/* IMAGE AREA - ارتفاع بیشتر */}
         <div className="relative h-64 w-full overflow-hidden">
-          <motion.img
+          <motion.img width="400" height="400"
             variants={imageVariants}
             initial="rest"
             src={article.cover}

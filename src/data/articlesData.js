@@ -13,7 +13,7 @@ export const articlesData = [
     id: "iphone-17-pro-max",
     brand: "Apple",
     slug: "iphone-17-pro-max",
-    cover: "/assets/iphone/iphone-17-pro-max.png",
+    cover: "/assets/iphone/iphone-17-pro-max.webp",
     title: {
       fa: "آیفون ۱۷ پرو مکس: انقلابی در قدرت و تجربه کاربری",
       en: "iPhone 17 Pro Max: A Revolution in Power and User Experience",
@@ -38,7 +38,7 @@ export const articlesData = [
     id: "iphone-16-pro-max",
     brand: "Apple",
     slug: "iphone-16-pro-max",
-    cover: "/assets/iphone/iphone-16-pro-max.png",
+    cover: "/assets/iphone/iphone-16-pro-max.webp",
     title: {
       fa: "آیفون ۱۶ پرو مکس: تعادل قدرت و طراحی",
       en: "iPhone 16 Pro Max: Balance of Power and Design",
@@ -61,7 +61,7 @@ export const articlesData = [
     id: "iphone-15-pro-max",
     brand: "Apple",
     slug: "iphone-15-pro-max",
-    cover: "/assets/iphone/iphone-15-pro-max.png",
+    cover: "/assets/iphone/iphone-15-pro-max.webp",
     title: {
       fa: "آیفون ۱۵ پرو مکس: آغاز عصر تیتانیوم",
       en: "iPhone 15 Pro Max: The Beginning of the Titanium Era",
@@ -107,7 +107,7 @@ export const articlesData = [
     id: "iphone-13-pro-max",
     brand: "Apple",
     slug: "iphone-13-pro-max",
-    cover: "/assets/iphone/iphone-13-pro-max.png",
+    cover: "/assets/iphone/iphone-13-pro-max.webp",
     title: {
       fa: "آیفون ۱۳ پرو مکس: پادشاه باتری و ProMotion",
       en: "iPhone 13 Pro Max: Battery King and ProMotion",
@@ -179,7 +179,7 @@ export const articlesData = [
     id: "s24-plus-vs-iphone-15-pro-max",
     brand: "Samsung",
     slug: "s24-plus-vs-iphone-15-pro-max-comparison",
-    cover: "/assets/samsung/galaxy-s24-plus.png",
+    cover: "/assets/samsung/galaxy-s24-plus.webp",
     title: {
       fa: "نبرد ارزش خرید: S24 پلاس یا آیفون ۱۵ پرو مکس؟",
       en: "Value Battle: S24 Plus or iPhone 15 Pro Max?",
@@ -202,7 +202,7 @@ export const articlesData = [
     id: "galaxy-ai-tips-for-creators",
     brand: "Samsung",
     slug: "5-galaxy-ai-tips-content-creators",
-    cover: "/assets/samsung/galaxy-s24.png",
+    cover: "/assets/samsung/galaxy-s24.webp",
     title: {
       fa: "۵ ترفند Galaxy AI که محتوای اینستاگرام تو را حرفه‌ای می‌کند",
       en: "5 Galaxy AI Tips That Make Your Instagram Content Professional",
@@ -248,7 +248,7 @@ export const articlesData = [
     id: "tab-s10-ultra-vs-ipad-pro",
     brand: "Samsung",
     slug: "tab-s10-ultra-vs-ipad-pro-m4",
-    cover: "/assets/samsung/galaxy-tab-s10-ultra.png",
+    cover: "/assets/samsung/galaxy-tab-s10-ultra.webp",
     title: {
       fa: "تبلت برای ادیت ویدیو: تب S10 اولترا یا آیپد پرو M4؟",
       en: "Tablet for Video Editing: Tab S10 Ultra or iPad Pro M4?",
@@ -273,7 +273,7 @@ export const articlesData = [
     id: "iphone-vs-samsung-best-camera-2025",
     brand: "Comparison",
     slug: "iphone-vs-samsung-camera-battle-2025",
-    cover: "/assets/iphone/iphone-15-pro-max.png",
+    cover: "/assets/iphone/iphone-15-pro-max.webp",
     title: {
       fa: "جنگ دوربین ۲۰۲۵: اپل در برابر سامسونگ - کدام برای تولید محتوا بهتر است؟",
       en: "Camera Battle 2025: Apple vs Samsung - Which is Better for Content Creation?",
@@ -298,7 +298,7 @@ export const articlesData = [
     id: "iphone-evolution-14-17-comparison",
     brand: "Comparison",
     slug: "iphone-14-to-17-evolution-comparison",
-    cover: "/assets/iphone/iphone-17-pro-max.png",
+    cover: "/assets/iphone/iphone-17-pro-max.webp",
     title: {
       fa: "🔁 مقایسه تحلیلی iPhone 14 تا iPhone 17: سیر تکامل پرچم‌دار اپل (۲۰۲۲–۲۰۲۵)",
       en: "🔁 Analytical Comparison of iPhone 14 to iPhone 17: Evolution of Apple's Flagship (2022–2025)"
@@ -318,11 +318,11 @@ export const articlesData = [
     tags: ["مقایسه", "تحلیلی", "iPhone 14", "iPhone 15", "iPhone 16", "iPhone 17", "تکامل", "Apple Intelligence", "پیش‌بینی", "آیفون ۱۸"],
     media: [
       { type: "image", src: "/assets/iphone/iphone18-promax-hero.webp", alt: "iPhone 18 Pro Max Hero" },
-      { type: "image", src: "/assets/iphone/iphone-17-pro-max.png", alt: "iPhone 17 Pro Max" },
-      { type: "image", src: "/assets/iphone/iphone-16-pro-max.png", alt: "iPhone 16 Pro Max" },
-      { type: "image", src: "/assets/iphone/iphone-15-pro-max.png", alt: "iPhone 15 Pro Max" },
+      { type: "image", src: "/assets/iphone/iphone-17-pro-max.webp", alt: "iPhone 17 Pro Max" },
+      { type: "image", src: "/assets/iphone/iphone-16-pro-max.webp", alt: "iPhone 16 Pro Max" },
+      { type: "image", src: "/assets/iphone/iphone-15-pro-max.webp", alt: "iPhone 15 Pro Max" },
       { type: "image", src: "/assets/iphone/iphone-14-pro-max.webp", alt: "iPhone 14 Pro Max" },
-      { type: "image", src: "/assets/iphone/iphone-18-promax.png", alt: "iPhone 18 Pro Max Concept" }
+      { type: "image", src: "/assets/iphone/iphone-18-promax.webp", alt: "iPhone 18 Pro Max Concept" }
     ]
   }
 ];

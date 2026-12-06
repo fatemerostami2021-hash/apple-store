@@ -174,7 +174,7 @@ const ProductCard = ({ product, isRTL, onView, onAddToCart, isAdded, index }) =>
           transition={{ duration: 0.5 }}
           className="flex items-center justify-center h-40 md:h-48 p-4"
         >
-          <img
+          <img width="400" height="400"
             src={product.thumbnail || '/images/placeholder.png'}
             alt={getLangText(product.name)}
             loading="lazy"

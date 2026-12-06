@@ -210,7 +210,7 @@ export default function ForgotPassword() {
           className="mb-10 rounded-2xl overflow-hidden shadow-2xl"
         >
           <div className="relative h-40 md:h-56 lg:h-64 w-full">
-            <img
+            <img width="400" height="400"
               src={heroImage}
               alt="Apple Store"
               className="w-full h-full object-cover object-center"

@@ -113,7 +113,7 @@ const BlogHero = () => {
 
       {/* بخش تصویر */}
       <div className="hidden lg:flex justify-center items-center">
-        <motion.img
+        <motion.img width="400" height="400"
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ delay: 0.3 }}

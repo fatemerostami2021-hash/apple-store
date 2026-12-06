@@ -10,8 +10,8 @@ import axios from "axios";
 
 // ========== تصاویر با مسیر مستقیم ==========
 const ipadAir = "/assets/ipad/ipad-air.png";
-const ipadPro = "/assets/ipad/ipad-pro.png";
-const appleIpadPro = "/assets/ipad/apple-ipad-pro.png";
+const ipadPro = "/assets/ipad/ipad-pro.webp";
+const appleIpadPro = "/assets/ipad/apple-ipad-pro.webp";
 
 const GOLD = "#D4AF37";
 
@@ -99,7 +99,7 @@ export default function IpadPage() {
             >
               <div className="relative p-6 text-center">
                 <div className="w-40 h-40 mx-auto mb-4 flex items-center justify-center transform-gpu transition-all duration-500 group-hover:scale-110">
-                  <img src={model.img} alt={model.name} className="w-full h-full object-contain drop-shadow-2xl" />
+                  <img width="400" height="400" src={model.img} alt={model.name} className="w-full h-full object-contain drop-shadow-2xl" />
                 </div>
                 <h3 className="text-xl font-black text-gray-900 dark:text-white">{getText(model.name, model.nameFa)}</h3>
                 <p className="text-sm text-gray-500 dark:text-gray-400">{model.year}</p>
@@ -117,7 +117,7 @@ export default function IpadPage() {
         <div className="mt-12 relative rounded-3xl overflow-hidden backdrop-blur-xl bg-white/50 dark:bg-black/40 border border-white/70 dark:border-white/15 shadow-2xl p-8">
           <div className="grid md:grid-cols-2 gap-8">
             <div className="flex items-center justify-center">
-              <img src={selectedModel.img} alt={selectedModel.name} className="w-full max-h-[400px] object-contain drop-shadow-2xl" />
+              <img width="400" height="400" src={selectedModel.img} alt={selectedModel.name} className="w-full max-h-[400px] object-contain drop-shadow-2xl" />
             </div>
             <div>
               <div className="flex items-center gap-3 mb-4 flex-wrap">

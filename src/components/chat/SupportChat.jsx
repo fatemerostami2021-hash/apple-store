@@ -158,7 +158,7 @@ export default function SupportChat() {
                       {m.products.map((p) => (
                         <li key={p._id}>
                           <Link to={`/product/${p.slug}`} onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-xl bg-white dark:bg-black/30 p-1.5 hover:ring-1 hover:ring-amber-500">
-                            {p.thumbnail && <img src={p.thumbnail} alt="" loading="lazy" className="w-10 h-10 object-contain rounded-lg bg-gray-50" />}
+                            {p.thumbnail && <img width="400" height="400" src={p.thumbnail} alt="" loading="lazy" className="w-10 h-10 object-contain rounded-lg bg-gray-50" />}
                             <span className="flex-1 min-w-0">
                               <span className="block text-xs font-bold truncate">{productName(p)}</span>
                               {typeof p.price === "number" && <span className="block text-[11px] text-amber-600 font-semibold">{p.price.toLocaleString()} {t.price}</span>}

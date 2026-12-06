@@ -171,7 +171,7 @@ export default function IPhoneEvolutionArticle() {
       {/* ===== HERO ===== */}
       <section ref={heroRef} className="relative w-full min-h-[90vh] flex items-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img src={heroImage} alt="iPhone Evolution Hero" className="w-full h-full object-cover object-center scale-105" />
+          <img width="400" height="400" src={heroImage} alt="iPhone Evolution Hero" className="w-full h-full object-cover object-center scale-105" />
           <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
         </div>
@@ -264,7 +264,7 @@ export default function IPhoneEvolutionArticle() {
                 <div className="absolute inset-0 bg-gradient-to-br from-white/30 via-transparent to-white/10 dark:from-white/10 dark:via-transparent dark:to-white/5" />
                 <div className="relative p-6 text-center">
                   <div className="w-32 h-32 mx-auto mb-4 flex items-center justify-center transform-gpu transition-all duration-500 group-hover:scale-110 group-hover:-translate-y-2">
-                    <img src={gen.imgProMax} alt={gen.name} className="w-full h-full object-contain drop-shadow-2xl" />
+                    <img width="400" height="400" src={gen.imgProMax} alt={gen.name} className="w-full h-full object-contain drop-shadow-2xl" />
                   </div>
                   <h3 className="text-xl font-black text-gray-900 dark:text-white tracking-tight">{getText(gen.name, gen.nameFa)}</h3>
                   <p className="text-sm font-semibold text-gray-500 dark:text-gray-400">{gen.year}</p>
@@ -313,7 +313,7 @@ export default function IPhoneEvolutionArticle() {
                 <SwiperSlide key={idx}>
                   <div className="group relative rounded-2xl overflow-hidden bg-gradient-to-br from-white/90 to-white/50 dark:from-gray-800/90 dark:to-gray-900/50 backdrop-blur-md p-6 shadow-2xl shadow-black/30 border border-white/60 dark:border-white/15 transform transition-all duration-300 hover:scale-105">
                     <div className="absolute inset-0 rounded-2xl shadow-inner shadow-black/25 dark:shadow-white/10 pointer-events-none" />
-                    <img src={img} alt={`iPhone ${idx}`} className="w-full h-64 object-contain drop-shadow-xl" />
+                    <img width="400" height="400" src={img} alt={`iPhone ${idx}`} className="w-full h-64 object-contain drop-shadow-xl" />
                   </div>
                 </SwiperSlide>
               ))}
@@ -360,7 +360,7 @@ export default function IPhoneEvolutionArticle() {
             <div className="absolute inset-0 rounded-3xl shadow-inner shadow-white/30 dark:shadow-black/40" />
             <div className="relative grid md:grid-cols-2 gap-8 p-8">
               <div className="flex items-center justify-center">
-                <img src={selectedGen.imgProMax} alt={selectedGen.name} className="w-full max-h-[400px] object-contain drop-shadow-2xl transform transition-all duration-500 hover:scale-105" />
+                <img width="400" height="400" src={selectedGen.imgProMax} alt={selectedGen.name} className="w-full max-h-[400px] object-contain drop-shadow-2xl transform transition-all duration-500 hover:scale-105" />
               </div>
               <div>
                 <div className="flex items-center gap-3 mb-4 flex-wrap">
@@ -401,7 +401,7 @@ export default function IPhoneEvolutionArticle() {
           </div>
           
           <div className="relative aspect-video rounded-2xl overflow-hidden shadow-2xl group cursor-pointer" onClick={() => openVideo(relatedVideos[0])}>
-            <img loading="lazy" decoding="async" src={`https://img.youtube.com/vi/${relatedVideos[0].videoId}/maxresdefault.jpg`} alt="Main Video" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <img width="400" height="400" loading="lazy" decoding="async" src={`https://img.youtube.com/vi/${relatedVideos[0].videoId}/maxresdefault.jpg`} alt="Main Video" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="w-24 h-24 rounded-full bg-white/90 flex items-center justify-center group-hover:scale-110 transition-transform shadow-2xl">
@@ -422,7 +422,7 @@ export default function IPhoneEvolutionArticle() {
             {relatedVideos.slice(1).map((video) => (
               <div key={video.id} className="group cursor-pointer rounded-xl overflow-hidden backdrop-blur-xl bg-white/40 dark:bg-black/30 border border-white/60 dark:border-white/10 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2" onClick={() => openVideo(video)}>
                 <div className="relative aspect-video">
-                  <img loading="lazy" decoding="async" src={`https://img.youtube.com/vi/${video.videoId}/hqdefault.jpg`} alt={getText(video.title, video.titleFa)} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <img width="400" height="400" loading="lazy" decoding="async" src={`https://img.youtube.com/vi/${video.videoId}/hqdefault.jpg`} alt={getText(video.title, video.titleFa)} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                   <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                     <div className="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center"><Play className="w-5 h-5 text-amber-500 ml-0.5" /></div>
                   </div>

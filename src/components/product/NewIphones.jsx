@@ -31,7 +31,7 @@ export default function NewIphones() {
             className="group flex flex-col overflow-hidden rounded-3xl border border-black/10 bg-gradient-to-br from-neutral-50 to-neutral-200 transition hover:border-[#D4AF37] hover:shadow-xl dark:border-white/10 dark:from-[#16161a] dark:to-[#0b0b0d]"
           >
             <div className="flex aspect-[2.3/1] items-center justify-center p-3">
-              <img src={p.thumbnail} alt={p.name[lang]} loading="lazy" decoding="async" className="h-full w-full object-contain transition group-hover:scale-[1.03]" />
+              <img width="400" height="400" src={p.thumbnail} alt={p.name[lang]} loading="lazy" decoding="async" className="h-full w-full object-contain transition group-hover:scale-[1.03]" />
             </div>
             <div className="flex items-center justify-between gap-3 p-5 pt-2">
               <div className="min-w-0">

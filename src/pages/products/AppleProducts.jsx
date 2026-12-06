@@ -100,7 +100,7 @@ const AppleProducts = () => {
     <section className="relative py-10 md:py-14 bg-white dark:bg-neutral-950 transition-colors duration-300">
       {/* ===== HERO SECTION ===== */}
       <div className="relative w-full h-[200px] sm:h-[280px] md:h-[350px] lg:h-[420px] overflow-hidden mb-10 md:mb-14 rounded-2xl md:rounded-3xl">
-        <img
+        <img width="846" height="295"
           src="/images/apple-hero-product-home.webp"
           alt="Apple Vision Pro"
           className="w-full h-full object-cover object-center"
@@ -167,7 +167,7 @@ const AppleProducts = () => {
                 className="group relative cursor-pointer bg-white dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-2xl p-4 shadow-sm hover:shadow-xl hover:border-[#D4AF37]/50 transition-all duration-300 overflow-hidden"
               >
                 <div className="flex items-center justify-center h-32 md:h-36 mb-3 bg-gray-50 dark:bg-neutral-800 rounded-xl overflow-hidden">
-                  <img src={product.thumbnail || PH} alt={getLangText(product.name)}
+                  <img width="400" height="400" src={product.thumbnail || PH} alt={getLangText(product.name)}
                     className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
                     onError={e => { e.target.src = PH; }} loading="lazy" />
                 </div>

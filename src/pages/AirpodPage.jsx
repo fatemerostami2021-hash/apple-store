@@ -142,7 +142,7 @@ export default function AirpodPage() {
               <div className="lg:col-span-5 sticky top-24">
 
                 <AnimatePresence mode="wait">
-                  <motion.img
+                  <motion.img width="400" height="400"
                     key={activeImage}
                     src={activeImage}
                     initial={{opacity:0,scale:.9}}
@@ -155,7 +155,7 @@ export default function AirpodPage() {
                 <div className="flex justify-center gap-4 mt-12">
 
                   {m.gallery.map((img,i)=>(
-                    <img
+                    <img width="400" height="400"
                       key={i}
                       src={img}
                       onClick={()=>handleGalleryClick(m.name,img)}
@@ -213,7 +213,7 @@ export default function AirpodPage() {
                         to={`/airpods/${item.slug}`}
                         className="block text-center border rounded-2xl p-6 hover:border-blue-500 transition"
                       >
-                        <img src={item.img} className="h-24 mx-auto mb-4"/>
+                        <img width="400" height="400" src={item.img} className="h-24 mx-auto mb-4"/>
                         <p className="font-bold text-sm">{item.name}</p>
                         <p className="text-blue-600 text-xs">${item.price}</p>
                       </Link>

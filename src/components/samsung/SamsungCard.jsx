@@ -49,7 +49,7 @@ const SamsungCard = ({ product }) => {
     >
       {/* Image */}
       <div className="relative overflow-hidden bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-800">
-        <img
+        <img width="400" height="400"
           src={product.thumbnail || '/images/placeholder.png'}
           alt={getLangText(product.name)}
           loading="lazy"
