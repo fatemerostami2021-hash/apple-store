@@ -140,6 +140,8 @@ const ProductCard = memo(({ product, onQuickView, onWishlist, variant = "default
       `}>
         <motion.img width="400" height="400"
           src={imgError ? PH : thumb}
+          srcSet={imgError ? undefined : product?.thumbSet}
+          sizes={product?.thumbSizes}
           alt={name}
           whileHover={{ scale: 1.05, rotate: -1 }} // ✅ کاهش انیمیشن
           transition={{ duration: 0.4 }}

@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import HeroSlider from "../components/home/HeroSlider";
 import FilterBar from "../components/FilterBar";
 import ProductCard from "../components/product/ProductCard";
-import QuickViewModal from "../components/QuickViewModal";
+import Defer from "../components/ui/Defer";
 import { useTranslation } from "react-i18next";
 import { m as motion, AnimatePresence } from "framer-motion";
 import FloatingGoldText from "../animations/FloatingGoldText";
@@ -15,7 +15,8 @@ import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import SamsungCard from "../components/samsung/SamsungCard.jsx";
 import "../components/samsung/SamsungCard.css";
 import "../components/product/SamsungProductModal.css";
-import BrandWaveSlider from "../components/BrandWaveSlider";
+const BrandWaveSlider = lazy(() => import("../components/BrandWaveSlider"));
+const QuickViewModal = lazy(() => import("../components/QuickViewModal"));
 
 import "swiper/css";
 import "swiper/css/navigation";
@@ -241,6 +242,7 @@ const Home = () => {
    
 
       {/* ════════════════════ Apple Showcase ════════════════════ */}
+      <Defer minHeight={1000}>
       <section className="relative w-full py-4 sm:py-12 md:py-20 overflow-hidden bg-transparent transition-colors duration-300">
         
         <div className="relative w-full h-[150px] sm:h-[260px] md:h-[340px] lg:h-[420px] overflow-hidden mb-4 sm:mb-10 md:mb-14 rounded-xl sm:rounded-2xl md:rounded-3xl">
@@ -343,6 +345,8 @@ const Home = () => {
                       <div className="flex items-center justify-center h-20 sm:h-36 md:h-40 mb-1.5 sm:mb-3 bg-gray-50 dark:bg-neutral-800/50 rounded-lg sm:rounded-xl overflow-hidden">
                         <img width="400" height="400"
                           src={product.thumbnail || "/images/placeholder.png"}
+                          srcSet={product.thumbSet}
+                          sizes={product.thumbSet ? "(min-width: 640px) 210px, 180px" : undefined}
                           alt={productName}
                           loading="lazy"
                           className="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-105"
@@ -430,8 +434,10 @@ const Home = () => {
           )}
         </div>
       </section>
+      </Defer>
 
       {/* ════════════════════ Samsung Ecosystem ════════════════════ */}
+      <Defer minHeight={900}>
       <section className="relative overflow-hidden px-2 sm:px-6 py-6 sm:py-20 md:py-24">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,215,0,0.03),transparent_60%)]" />
 
@@ -499,8 +505,17 @@ const Home = () => {
           )}
         </div>
       </section>
- <BrandWaveSlider />
-      <QuickViewModal product={selectedProduct} onClose={() => setSelectedProduct(null)} />
+      </Defer>
+      <Defer minHeight={420}>
+        <Suspense fallback={null}>
+          <BrandWaveSlider />
+        </Suspense>
+      </Defer>
+      {selectedProduct && (
+        <Suspense fallback={null}>
+          <QuickViewModal product={selectedProduct} onClose={() => setSelectedProduct(null)} />
+        </Suspense>
+      )}
     </div>
   );
 };

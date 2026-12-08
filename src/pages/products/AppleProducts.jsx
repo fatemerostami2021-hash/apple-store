@@ -167,7 +167,7 @@ const AppleProducts = () => {
                 className="group relative cursor-pointer bg-white dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-2xl p-4 shadow-sm hover:shadow-xl hover:border-[#D4AF37]/50 transition-all duration-300 overflow-hidden"
               >
                 <div className="flex items-center justify-center h-32 md:h-36 mb-3 bg-gray-50 dark:bg-neutral-800 rounded-xl overflow-hidden">
-                  <img width="400" height="400" src={product.thumbnail || PH} alt={getLangText(product.name)}
+                  <img width="400" height="400" src={product.thumbnail || PH} srcSet={product.thumbSet} sizes={product.thumbSet ? "(min-width: 640px) 210px, 180px" : undefined} alt={getLangText(product.name)}
                     className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
                     onError={e => { e.target.src = PH; }} loading="lazy" />
                 </div>

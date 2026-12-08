@@ -81,3 +81,8 @@
 - All remaining PNG/JPG images (51 more) are WebP; every <img> now has width + height; the two new iPhones use small 640px thumbnails in cards; the hero picture picks the right size for the real display width.
 - registerSW.js is deferred; chat button and install popup load after the page (the install event is kept in window.__installPrompt so it is never missed).
 - Meta tags: creator, publisher, keywords added. Twitter site/creator are added automatically when the environment variable TWITTER_HANDLE (without @) is set in Vercel (Settings -> Environment Variables), then redeploy.
+
+## upgrade14 (speed round 3)
+- Home page: the Apple section, Samsung section and brand logos are rendered a moment AFTER the first screen (when the browser is idle or the visitor scrolls near them, src/components/ui/Defer.jsx). They are in the page ~1 s after load, so screenshots and search engines still see them. Brand icons and the quick-view window are now separate files loaded on demand: main JavaScript went from 102 KB to 77 KB (gzip).
+- Images: smaller, right-sized versions (320/640/1000) for the two new iPhones; the new iPhone cards pick the small one; logo and banner re-compressed.
+- To reach Greadme Meta Tags 100 the site needs a real X (Twitter) username: set TWITTER_HANDLE (without @) in Vercel -> Settings -> Environment Variables and redeploy. The build then adds twitter:site and twitter:creator.
