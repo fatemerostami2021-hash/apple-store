@@ -86,3 +86,6 @@
 - Home page: the Apple section, Samsung section and brand logos are rendered a moment AFTER the first screen (when the browser is idle or the visitor scrolls near them, src/components/ui/Defer.jsx). They are in the page ~1 s after load, so screenshots and search engines still see them. Brand icons and the quick-view window are now separate files loaded on demand: main JavaScript went from 102 KB to 77 KB (gzip).
 - Images: smaller, right-sized versions (320/640/1000) for the two new iPhones; the new iPhone cards pick the small one; logo and banner re-compressed.
 - To reach Greadme Meta Tags 100 the site needs a real X (Twitter) username: set TWITTER_HANDLE (without @) in Vercel -> Settings -> Environment Variables and redeploy. The build then adds twitter:site and twitter:creator.
+
+## upgrade15
+- The Instagram link (https://www.instagram.com/fateme.rosttamii, the one already in the footer) is now also in the site's structured data ("sameAs" in the Store schema), which is the correct place for social profiles. The twitter:site / twitter:creator tags are NOT filled with it (X expects an X username); they stay off until TWITTER_HANDLE is set.
